@@ -50,13 +50,15 @@ test('Swarm launches twelve moving beetles and one attaches per target to deal p
  const bug=attached[0],oldX=bug.x;e.x+=200;g.step(.05);assert.notEqual(bug.x,oldX);
 });
 
-test('Swarm beetles reject spells, take hero full pips and illusion quarter pips, and remove armor and vision when destroyed',()=>{
+test('Swarm beetles reject spells, take full hero pips and quarter creep and illusion pips, and remove armor on death',()=>{
  const {g,p,e,c}=setup();c.y+=900;g.cast(0,{x:p.x+3000,y:p.y});g.step(.5);
  const bug=g.entities.find(b=>b.swarmTargetId===e.id);assert.ok(bug);
  assert.equal(g.damage(bug,10000,e,'magical'),0);assert.equal(bug.hp,3);
+ c.x=bug.x+30;c.y=bug.y;c.attackCooldown=0;
+ assert.equal(g._attack(c,bug),true);assert.equal(bug.hp,2.75);
  const illusion=g._unit('illusion',1,e.x,e.y,{hp:100,maxHp:100});
- g.damage(bug,10000,illusion,'physical',{attack:true});assert.equal(bug.hp,2.75);
- g.damage(bug,10000,e,'physical',{attack:true});assert.equal(bug.hp,1.75);
+ g.damage(bug,10000,illusion,'physical',{attack:true});assert.equal(bug.hp,2.5);
+ g.damage(bug,10000,e,'physical',{attack:true});assert.equal(bug.hp,1.5);
  g.damage(bug,10000,e,'physical',{attack:true});g.damage(bug,10000,e,'physical',{attack:true});
  assert.equal(bug.dead,true);assert.equal(e.statuses['weaverSwarm:'+p.id],undefined);
 });

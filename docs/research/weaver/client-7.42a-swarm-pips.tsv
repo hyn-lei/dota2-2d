@@ -1,0 +1,39 @@
+# Dota 2 7.42a, Steam build 26936712, native dota map in game state 10.
+# Level 1 Swarm. Radiant Weaver (-1220,-2130,128), Dire Axe 370 units east.
+# TARGET fields: HP, physical armor, attachment, beetle found, distance to beetle, its internal health.
+# BEFORE/AFTER fields: hit source, beetle alive, current internal health, max internal health.
+# The attack calls use native PerformAttack. Four internal HP represent one visible pip.
+20.833333969116	START	10	700	3	1
+21.033334732056	CAST	720	3
+21.233333587646	TARGET	720	3	false	false	-1	-1
+21.333333969116	TARGET	720	3	false	false	-1	-1
+21.433334350586	TARGET	703	2	true	true	64	12
+21.533334732056	TARGET	704	2	true	true	64	12
+21.633335113525	TARGET	704	2	true	true	64	12
+21.733333587646	TARGET	705	2	true	true	64	12
+21.833333969116	TARGET	705	2	true	true	64	12
+21.933334350586	TARGET	706	2	true	true	64	12
+22.066667556763	ATTACHED	true	12	12
+22.066667556763	VISION	321	321
+22.066667556763	ILLUSION	true
+22.200000762939	BEFORE	creep_1	true	12	12
+22.200000762939	AFTER	creep_1	true	11	12
+22.333333969116	BEFORE	creep_2	true	11	12
+22.333333969116	AFTER	creep_2	true	10	12
+22.466667175293	BEFORE	creep_3	true	10	12
+22.466667175293	AFTER	creep_3	true	9	12
+22.60000038147	BEFORE	creep_4	true	9	12
+22.60000038147	AFTER	creep_4	true	8	12
+22.733333587646	TARGET	673	1	true	true	64	8
+22.766668319702	BEFORE	illusion_1	true	8	12
+22.766668319702	AFTER	illusion_1	true	7	12
+22.866668701172	BEFORE	illusion_2	true	7	12
+22.866668701172	AFTER	illusion_2	true	6	12
+23.000001907349	BEFORE	illusion_3	true	6	12
+23.000001907349	AFTER	illusion_3	true	5	12
+23.133335113525	BEFORE	illusion_4	true	5	12
+23.133335113525	AFTER	illusion_4	true	4	12
+23.366668701172	BEFORE	hero	true	4	12
+23.366668701172	AFTER	hero	false	0	12
+23.433334350586	TARGET	676	3	false	true	261.47274780273	12
+23.500001907349	FINAL	false	3
