@@ -9,6 +9,7 @@ import {drawWeaverBeetle} from './weaver-visuals.js';
 import {loadHeroSprites,drawHeroSprite,heroSpriteScale,heroSpriteLabelHeight} from './hero-sprites.js';
 import {HeroAttackAnimations} from './hero-attack-animation.js';
 import {captureTeamVision,teamCanSeePoint} from './vision.js';
+import {buildingSpriteHeight,buildingSpritesReady,drawBuildingGround,drawBuildingSprite,loadBuildingSprites} from './building-sprites.js';
 
 const TAU = Math.PI * 2;
 const MAX_RENDER_PIXELS = 1500000;
@@ -142,6 +143,7 @@ export class Renderer {
     this.canvas=canvas;this.ctx=canvas.getContext('2d');this.camera={x:BASES[0].x,y:BASES[0].y};
     this.zoom=.45;this.pointer={x:0,y:0};this.marker=null;this.lookUntil=0;this.followPlayer=true;this.lobby=true;
     this.hoverId=null;this.showCampBounds=false;this.mapAsset=getMapAsset();
+    this.buildingAssets=loadBuildingSprites();
     this.pixelBudget=Infinity;this.slowRenderFrames=0;
     this.heroAttacks=new HeroAttackAnimations();
     loadHeroSprites();
@@ -152,7 +154,7 @@ export class Renderer {
     this.slowRenderFrames=0;
     const bounds=this.canvas.getBoundingClientRect();
     this.w=Math.max(1,bounds.width);this.h=Math.max(1,bounds.height);
-    this.dpr=Math.min(window.devicePixelRatio||1,2,Math.sqrt(this.pixelBudget/(this.w*this.h)));
+    this.dpr=Math.min(window.devicePixelRatio||1,2,Math.max(1,Math.sqrt(this.pixelBudget/(this.w*this.h))));
     this.canvas.width=Math.round(this.w*this.dpr);this.canvas.height=Math.round(this.h*this.dpr);
   }
   screenToWorld(x,y){return {x:(x-this.w/2)/this.zoom+this.camera.x,y:(y-this.h/2)/this.zoom+this.camera.y};}
@@ -205,11 +207,18 @@ export class Renderer {
       }else c.drawImage(source,MAP_IMAGE.x,MAP_IMAGE.y,MAP_IMAGE.width,MAP_IMAGE.height);
     }
     else c.drawImage(this.terrain,0,0,WORLD.width,WORLD.height);
+    const buildingsReady=this.mapAsset.ready&&buildingSpritesReady(this.buildingAssets);
+    if(buildingsReady)drawBuildingGround(c,this.buildingAssets.ground,this.camera.x-halfW,this.camera.y-halfH,this.camera.x+halfW,this.camera.y+halfH);
     // The terrain reference is a baked image. Overlay clear ground and stumps where trees were cut.
     for(const [index]of game.cutTrees||[]){const tree=TREES[index];if(Math.abs(tree.x-this.camera.x)>halfW+100||Math.abs(tree.y-this.camera.y)>halfH+100)continue;circle(c,tree.x,tree.y,64,'#384936');circle(c,tree.x,tree.y,13,'#817052','#b0a079',2);}
     for(const tree of game.plantedTrees||[])if(tree.until>game.time)this.drawTree(c,tree.x,tree.y,1.3,false,random(17));
     if(p)this.drawFog(c,owner,p.team,halfW,halfH);
-    BASES.forEach((b,team)=>{const glow=c.createRadialGradient(b.x,b.y,30,b.x,b.y,300);glow.addColorStop(0,team?'rgba(204,103,75,.12)':'rgba(126,202,162,.12)');glow.addColorStop(1,'transparent');circle(c,b.x,b.y,300,glow);});
+    BASES.forEach((b,team)=>{
+      if(Math.abs(b.x-this.camera.x)>halfW+300||Math.abs(b.y-this.camera.y)>halfH+300)return;
+      const glow=c.createRadialGradient(b.x,b.y,30,b.x,b.y,300);
+      glow.addColorStop(0,team?'rgba(204,103,75,.12)':'rgba(126,202,162,.12)');
+      glow.addColorStop(1,'transparent');circle(c,b.x,b.y,300,glow);
+    });
     const camps=game.camps||CAMP_LAYOUT;
     for(const camp of camps){
       if(Math.abs(camp.x-this.camera.x)>halfW+500||Math.abs(camp.y-this.camera.y)>halfH+500)continue;
@@ -234,7 +243,7 @@ export class Renderer {
     const {entities,auraEntities}=visibleRenderUnits(game,p,this.camera,halfW,halfH);
     drawWorldObjectives(c,game,this.zoom);
     for(const e of auraEntities)drawUnitCombatEffects(c,e,game,this.zoom,'ground');
-    for(const e of entities){if(this.zoom<.15)this.drawOverviewEntity(c,e);else if(BUILDINGS.has(e.kind))this.drawBuilding(c,e,game,time);else this.drawUnit(c,e,game,time);}
+    for(const e of entities){if(this.zoom<.15)this.drawOverviewEntity(c,e);else if(BUILDINGS.has(e.kind))this.drawBuilding(c,e,game,time,buildingsReady);else this.drawUnit(c,e,game,time);}
     for(const e of auraEntities)drawUnitCombatEffects(c,e,game,this.zoom,'above');
     for(const e of game.effects||[]){const padding=(e.radius||80)+300;
       if(Math.max(e.x,e.tx??e.x)<this.camera.x-halfW-padding||Math.min(e.x,e.tx??e.x)>this.camera.x+halfW+padding||Math.max(e.y,e.ty??e.y)<this.camera.y-halfH-padding||Math.min(e.y,e.ty??e.y)>this.camera.y+halfH+padding)continue;
@@ -246,7 +255,7 @@ export class Renderer {
     if(p?.recallTimer>0){circle(c,p.x,p.y,90+Math.sin(time*8)*6,null,'#9bd9d6',2/this.zoom);c.save();c.translate(p.x,p.y);c.rotate(time*2);poly(c,[[-55,-55],[55,-55],[55,55],[-55,55]],null,'#b4e4d9',1/this.zoom);c.restore();}
     c.restore();
     const vignette=c.createRadialGradient(this.w/2,this.h/2,this.h*.4,this.w/2,this.h/2,this.w*.8);vignette.addColorStop(0,'transparent');vignette.addColorStop(1,'rgba(8,16,17,.25)');c.fillStyle=vignette;c.fillRect(0,0,this.w,this.h);
-    for(const e of entities)this.drawEntityLabel(c,e,game);
+    for(const e of entities)this.drawEntityLabel(c,e,game,buildingsReady);
     for(const shop of MAP_OBJECTIVES.ent_dota_shop.slice(2)){const point=this.worldToScreen(shop.x,shop.y);circle(c,point.x,point.y,8,'#b9934d','#f0d28c',2);if(this.zoom>.15)this.label(c,'神秘商店',point.x,point.y-20,'#e1c486',11);}
     if(this.showCampBounds)for(const camp of camps){const screen=this.worldToScreen(camp.x,camp.y);if(screen.x<-100||screen.y<-50||screen.x>this.w+100||screen.y>this.h+50)continue;const name=this.zoom<.15?`${camp.campId} ${CAMP_NAMES[camp.type]||'野怪'}`:`${CAMP_NAMES[camp.type]||'野怪'}营地 · ${camp.campId}${camp.blocked?' · 封野':''}`;this.label(c,name,screen.x,screen.y-18,CAMP_COLORS[camp.type]||'#dfc58d',11);}
     if(p?.dead){c.fillStyle='rgba(17,23,24,.4)';c.fillRect(0,0,this.w,this.h);}
@@ -280,7 +289,7 @@ export class Renderer {
     c.save();c.font=`500 ${size}px "Segoe UI","Microsoft YaHei",sans-serif`;c.textAlign='center';c.textBaseline='middle';
     const width=c.measureText(text).width+12;c.fillStyle='rgba(11,18,17,.82)';c.fillRect(x-width/2,y-9,width,18);c.fillStyle=color;c.fillText(text,x,y);c.restore();
   }
-  drawEntityLabel(c,e,game){
+  drawEntityLabel(c,e,game,spritesReady){
     const selected=(game.selectedIds||[game.selectedId||game.player?.id]).includes(e.id),hovered=e.id===this.hoverId,hero=e.kind==='hero'||e.kind==='illusion',building=BUILDINGS.has(e.kind),neutral=e.kind==='neutral';
     if(e.dead&&!selected&&!hovered)return;
     if(this.zoom<.15){if(selected||hovered){const p=this.worldToScreen(e.x,e.y);circle(c,p.x,p.y,7,null,'#f4e9af',1.3);this.label(c,e.name||HEROES[e.heroId]?.name||'单位',p.x,p.y-16,unitColor(e),11);}return;}
@@ -292,7 +301,8 @@ export class Renderer {
       circle(c,p.x,p.y,Math.max(5,(e.radius||24)*this.zoom),null,selected?'rgba(241,232,171,.6)':'rgba(228,232,206,.4)',1);c.restore();
     }
     const roshan=e.isRoshan||e.neutralId==='roshan'||e.sourceId==='npc_dota_roshan'||e.name==='肉山';
-    const modelTop=hero?Math.max(26,heroSpriteLabelHeight(e,game.time)*this.zoom):neutral?Math.max(22,35*(roshan?5:e.ancient?3.3:2.5)*this.zoom):building?visualRadius:Math.max(14,22*2.3*this.zoom);
+    const buildingTop=building&&spritesReady&&!e.dead?Math.max(visualRadius,buildingSpriteHeight(e)*this.zoom):visualRadius;
+    const modelTop=hero?Math.max(26,heroSpriteLabelHeight(e,game.time)*this.zoom):neutral?Math.max(22,35*(roshan?5:e.ancient?3.3:2.5)*this.zoom):building?buildingTop:Math.max(14,22*2.3*this.zoom);
     const y=p.y-modelTop-9,width=hero?62:building?(e.kind==='ancient'?84:58):neutral?46:30;
     if(!e.dead&&e.kind!=='filler'&&e.kind!=='fountain'){
       this.healthbar(c,p.x,y,e.hp/e.maxHp,width,color,hero||building?5:4);
@@ -319,7 +329,7 @@ export class Renderer {
   drawOverviewEntity(c,e){
     const size=((e.kind==='hero'||e.kind==='illusion')?3:e.kind==='ancient'?4:2)/this.zoom,color=e.dead?'#77766b':e.isPlayer?'#fff1b7':unitColor(e);
     c.save();if(e.kind==='tower'||e.kind==='barracks'){c.fillStyle=color;c.fillRect(e.x-size,e.y-size,size*2,size*2);}
-    else if(e.kind==='hero'||e.kind==='illusion'||e.kind==='ancient')circle(c,e.x,e.y,size,color,'#17251e',.8/this.zoom);c.restore();
+    else if(e.kind==='hero'||e.kind==='illusion'||BUILDINGS.has(e.kind))circle(c,e.x,e.y,size,color,'#17251e',.8/this.zoom);c.restore();
   }
   renderLobby(c,t){
     const w=this.w,h=this.h;const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#1d2b2b');sky.addColorStop(.45,'#415650');sky.addColorStop(1,'#142321');c.fillStyle=sky;c.fillRect(0,0,w,h);
@@ -331,18 +341,21 @@ export class Renderer {
     for(let i=0;i<38;i++){const x=((i*137.7+t*(4+i%5))%(w+100))-50,y=h*.15+((i*79.1+Math.sin(t*.3+i)*35)%(h*.75));circle(c,x,y,i%3===0?1.6:.7,`rgba(223,189,122,${.15+Math.sin(t+i)*.1})`);}
     const dark=c.createLinearGradient(0,0,w,0);dark.addColorStop(0,'rgba(14,20,21,.97)');dark.addColorStop(.34,'rgba(14,20,21,.79)');dark.addColorStop(.65,'rgba(14,20,21,.12)');dark.addColorStop(1,'rgba(14,20,21,.2)');c.fillStyle=dark;c.fillRect(0,0,w,h);
   }
-  drawBuilding(c,e,game,t){
+  drawBuilding(c,e,game,t,spritesReady){
     const color=unitColor(e),ancient=e.kind==='ancient',radius=Math.max(55,e.radius||72);c.save();c.translate(e.x,e.y);
     if(e.dead){
-      // Opaque rubble also covers the original intact model baked into the JPG.
-      const r=Math.max(e.kind==='filler'?95:155,radius*1.65),rnd=random([...e.id].reduce((a,v)=>a+v.charCodeAt(0),19));
-      const scar=c.createRadialGradient(0,-r*.15,r*.65,0,-r*.15,r*1.25);scar.addColorStop(0,'#30382f');scar.addColorStop(.68,'#30382f');scar.addColorStop(1,'rgba(34,42,34,0)');
-      circle(c,0,-r*.15,r*1.25,scar);
-      poly(c,[[-r*.83,-r*.28],[-r*.61,-r*.81],[r*.12,-r*.91],[r*.79,-r*.51],[r*.91,r*.24],[r*.24,r*.65],[-r*.63,r*.53]],e.team?'#3f3933':'#424a3c','#262d26',2);
+      const r=spritesReady?radius*1.12:Math.max(e.kind==='filler'?95:155,radius*1.65);
+      const rnd=random([...e.id].reduce((a,v)=>a+v.charCodeAt(0),19));
+      if(!spritesReady){
+        const scar=c.createRadialGradient(0,-r*.15,r*.65,0,-r*.15,r*1.25);
+        scar.addColorStop(0,'#30382f');scar.addColorStop(.68,'#30382f');scar.addColorStop(1,'rgba(34,42,34,0)');
+        circle(c,0,-r*.15,r*1.25,scar);
+        poly(c,[[-r*.83,-r*.28],[-r*.61,-r*.81],[r*.12,-r*.91],[r*.79,-r*.51],[r*.91,r*.24],[r*.24,r*.65],[-r*.63,r*.53]],e.team?'#3f3933':'#424a3c','#262d26',2);
+      }
       for(let i=0;i<11;i++){const x=(rnd()-.5)*r*1.4,y=(rnd()-.5)*r,s=12+rnd()*r*.22;poly(c,[[x-s,y],[x-s*.4,y-s*.7],[x+s*.65,y-s*.6],[x+s,y+s*.4],[x-s*.2,y+s*.65]],i%3?'#686955':'#898672','#343c31',1);}
       c.globalAlpha=.6;line(c,[{x:-24,y:-24},{x:24,y:24}],'#b0a58a',3/this.zoom);line(c,[{x:24,y:-24},{x:-24,y:24}],'#b0a58a',3/this.zoom);c.restore();return;
     }
-    // The real map supplies the building art; overlays communicate live state.
+    if(spritesReady)drawBuildingSprite(c,this.buildingAssets.sprite,e);
     c.globalAlpha=e.kind==='filler' ? .22 : .5;
     if(e.kind==='barracks'){
       poly(c,[[-radius,-radius*.7],[radius,-radius*.7],[radius,radius*.7],[-radius,radius*.7]],null,color,1.4/this.zoom);
@@ -567,6 +580,8 @@ export class Renderer {
       if(e.kind==='tower'){const r=e.tier===4?2.1:2.4;c.fillRect(x-r,y-r,r*2,r*2);c.strokeStyle=e.dead?'#363c32':'#18281e';c.lineWidth=.7;c.strokeRect(x-r,y-r,r*2,r*2);}
       else if(e.kind==='barracks'){c.fillRect(x-1.5,y-1,3,2);}
       else if(e.kind==='ancient'){poly(c,[[x,y-4.3],[x+4.3,y],[x,y+4.3],[x-4.3,y]],color,'#14241d',1);}
+      else if(e.kind==='fountain')circle(c,x,y,2.4,null,color,1);
+      else if(e.kind==='filler')circle(c,x,y,1,color);
       else if(e.kind==='hero'){circle(c,x,y,e.isPlayer?3.2:2.6,color,'#13221b',.8);}
       else if(e.kind==='neutral'){if(e.isRoshan||e.sourceId==='npc_dota_roshan')circle(c,x,y,2.6,'#dca185','#241f1a',.7);}
       else if(e.kind==='creep')circle(c,x,y,.9,color);

@@ -7,8 +7,29 @@ import {snapshotState} from '../server/snapshot.mjs';
 import {serializeMatch,restoreMatch} from '../src/game-save.js';
 import {createMeta} from '../src/inventory.js';
 import {CoopGame} from '../server/coop-game.mjs';
+import {BUILDING_KINDS,building} from '../src/building-types.js';
+import {teamCanSeePoint} from '../src/vision.js';
 
 const command=(action,args=[],slotGuards=[])=>({type:'command',id:1,action,args,slotGuards});
+test('all building types are public in fog without revealing the surrounding area or heroes',()=>{
+ const game=new Game({seed:42});
+ for(const team of [0,1]){
+  const viewer=game.entities.find(e=>e.kind==='hero'&&e.team===team);
+  const enemy=game.entities.find(e=>e.kind==='hero'&&e.team!==team);
+  const enemyBase=game.entities.filter(e=>building(e)&&e.team!==team&&!teamCanSeePoint(game,team,e));
+  assert.deepEqual(new Set(enemyBase.map(e=>e.kind)),new Set(BUILDING_KINDS));
+  assert.equal(game.canSee(viewer,enemy),false);
+  const state=snapshotState(game,team);
+  const client=new NetworkGame({state,playerId:viewer.id});
+  for(const structure of enemyBase){
+   assert.equal(game.canSee(viewer,structure),true,structure.kind);
+   const received=state.entities.find(e=>e.id===structure.id);
+   assert.ok(received,structure.kind);
+   assert.equal(client.canSee(client.player,received),true,structure.kind);
+  }
+  assert.equal(state.entities.some(e=>e.id===enemy.id),false);
+ }
+});
 test('7.42 world rewards, glyph charges and map objectives survive local save and public snapshots',()=>{
  const g=new Game({hero:'chaos_knight'});g.glyphStates[0].rechargeAt=[360];g.glyphStates[0].cooldownUntil=7;g.tormentorDeaths=2;g.tormentorRespawnAt=1234;g.roshanDeaths=3;
  g.worldObjectives[0].collectedPeriod=2;g.madstoneDrops=[{id:'stone:1',x:100,y:100,amount:3,expiresAt:20}];

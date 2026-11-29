@@ -4,6 +4,7 @@ import {NAV_GRID} from './nav-data.js';
 import {terrainHeightAt} from './terrain-height.js';
 import {hasStatusFlag} from './hero-runtime.js';
 import {alive} from './item-common.js';
+import {building} from './building-types.js';
 
 const {cols,rows,cellSize}=NAV_GRID;
 const cellCount=cols*rows,cliffRise=64,treeBlockRise=192,rayCacheLimit=8192,memorySeconds=15;
@@ -134,7 +135,7 @@ export function hasTeamTrueSight(g,team,target){
 
 function targetVisible(g,state,viewer,target){
  const team=viewer.team;
- if((isTeam(team)&&team===target.team)||viewer===target)return true;
+ if(building(target)||(isTeam(team)&&team===target.team)||viewer===target)return true;
  if(isTeam(team)&&revealedBy(g,team,target,'gem'))return true;
  if(hasStatusFlag(g,target,'smoked'))return false;
  const visible=isTeam(team)?teamSeesPoint(g,state,team,target):sourceSeesPoint(g,state,viewer,target);

@@ -6,6 +6,14 @@ Navigation update, **2026-11-24**: the shipped `maps/dota.gnv` was located and d
 
 The user explicitly chose to keep the **7.41 high resolution photographic image** while using **7.42 navigation**. Original image bytes and projection remain unchanged. Current native overview art and exact minimap bounds are retained as research. The historical river-analysis polygon is retained but has no renderer consumer. A discrete terrain grid does not certify continuous hull geometry or complete client vision/height behavior.
 
+## 2D building artwork
+
+The twelve transparent building sprites come from the tower, melee and ranged barracks, ancient, filler, and fountain resources for both factions. The source models are the `model` entries in [the 7.42 compiled entity export](maps/7.42/entities.json). The meshes and materials came from the installed Valve 7.42a client, Steam build 26936712 and SourceRevision 11278692. The offline renderer uses one orthographic camera and a facade angle selected per model so both factions face the player. Canvas draws the shared texture atlas at the 7.42 entity coordinates.
+
+The ground atlas repairs 52 local areas of the selected 7.41 image, using [7.41 building coordinates](buildings-7.41.json) to locate the baked art. The repair is an inpainted overlay at native raster resolution. It approximates the surface under the old model and its shadow. The original JPEG and its map calibration remain the backdrop.
+
+To reproduce the atlases, export the twelve `models/props_structures/` resources with Source 2 Viewer CLI 20.1 using `-f <model.vmdl_c> -d --gltf_export_format glb --gltf_export_materials` against the installed `game/dota/pak01_dir.vpk`. Keep each `<model>.glb` and its PNG textures in `artifacts/building-sprites/models/<model>/`. Extract the npm tarball for Three.js 0.170.0 into `artifacts/building-sprites/package/`. Run `node scripts/render-building-sprites.mjs` and then `python scripts/pack-building-sprites.py` with Pillow, NumPy, and OpenCV installed. Both atlases are decoded once per page. Ground repairs are culled to the camera, and the adaptive battlefield paint resolution has a one-CSS-pixel floor on displays that support it.
+
 Verified on **2026-10-24**. Gameplay target: **7.41f**. Geometry snapshot: **7.41**.
 
 The implementation uses actual exported entity coordinates, lane paths, neutral spawn triggers, tree positions and traversal samples. It does not invent a symmetric layout. The available map export is not sufficient to certify that every collision cell is identical to the current 7.41f game binary.
