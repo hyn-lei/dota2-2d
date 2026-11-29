@@ -13,7 +13,7 @@
 
 ## 正在推进
 
-- 用户优先要求的建筑已接入 12 张原版资源生成的透明精灵及 52 处底图局部修复。双方正面朝向统一视角，五类建筑在迷雾中公开。高像素负载时画布保留 CSS 像素分辨率。定向验证覆盖双方单机与联机快照、Chromium 近景与废墟、敌方遗迹迷雾显示、7.42 导航和 AI 战术。发布构建和静态校验通过，前端版本 `71d2e95…b051c`。[素材](research/map-sources.md#2d-building-artwork) · [可见性](vision-runtime-sources.md) · [发布工作流](https://github.com/hyn-lei/dota2-2d/actions/workflows/docker.yml?query=branch%3Amain)
+- 用户优先要求的建筑已接入 12 张原版资源生成的透明精灵及 52 处底图局部修复。双方正面朝向统一视角，五类建筑在迷雾中公开。高像素负载时画布保留 CSS 像素分辨率。定向验证覆盖双方单机与联机快照、Chromium 近景与废墟、敌方遗迹迷雾显示、7.42 导航和 AI 战术。发布构建和静态校验通过，前端版本 `71d2e95…b051c`。首轮 CI 的 WebSocket 用例仍预期敌方遗迹隐藏，按新规则修正后，实际 WebSocket 用例验证建筑公开和隐藏英雄状态过滤均通过。[素材](research/map-sources.md#2d-building-artwork) · [可见性](vision-runtime-sources.md) · [首轮 CI](https://github.com/hyn-lei/dota2-2d/actions/runs/46240110894)
 
 - B1 剩余的英雄反补适用条件与攻修、建筑边界。已保留 7.42a 兵线原始样本。优先取得当前阵容和可用原版客户端的证据。
 - B2 击杀与助攻收益已通过定向验证。覆盖官方基础赏金和助攻公式、拥有单位、近期与过期贡献、阵亡提供者、零伤害、有效直接治疗及满级经验边界。客户端未覆盖的例外见[击杀规则](hero-kill-sources.md)。

@@ -95,7 +95,7 @@ test('co-op seats share observed opponents without receiving their unseen state 
  assert.ok(!first.state.entities.some(e=>e.id===enemy.id));
  assert.ok(first.state.buildingsRemaining.every(remaining=>remaining.tower===11&&remaining.barracks===6));
  assert.ok(first.state.entities.some(e=>e.team===0&&e.kind==='ancient'&&e.protected===true));
- assert.ok(!first.state.entities.some(e=>e.team===1&&e.kind==='ancient'));
+ assert.ok(first.state.entities.some(e=>e.team===1&&e.kind==='ancient'&&e.protected===true));
 
  Object.assign(a,{x:9856,y:9792});
  Object.assign(enemy,{x:9856,y:10048});
