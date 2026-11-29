@@ -2,7 +2,7 @@ import {NEUTRAL_ABILITIES} from './unit-data.js';
 import {UNIT_SKILL_UI} from './unit-skill-data.js';
 import {ITEM_BY_ID} from './item-data.js';
 import {MARTYRDOM} from './chen-data.js';
-import {creatureActiveIds,creatureSkill,creatureRank} from './neutral-runtime.js';
+import {creatureActiveIds,creatureSkill,creatureRank,HEAVY_ATTACK_HEAL_PCT} from './neutral-runtime.js';
 import {ZEALOT_GROWTH_ID,ZEALOT_GROWTH_DESCRIPTION,zealotGrowthAt} from './zealot-growth.js';
 
 import {flagbearerMagicResistance} from './unit-auras.js';
@@ -42,6 +42,8 @@ export function unitSkill(g,unit,id){
  });
  if(data.damage&&numeric(data.damage)&&!rows.some(([label])=>label==='伤害'))rows.unshift(['伤害',creatureRank(unit,data.damage)]);
  const activeIndex=creatureActiveIds(unit).indexOf(id);
- return {id,name:text(ui.name),description:substitute(ui.description),notes:(ui.notes||[]).map(substitute),image:ui.image,passive,mana,cooldown,remaining,range:creatureRank(unit,data.castRange),castPoint:creatureRank(unit,data.castPoint),rows,locked,activeIndex,active:id.startsWith('backdoor_protection')?!!unit.backdoorActive:null};
+ let description=substitute(ui.description);
+ if(id==='creep_siege')description+=`普通攻击命中敌方时，回复实际扣除生命值的 ${HEAVY_ATTACK_HEAL_PCT}%。`;
+ return {id,name:text(ui.name),description,notes:(ui.notes||[]).map(substitute),image:ui.image,passive,mana,cooldown,remaining,range:creatureRank(unit,data.castRange),castPoint:creatureRank(unit,data.castPoint),rows,locked,activeIndex,active:id.startsWith('backdoor_protection')?!!unit.backdoorActive:null};
 }
 

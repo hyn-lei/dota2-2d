@@ -4,6 +4,7 @@ import { arena } from './skill-arena.mjs';
 import { serializeMatch,parseMatch,restoreMatch } from '../src/game-save.js';
 import { tickAttacks } from '../src/attack-projectiles.js';
 import { physicalDamageMultiplier } from '../src/hero-stats.js';
+import {BUILDING_STATS,LANE_CREEPS} from '../src/unit-data.js';
 
 for(const kind of ['tower','fountain','creep','neutral','hero'])test(`${kind} ranged attacks settle only at actual arrival`,()=>{
  const {g,p,e}=arena('windranger',[0,0,0,0]);e.x=p.x+600;
@@ -37,6 +38,62 @@ test('Skadi slow and lifesteal start at impact and armor is read at that moment'
  const shot=g.pendingSpells[0],damage=shot.result.damage;e.armor=20;g.step(.2);
  assert.equal(p.hp,100);assert.equal(e.statuses['itemSlow:skadi'],undefined);assert.equal(e.hp,4000);
  g.step(.4);assert.ok(Math.abs(4000-e.hp-damage*physicalDamageMultiplier(20))<.001);assert.ok(p.hp>100);assert.ok(e.statuses['itemSlow:skadi']);
+});
+test('Heavy tower attacks restore twenty percent of the damage actually dealt to an armored tower',()=>{
+ const {g,p}=arena('windranger',[0,0,0,0]);
+ const tower=g._unit('tower',p.team,p.x,p.y,{...BUILDING_STATS.tower1,tier:1});
+ tower.hp=100;
+ const enemy=g._unit('tower',1-p.team,p.x+400,p.y,{...BUILDING_STATS.tower1,tier:1,armor:20,backdoorActive:true});
+ g.entities=[p,tower,enemy];g._index();
+ const baseHealth=enemy.hp;
+ g._towerTick(tower);
+ const shot=g.pendingSpells.find(attack=>attack.sourceId===tower.id);
+ assert.ok(shot);
+ assert.equal(tower.hp,100);
+ assert.equal(enemy.hp,baseHealth);
+ g.time+=1;tickAttacks(g);
+ const damage=baseHealth-enemy.hp;
+ assert.ok(damage>0&&damage<shot.result.damage);
+ assert.ok(Math.abs(tower.hp-100-damage*.2)<1e-8);
+});
+test('Heavy siege creep healing limits overkill to health lost and caps the attacker at full health',()=>{
+ const {g,p,e,c}=arena('windranger',[0,0,0,0]);
+ const siege=g._unit('creep',p.team,p.x,p.y,LANE_CREEPS.siege);
+ siege.hp=100;
+ g.entities.push(siege);g._index();
+ e.hp=4;
+ assert.equal(g._attack(siege,e),true);
+ g.time+=1;tickAttacks(g);
+ assert.equal(e.dead,true);
+ assert.ok(Math.abs(siege.hp-100.8)<1e-8);
+ siege.hp=siege.maxHp-.5;siege.attackCooldown=0;c.hp=10;
+ assert.equal(g._attack(siege,c),true);
+ g.time+=1;tickAttacks(g);
+ assert.equal(c.dead,true);
+ assert.equal(siege.hp,siege.maxHp);
+});
+test('Heavy attackers gain no health from friendly denies, canceled attacks or fully absorbed hits',()=>{
+ const {g,p,e,c}=arena('windranger',[0,0,0,0]);
+ const siege=g._unit('summon',p.team,p.x,p.y,{...LANE_CREEPS.siege,ownerId:p.id});
+ siege.hp=100;
+ g.entities.push(siege);g._index();
+ assert.equal(g._attack(siege,e,{attackReleased:true}),true);
+ e.projectileDisjoint=1;
+ g.time+=1;tickAttacks(g);
+ assert.equal(siege.hp,100);
+ assert.equal(e.hp,4000);
+ e.statuses.barrier={id:'barrier',startedAt:g.time,until:g.time+5,barrier:1000};
+ siege.attackCooldown=0;
+ assert.equal(g._attack(siege,e,{attackReleased:true}),true);
+ g.time+=1;tickAttacks(g);
+ assert.ok(e.statuses.barrier.barrier<1000);
+ assert.equal(e.hp,4000);
+ assert.equal(siege.hp,100);
+ c.hp=1;c.team=p.team;siege.attackCooldown=0;
+ assert.equal(g._attack(siege,c,{attackReleased:true}),true);
+ g.time+=1;tickAttacks(g);
+ assert.equal(c.dead,true);
+ assert.equal(siege.hp,100);
 });
 test('a launched attack survives the attacker dying and resumes once from a save',()=>{
  const {g,p,e}=arena('windranger',[0,0,0,0]);e.x=p.x+600;p.attackCooldown=0;g._attack(p,e);p.attackCooldown=999;g.step(.2);

@@ -6,6 +6,8 @@ import {castMartyrdom,castAnoint} from './chen-runtime.js';
 import {heal,healInArea,areaHealingRecipients,alive,fighter,building,distance,forceMove} from './item-common.js';
 import {spendMana,restoreMana} from './mana-runtime.js';
 
+export const HEAVY_ATTACK_HEAL_PCT=20;
+
 const rank=(unit,raw,fallback=0)=>{
  const values=String((typeof raw==='object'?raw?.value:raw)??fallback).trim().split(/\s+/).map(Number);
  return values[Math.min(unit.abilityLevelBonus||0,values.length-1)]??fallback;
@@ -245,6 +247,9 @@ export function creatureAttackModifiers(g,unit,target,result){
  }
 }
 export function creatureAfterAttack(g,unit,target,result,dealt){
+ if(dealt>0&&unit.abilities?.includes('creep_siege')&&alive(unit)){
+  unit.hp=Math.min(unit.maxHp,unit.hp+dealt*HEAVY_ATTACK_HEAL_PCT/100);
+ }
  const statuses=liveStatuses(g,unit),lifesteal=statuses.reduce((n,s)=>n+(s.creatureLifesteal||0),0);
  if(dealt>0&&lifesteal)heal(g,unit,dealt*lifesteal/100,unit);
  for(const s of liveStatuses(g,target))if(s.creatureFrostArmor)debuff(g,unit,target,{id:'creatureFrostSlow',name:'寒冰盔甲减速',description:'寒冰盔甲降低攻击者移动与攻击速度。',values:{}},{slowPct:s.slowPctOnAttack,attackSlow:s.attackSlowOnAttack},s.slowDuration);
