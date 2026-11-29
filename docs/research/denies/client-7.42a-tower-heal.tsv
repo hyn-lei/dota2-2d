@@ -1,0 +1,13 @@
+# Dota 2 7.42a, Steam build 26936712, Client/Server 6997, SourceRevision 11278692.
+# Local dedicated dota map in progress; Windranger 560 units west of the Radiant mid tier 1, fixed tower max HP 2000.
+# ORDER fields after time/event: trial, HP, invulnerability, ranged attacker.
+# HEAL fields: trial, previous HP, healed HP. RESULT fields: trial, HP. CONTROL_FLIGHT gives the control HP at the late sample offset.
+2.3000001907349	ORDER	control	180	false	true
+2.9333333969116	CONTROL_FLIGHT	180
+3.7333335876465	RESULT	control	165
+5.1000003814697	ORDER	windup	180	false	true
+5.2000002861023	HEAL	windup	180	220
+6.5666670799255	RESULT	windup	220
+7.9000005722046	ORDER	projectile	180	false	true
+8.5333337783813	HEAL	projectile	180	220
+9.3666667938232	RESULT	projectile	203

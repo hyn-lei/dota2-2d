@@ -180,6 +180,32 @@ test('authority rejects protected tower denies and settles a valid ranged tower 
  assert.equal(client.player.gold-gold,50);
 });
 
+test('a tower healed above ten percent rejects release, but an in-flight deny lands after healing',()=>{
+ const {g,p,tower}=towerScene(new Game({hero:'drow_ranger'}));
+ const low=tower.maxHp*.09,healed=tower.maxHp*.11;
+ const windup=()=>{
+  p.attackCooldown=0;tower.hp=low;
+  attack(g,p,tower);
+  assert.ok(p.attackPhase);
+  return p.attackPhase.executeAt;
+ };
+ g.time=windup();tower.hp=healed;g._resolveOgreAttack(p);
+ assert.equal(g.pendingSpells.length,0);
+ assert.equal(tower.hp,healed);
+
+ g.time=windup();g._resolveOgreAttack(p);
+ assert.ok(g.pendingSpells.some(s=>s.type==='attack'&&s.targetId===tower.id));
+ tower.hp=healed;
+ const restored=restoreMatch(JSON.parse(serializeMatch(g)));
+ const target=restored.entities.find(e=>e.id===tower.id);
+ restored.time+=1;tickAttacks(restored);
+ assert.ok(target.hp>0&&target.hp<healed);
+
+ assert.equal(g.useGlyph().ok,true);
+ g.time+=1;tickAttacks(g);
+ assert.equal(tower.hp,healed);
+});
+
 test('backdoor repairs enemy damage without restoring damage from a tower deny',()=>{
  const {g,p,tower,enemy}=towerScene(new Game(),2);
  tower.hp=100;g._updateBackdoor();

@@ -292,10 +292,10 @@ export class Game {
     this.player.navPath=null;
   }
 
-  canDenyTarget(source,target,laneAttackReleased=false) {
+  canDenyTarget(source,target,healthCheckedOnRelease=false) {
     const wardBlocksCamp=Denies.isPlacedWard(target,this.time)&&source?.team===target.team&&
       this.camps.some(camp=>WorldRuntime.insideCampSpawnBounds(target,WorldRuntime.campSpawnBounds(camp)));
-    if(!Denies.canDenyTarget(source,target,this._combatOwner(source),wardBlocksCamp,laneAttackReleased))return false;
+    if(!Denies.canDenyTarget(source,target,this._combatOwner(source),wardBlocksCamp,healthCheckedOnRelease))return false;
     return !building(target)||!(target.attackImmune||this.isProtected(target)||Skills.isInvulnerable(this,target));
   }
   canAttackTarget(source,target) {
@@ -357,7 +357,7 @@ export class Game {
   damage(target, amount, source, type='physical', options={}) {
     if (!target || !alive(target) || this.status !== 'playing' || !Number.isFinite(amount) || amount <= 0) return 0;
     if(options.deny||source?.team===target.team){
-      if(!options.attack||!options.deny||!this.canDenyTarget(source,target,options.laneAttackReleased))return 0;
+      if(!options.attack||!options.deny||!this.canDenyTarget(source,target,options.denyHealthChecked))return 0;
     }
     if (this.isProtected(target)||target.kind==='droppedItem') return 0;
     if(target.attackImmune&&options.attack)return 0;
@@ -861,12 +861,14 @@ export class Game {
 
   _hitAttack(e,target,result){
     if(!alive(target)||Skills.isInvulnerable(this,target))return;
-    if(result.deny?!this.canDenyTarget(e,target,result.laneAttackReleased):e.team===target.team)return;
+    // A tower deny result is created only after its health check at release.
+    const denyHealthChecked=result.deny&&(target.kind==='tower'||result.laneAttackReleased);
+    if(result.deny?!this.canDenyTarget(e,target,denyHealthChecked):e.team===target.team)return;
     const evasion=this.combatStats(target).evasion;
     if(!result.trueStrike&&evasion&&this._random()*100<evasion){Skills.onAttackMiss?.(this,e,target);this._effect('text',target.x,target.y-40,{text:'MISS',life:.5,color:'#bfcdb1'});return;}
     if(!result.deny)result.damage=Skills.attackImpactDamage(this,target,result);
     let dealt=0;
-    dealt=this.damage(target,result.damage,e,'physical',{attack:true,deny:result.deny,laneAttackReleased:result.laneAttackReleased,
+    dealt=this.damage(target,result.damage,e,'physical',{attack:true,deny:result.deny,denyHealthChecked,
       itemPotency:result.itemPotency,ignoreBaseArmor:result.marksmanship,armorIgnorePct:result.cleave?.values.pierces_armor||0});
     if(!result.deny){
       Skills.afterAttack(this,e,target,result,dealt);
