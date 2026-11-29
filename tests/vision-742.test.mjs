@@ -43,6 +43,30 @@ test('The Swarm reveals and attaches to an enemy above the mid river at night',a
  assert.ok(target.hp<target.maxHp);assert.equal(target.statuses['weaverSwarm:'+h.id].armor,-1);
 });
 
+for(const method of ['Holy Persuasion','Dominator'])test(`${method} grants the converted creep's vision on the same tick`,async()=>{
+ const {Game}=await import('../src/engine.js');
+ const {tickWorldAbilities}=await import('../src/hero-runtime.js');
+ const {giveItem}=await import('../src/inventory.js');
+ const g=new Game({hero:method==='Holy Persuasion'?'chen':'axe'}),h=g.player;
+ g.time=310;Object.assign(h,{x:9984,y:9792,abilityLevels:[0,1,0,0],mana:200});
+ const creep=g._unit('neutral',2,9984,10048,{name:'Neutral'}),enemy=g._makeHero('axe',1,1,false,0);
+ Object.assign(enemy,{x:9984,y:10752});
+ g.entities=[h,creep,enemy];g._index();
+ assert.equal(g.canSee(h,creep),true);
+ assert.equal(g.canSee(h,enemy),false);
+ if(method==='Holy Persuasion'){
+  assert.equal(g.cast(1,creep).ok,true);
+  g.time=h.castPhase.executeAt;
+  assert.equal(g.canSee(h,enemy),false);
+  tickWorldAbilities(g);
+ }else{
+  assert.equal(giveItem(g,h,'helm_of_the_dominator').ok,true);
+  assert.equal(g.useItem(0,creep).ok,true);
+ }
+ assert.equal(creep.team,h.team);
+ assert.equal(g.canSee(h,enemy),true);
+});
+
 test('true sight requires ordinary team vision and does not reveal smoke',async()=>{
  const {canSeeEntity,hasTeamTrueSight,teamCanSeePoint}=await import('../src/vision.js');
  const viewer=unit('viewer',0,9856,9792,{visionDay:100,visionNight:100}),target=unit('target',1,9856,10048,{statuses:{hidden}});

@@ -37,7 +37,7 @@ const spellFields = ['type','sourceId','targetId','x','y','origin','start','dir'
 const locationFields=[['x','y'],['tx','ty'],['x1','y1'],['x2','y2']];
 const nestedLocations=['point','origin','start','from','to','destination'];
 const actionFields=['destination','movementInput','neutralCast','neutralChannel','order','worldInteraction','itemChannel',
- 'attackPhase','castPhase','channel','xMark','itemWindup','forcedMotion','creatureMotion','cloneHop','omnislash','chaosCharge','weaverTimeLapsePreview'];
+ 'teleportAttempts','attackPhase','castPhase','channel','xMark','itemWindup','forcedMotion','creatureMotion','cloneHop','omnislash','chaosCharge','weaverTimeLapsePreview'];
 
 function pointsVisible(record,canSee){
   return locationFields.every(([x,y])=>!Number.isFinite(record[x])||!Number.isFinite(record[y])||canSee({x:record[x],y:record[y]}));
@@ -78,8 +78,9 @@ export function snapshotState(game,team) {
     return location;
   }):game.camps;
   const objectives=fog?game.worldObjectives?.map(objective=>{
-    if(canSee(objective))return objective;
-    const {rune,collectedPeriod,...location}=objective;
+    const {runeBag,...observable}=objective;
+    if(canSee(observable))return observable;
+    const {rune,collectedPeriod,...location}=observable;
     return location.objectiveType==='outpost'&&location.team!==team?{...location,team:2}:location;
   }):game.worldObjectives;
   const buildingsRemaining=fog?[{tower:0,barracks:0},{tower:0,barracks:0}]:null;

@@ -8,6 +8,7 @@ import {BUILDING_KINDS} from './building-types.js';
 import {NEUTRAL_ACTIVE_HANDLERS} from './item-neutral-runtime.js';
 import {toggleArmlet} from './armlet-runtime.js';
 import {queueHarpoon,resolveHarpoon,startShiva} from './item-projectiles.js';
+import {invalidateTeamVision} from './vision.js';
 const {alive,distance,value:v,status,active,immune,invulnerable,heal,regen,allies,enemies,slow,dot,stun,dispel,forceMove,teleport,consume,refresh}=C;
 const handlers={...NEUTRAL_ACTIVE_HANDLERS};
 function define(ids,target,run,validate){for(const id of ids.split(' '))handlers[id]={target,run,validate};}
@@ -161,6 +162,7 @@ define('helm_of_the_dominator helm_of_the_overlord','enemyCreep',(g,h,e,p,target
  target.dominationBase||={damage:target.damage,armor:target.armor,hpRegen:target.hpRegen||0,manaRegen:target.manaRegen||0};
  const base=target.dominationBase;
  Object.assign(target,{team:h.team,kind:'summon',dominatedBy:h.id,dominatedItemUid:e.meta.uid,dominatedItemId:e.id,ownerId:h.id,campId:null,targetId:null,returning:false,name:target.name.replace(/ · 支配$/,'')+' · 支配',speed:v(i,'speed_base'),maxHp:Math.max(target.maxHp,v(i,'health_min')),damage:base.damage+v(i,'creep_bonus_damage'),armor:base.armor+v(i,'creep_bonus_armor'),hpRegen:base.hpRegen+v(i,'creep_bonus_hp_regen'),manaRegen:base.manaRegen+v(i,'creep_bonus_mp_regen'),goldMin:v(i,'bounty_gold'),goldMax:v(i,'bounty_gold'),abilityLevelBonus:v(i,'creep_ability_level_increase')});target.hp=target.maxHp;
+ invalidateTeamVision(g);
 },(g,h,e,p,target)=>target?.isRoshan||target?.zealot||(target?.ancient&&e.id!=='helm_of_the_overlord')?reject('此物品无法支配该目标'):g.entities.some(u=>u.dominatedBy===h.id&&alive(u)&&(u.lastHeroDamageAt??-Infinity)+v(e.item,'creep_damage_taken_cooldown')>g.time)?reject('被支配单位受伤后暂时无法再次支配'):null);
 define('gungir','point',(g,h,e,p)=>{for(const target of enemies(g,h,p,v(e.item,'radius')+(h.spellAoE||0))){if(!immune(g,target)){status(g,target,'itemRoot:'+e.id,e.item,{duration:v(e.item,'duration'),rooted:true,sourceId:h.id});}}pulse(g,p,e.item,v(e.item,'radius'));});
 define('rod_of_atos','enemyUnit',(g,h,e,p,target)=>disable(g,target,e.item,v(e.item,'duration'),{rooted:true},h));

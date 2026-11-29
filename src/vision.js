@@ -52,6 +52,11 @@ function stateFor(g){
  return state;
 }
 
+export function invalidateTeamVision(g){
+ const state=states.get(g);
+ if(state)state.entityList=null;
+}
+
 function groundLineClear(state,source,target){
  const from=cellOf(source),to=cellOf(target);
  if(from===to)return from>=0;

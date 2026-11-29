@@ -6,9 +6,11 @@ import {executeCommand} from '../server/commands.mjs';
 import {snapshotState} from '../server/snapshot.mjs';
 import {serializeMatch,restoreMatch} from '../src/game-save.js';
 import {createMeta} from '../src/inventory.js';
+import {useItem} from '../src/item-runtime.js';
 import {CoopGame} from '../server/coop-game.mjs';
 import {BUILDING_KINDS,building} from '../src/building-types.js';
 import {teamCanSeePoint} from '../src/vision.js';
+import {tickWorld} from '../src/world-runtime.js';
 
 const command=(action,args=[],slotGuards=[])=>({type:'command',id:1,action,args,slotGuards});
 test('all building types are public in fog without revealing the surrounding area or heroes',()=>{
@@ -30,6 +32,55 @@ test('all building types are public in fog without revealing the surrounding are
   assert.equal(state.entities.some(e=>e.id===enemy.id),false);
  }
 });
+
+test('a tower in fog stays public while its teleport attempts stay with its team',()=>{
+ const game=new Game({seed:42});
+ const [caster,ally]=game.entities.filter(entity=>entity.kind==='hero'&&entity.team===1);
+ const tower=game.entities.find(entity=>entity.kind==='tower'&&entity.team===caster.team&&entity.tier===3);
+ assert.equal(teamCanSeePoint(game,0,tower),false);
+ assert.equal(game.canSee(game.player,caster),false);
+
+ game.time=10;
+ assert.equal(useItem(game,caster,0,tower,'tp').ok,true);
+ game.time=11;
+ assert.equal(useItem(game,ally,0,tower,'tp').ok,true);
+ assert.equal(ally.recallDuration,5);
+
+ const friendly=snapshotState(game,caster.team);
+ const friendlyTower=friendly.entities.find(entity=>entity.id===tower.id);
+ assert.deepEqual(friendlyTower.teleportAttempts,[{startedAt:10},{startedAt:11}]);
+ assert.equal(friendly.entities.find(entity=>entity.id===ally.id).itemChannel.targetId,tower.id);
+
+ const opposing=snapshotState(game,0);
+ const publicTower=opposing.entities.find(entity=>entity.id===tower.id);
+ assert.equal(publicTower.hp,tower.hp);
+ assert.equal(publicTower.teleportAttempts,undefined);
+ assert.ok(!opposing.entities.some(entity=>entity.id===caster.id||entity.id===ally.id));
+});
+
+test('team snapshots reveal an observed power rune and keep future rune draws private',()=>{
+ const game=new Game({seed:42});
+ game.time=360;
+ tickWorld(game,0);
+ const sites=game.worldObjectives.filter(site=>site.objectiveType==='powerRune');
+ const [firstSite]=sites,activeSite=sites.find(site=>site.rune);
+ const futureRunes=[...firstSite.runeBag];
+ assert.ok(futureRunes.length>0);
+ assert.ok(sites.every(site=>!teamCanSeePoint(game,0,site)));
+
+ const hidden=snapshotState(game,0).worldObjectives;
+ assert.equal(hidden.find(site=>site.id===activeSite.id).rune,undefined);
+ assert.equal(hidden.find(site=>site.id===firstSite.id).runeBag,undefined);
+
+ for(const site of sites)game.entities.push(game._unit('ward',0,site.x,site.y,{wardType:'observer'}));
+ const observed=snapshotState(game,0).worldObjectives;
+ assert.equal(observed.find(site=>site.id===activeSite.id).rune,activeSite.rune);
+ assert.equal(observed.find(site=>site.id===firstSite.id).runeBag,undefined);
+
+ const restored=restoreMatch(JSON.parse(serializeMatch(game)));
+ assert.deepEqual(restored.worldObjectives.find(site=>site.id===firstSite.id).runeBag,futureRunes);
+});
+
 test('7.42 world rewards, glyph charges and map objectives survive local save and public snapshots',()=>{
  const g=new Game({hero:'chaos_knight'});g.glyphStates[0].rechargeAt=[360];g.glyphStates[0].cooldownUntil=7;g.tormentorDeaths=2;g.tormentorRespawnAt=1234;g.roshanDeaths=3;
  g.worldObjectives[0].collectedPeriod=2;g.madstoneDrops=[{id:'stone:1',x:100,y:100,amount:3,expiresAt:20}];

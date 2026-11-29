@@ -13,6 +13,7 @@ import {buildingSpriteHeight,buildingSpritesReady,drawBuildingGround,drawBuildin
 
 const TAU = Math.PI * 2;
 const MAX_RENDER_PIXELS = 1500000;
+const MAX_CACHED_SHADING_PIXELS = 8300000;
 const SLOW_RENDER_MS = 20;
 const SLOW_RENDER_FRAMES = 8;
 const clamp = (n,a,b) => Math.max(a,Math.min(b,n));
@@ -156,6 +157,10 @@ export class Renderer {
     this.w=Math.max(1,bounds.width);this.h=Math.max(1,bounds.height);
     this.dpr=Math.min(window.devicePixelRatio||1,2,Math.max(1,Math.sqrt(this.pixelBudget/(this.w*this.h))));
     this.canvas.width=Math.round(this.w*this.dpr);this.canvas.height=Math.round(this.h*this.dpr);
+    const pixels=this.canvas.width*this.canvas.height;
+    this.cacheShading=this.pixelBudget!==Infinity&&pixels>MAX_RENDER_PIXELS&&pixels<=MAX_CACHED_SHADING_PIXELS;
+    this.vignette=null;
+    this.fogRaster=null;
   }
   screenToWorld(x,y){return {x:(x-this.w/2)/this.zoom+this.camera.x,y:(y-this.h/2)/this.zoom+this.camera.y};}
   worldToScreen(x,y){return {x:(x-this.camera.x)*this.zoom+this.w/2,y:(y-this.camera.y)*this.zoom+this.h/2};}
@@ -190,7 +195,7 @@ export class Renderer {
     }
     const startedAt=performance.now();
     const owner=game;game=game?.renderView?.()||game;
-    this.frame++;const c=this.ctx;c.setTransform(this.dpr,0,0,this.dpr,0,0);c.clearRect(0,0,this.w,this.h);
+    this.frame++;const c=this.ctx;c.setTransform(this.dpr,0,0,this.dpr,0,0);
     if(!game){this.renderLobby(c,time);return;}
     this.heroAttacks.update(game,owner);
     const p=game.player;
@@ -254,7 +259,7 @@ export class Renderer {
     if(this.marker){const age=(performance.now()-this.marker.at)/1000;if(age<.8){c.save();c.translate(this.marker.x,this.marker.y);c.scale(1/this.zoom,1/this.zoom);c.globalAlpha=1-age/.8;const r=10+age*22;circle(c,0,0,r,null,'#d2e5a3',1.5);for(let i=0;i<4;i++){c.save();c.rotate(i*TAU/4);poly(c,[[0,-r],[-3,-r-5],[3,-r-5]],'#d2e5a3');c.restore();}c.restore();}else this.marker=null;}
     if(p?.recallTimer>0){circle(c,p.x,p.y,90+Math.sin(time*8)*6,null,'#9bd9d6',2/this.zoom);c.save();c.translate(p.x,p.y);c.rotate(time*2);poly(c,[[-55,-55],[55,-55],[55,55],[-55,55]],null,'#b4e4d9',1/this.zoom);c.restore();}
     c.restore();
-    const vignette=c.createRadialGradient(this.w/2,this.h/2,this.h*.4,this.w/2,this.h/2,this.w*.8);vignette.addColorStop(0,'transparent');vignette.addColorStop(1,'rgba(8,16,17,.25)');c.fillStyle=vignette;c.fillRect(0,0,this.w,this.h);
+    this.drawVignette(c);
     for(const e of entities)this.drawEntityLabel(c,e,game,buildingsReady);
     for(const shop of MAP_OBJECTIVES.ent_dota_shop.slice(2)){const point=this.worldToScreen(shop.x,shop.y);circle(c,point.x,point.y,8,'#b9934d','#f0d28c',2);if(this.zoom>.15)this.label(c,'神秘商店',point.x,point.y-20,'#e1c486',11);}
     if(this.showCampBounds)for(const camp of camps){const screen=this.worldToScreen(camp.x,camp.y);if(screen.x<-100||screen.y<-50||screen.x>this.w+100||screen.y>this.h+50)continue;const name=this.zoom<.15?`${camp.campId} ${CAMP_NAMES[camp.type]||'野怪'}`:`${CAMP_NAMES[camp.type]||'野怪'}营地 · ${camp.campId}${camp.blocked?' · 封野':''}`;this.label(c,name,screen.x,screen.y-18,CAMP_COLORS[camp.type]||'#dfc58d',11);}
@@ -283,7 +288,38 @@ export class Renderer {
       }
       this.fogLayer={canvas,game,team,left,top,size,cols,rows,time:game.time};
     }
-    ctx.drawImage(this.fogLayer.canvas,left*size,top*size,cols*size,rows*size);
+    if(!this.cacheShading){ctx.drawImage(this.fogLayer.canvas,left*size,top*size,cols*size,rows*size);return;}
+    const scale=this.dpr*this.zoom;
+    if(this.fogRaster?.layer!==this.fogLayer||this.fogRaster.scale!==scale){
+      const canvas=this.fogRaster?.canvas||document.createElement('canvas');
+      const width=cols*size*scale,height=rows*size*scale;
+      if(canvas.width!==Math.ceil(width))canvas.width=Math.ceil(width);
+      if(canvas.height!==Math.ceil(height))canvas.height=Math.ceil(height);
+      const fog=canvas.getContext('2d');
+      fog.clearRect(0,0,canvas.width,canvas.height);
+      fog.drawImage(this.fogLayer.canvas,0,0,width,height);
+      this.fogRaster={canvas,layer:this.fogLayer,scale};
+    }
+    // Pre-scale the low-resolution fog mask with smoothing once per visibility update.
+    const x=Math.round((left*size-this.camera.x)*scale+this.w*this.dpr/2);
+    const y=Math.round((top*size-this.camera.y)*scale+this.h*this.dpr/2);
+    ctx.save();ctx.resetTransform();ctx.drawImage(this.fogRaster.canvas,x,y);ctx.restore();
+  }
+  drawVignette(ctx){
+    if(!this.cacheShading){this.paintVignette(ctx);return;}
+    if(!this.vignette){
+      const canvas=document.createElement('canvas');
+      canvas.width=this.canvas.width;canvas.height=this.canvas.height;
+      const shade=canvas.getContext('2d');shade.scale(this.dpr,this.dpr);
+      this.paintVignette(shade);
+      this.vignette=canvas;
+    }
+    ctx.save();ctx.resetTransform();ctx.drawImage(this.vignette,0,0);ctx.restore();
+  }
+  paintVignette(ctx){
+    const vignette=ctx.createRadialGradient(this.w/2,this.h/2,this.h*.4,this.w/2,this.h/2,this.w*.8);
+    vignette.addColorStop(0,'transparent');vignette.addColorStop(1,'rgba(8,16,17,.25)');
+    ctx.fillStyle=vignette;ctx.fillRect(0,0,this.w,this.h);
   }
   label(c,text,x,y,color='#e6e5cf',size=11){
     c.save();c.font=`500 ${size}px "Segoe UI","Microsoft YaHei",sans-serif`;c.textAlign='center';c.textBaseline='middle';

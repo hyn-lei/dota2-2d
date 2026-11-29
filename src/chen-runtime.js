@@ -5,6 +5,7 @@ import {ownsControlledUnit,ownedUnits,setCreatureOrder} from './controlled-units
 import {building,heal} from './item-common.js';
 import {restoreMana} from './mana-runtime.js';
 import {ZEALOT_GROWTH_ID,zealotGrowthAt} from './zealot-growth.js';
+import {invalidateTeamVision} from './vision.js';
 
 const alive=e=>!!e&&!e.dead&&e.hp>0;
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -46,6 +47,7 @@ function applyPersuasion(g,h,unit,skill,{zealot=false}={}){
  Object.assign(unit,{nativeKind:unit.nativeKind||unit.kind,kind:'summon',team:h.team,ownerId:h.id,controller:'manual',manualControl:false,
   chenPersuadedBy:zealot?null:h.id,convertedAt:g.time,originalPersuasionStats:base,campId:null,dominatedBy:null,dominatedItemUid:null,
   targetId:null,explicitTarget:null,destination:null,movementInput:{x:0,y:0},navPath:null,navGoal:null,returning:false,neutralCast:null,neutralChannel:null});
+ invalidateTeamVision(g);
  unit.abilityLevelBonus=skill.values.creep_ability_level>0?Math.max(0,skill.values.creep_ability_level-1):0;
  unit.manualControl=!!(h.isPlayer||h.isHuman);
  restoreMana(unit,unit.maxMana||0);
