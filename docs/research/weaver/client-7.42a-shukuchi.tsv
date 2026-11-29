@@ -1,0 +1,47 @@
+# Dota 2 7.42a, Steam build 26936712, native dota map. Both probes start in game state 10.
+# INPUT columns after time/event: trial, relative time, Shukuchi, invisible, speed, Armlet active, Q cooling down, Dagon cooling down, target HP.
+# INPUT item_ignore used a no-target call and did not toggle. EXT uses the native CAST_TOGGLE order and observes activation.
+2.6333334445953	START	10
+2.9333333969116	CAST	attack	0	true	false	550	false	false	false	720
+3.2333335876465	CHANGE	attack	0.30000019073486	true	true	550	false	false	false	720
+3.4333333969116	INPUT	attack	0.5	true	true	550	false	false	false	720
+3.4333333969116	ISSUED	attack	0.5	true	true	550	false	false	false	720
+4.0333337783813	CHANGE	attack	1.1000003814697	false	false	275	false	false	false	720
+4.7333335876465	DONE	attack	1.8000001907349	false	false	275	false	false	false	669
+5.9333338737488	CAST	spell	0	true	false	550	false	false	false	720
+6.2333335876465	CHANGE	spell	0.29999971389771	true	true	550	false	false	false	720
+6.4333338737488	INPUT	spell	0.5	true	true	550	false	false	false	720
+6.4333338737488	ISSUED	spell	0.5	true	true	550	false	false	false	720
+6.8666667938232	CHANGE	spell	0.93333292007446	false	false	275	false	true	false	720
+7.7333335876465	DONE	spell	1.7999997138977	false	false	275	false	true	false	720
+8.9333333969116	CAST	item_ignore	0	true	false	550	false	false	false	720
+9.2333335876465	CHANGE	item_ignore	0.30000019073486	true	true	550	false	false	false	720
+9.4333333969116	INPUT	item_ignore	0.5	true	true	550	false	false	false	720
+9.4333333969116	ISSUED	item_ignore	0.5	true	true	550	false	false	false	720
+10.733333587646	DONE	item_ignore	1.8000001907349	true	true	550	false	false	false	720
+11.933334350586	CAST	item	0	true	false	550	false	false	false	720
+12.233333587646	CHANGE	item	0.29999923706055	true	true	550	false	false	false	720
+12.433334350586	INPUT	item	0.5	true	true	550	false	false	false	720
+12.433334350586	ISSUED	item	0.5	true	true	550	false	false	false	720
+12.533333778381	CHANGE	item	0.59999942779541	false	false	275	false	false	true	720
+13.733333587646	DONE	item	1.7999992370605	false	false	275	false	false	true	434
+# EXT: ARMLET_BEFORE/AFTER fields are invisible, Shukuchi, toggle, then speed for AFTER.
+# EXT: ORDER_IGNITE fields are trial, HP, team vision and cooldown. IGNITE_LAUNCH fields are trial, elapsed and Ignite debuff.
+# EXT: OBSERVE fields are trial, HP, invisible, Shukuchi, Ignite debuff and team vision. SENTRY_ORDER is charges; SENTRY_READY is placed ward count.
+# EXT grants ordinary vision to Dire through AddFOWViewer. Only the last Ignite trial uses an actual placed Sentry.
+1.6666667461395	START	10	9	false
+2.3666667938232	ARMLET_BEFORE	true	true	false
+2.7666668891907	ARMLET_AFTER	true	true	true	550
+4.9666666984558	ORDER_IGNITE	control	520	true	0
+5.5333337783813	IGNITE_LAUNCH	control	0.56666707992554	false
+6.6333336830139	OBSERVE	control_finish	513	false	false	true	true
+7.2666668891907	ORDER_IGNITE	shukuchi	520	true	0
+7.6666669845581	IGNITE_LAUNCH	shukuchi	0.40000009536743	false
+7.6666669845581	OBSERVE	shukuchi_cast	520	false	true	false	true
+8.9333333969116	OBSERVE	shukuchi_finish	520	true	true	false	false
+9.0666675567627	SENTRY_ORDER	1
+9.5666675567627	SENTRY_READY	1
+9.5666675567627	ORDER_IGNITE	sentry	520	true	0
+10.000000953674	IGNITE_LAUNCH	sentry	0.43333339691162	false
+10.000000953674	OBSERVE	sentry_cast	520	false	true	false	true
+11.233333587646	OBSERVE	sentry_finish	514	true	true	true	true

@@ -91,6 +91,28 @@ test('Shukuchi skips debuff immune targets and its shard marks trigger secondary
  g.step(.2);assert.ok(e.hp<3900);assert.equal(e.statuses['weaverShukuchiMark:'+p.id],mark);
 });
 
+test('The Swarm ends Shukuchi on spell release and an interrupted cast leaves invisibility intact',()=>{
+ const {g,p,e,c}=setup();e.y+=900;c.y+=900;
+ assert.equal(g.cast(1).ok,true);
+ g.step(.3);
+ const point={x:p.x+1400,y:p.y};
+ assert.equal(g.cast(0,point).ok,true);
+ g.step(.1);
+ assert.equal(Skills.hasStatusFlag(g,p,'invisible'),true);
+ g.moveTo(p.x,p.y+30);
+ assert.equal(p.castPhase,null);
+ assert.equal(p.cooldowns[0],0);
+ assert.equal(Skills.hasStatusFlag(g,p,'invisible'),true);
+
+ assert.equal(g.cast(0,point).ok,true);
+ g.step(p.castPhase.executeAt-g.time-.05);
+ assert.equal(Skills.hasStatusFlag(g,p,'invisible'),true);
+ g.step(.06);
+ assert.ok(g.entities.some(unit=>unit.kind==='weaverBeetle'));
+ assert.equal(Skills.hasStatusFlag(g,p,'invisible'),false);
+ assert.equal(p.weaverShukuchi,null);
+});
+
 test('Shukuchi shard selects allied marked targets when the delayed attack fires',()=>{
  const {g,p,e,c}=setup();p.hasShard=true;c.x=p.x-140;c.y=p.y;c.speed=0;
  assert.equal(g.cast(1).ok,true);g.step(.4);

@@ -1,0 +1,34 @@
+# Dota 2 7.42a, Steam build 26936712, native dota map, game state 10.
+# Targets: Radiant mid melee and ranged barracks, and good_filler_1. Radiant mid towers were removed first.
+# The attacker is Windranger. ORDER fields: trial, HP, max HP, invulnerability, distance.
+# HEAL fields: trial, HP before healing, HP after healing. RESULT fields: trial, HP, alive, attack target still selected.
+# Threshold trials start 240 units away. In-flight trials start 560 units away and heal from about 9% to 11% after about 0.633 sec.
+2.2000000476837	START	10	0	0
+2.2000000476837	FIXTURE	true	true	true
+3.0000002384186	ORDER	barracks_melee_9	198	2200	false	240
+4	RESULT	barracks_melee_9	189	true	true
+4.6666669845581	ORDER	barracks_melee_10	220	2200	false	240
+5.6666669845581	RESULT	barracks_melee_10	225	true	false
+6.3000001907349	ORDER	barracks_melee_11	242	2200	false	240
+7.3000001907349	RESULT	barracks_melee_11	247	true	false
+8	ORDER	barracks_melee_9_heal	198	2200	false	560
+8.6333341598511	HEAL	barracks_melee_9_heal	201	242
+9.2666673660278	RESULT	barracks_melee_9_heal	233	true	false
+9.9000005722046	ORDER	barracks_range_9	117	1300	false	240
+10.900000572205	RESULT	barracks_range_9	100	true	true
+11.566667556763	ORDER	barracks_range_10	130	1300	false	240
+12.566667556763	RESULT	barracks_range_10	130	true	false
+13.200000762939	ORDER	barracks_range_11	143	1300	false	240
+14.200000762939	RESULT	barracks_range_11	143	true	false
+14.900000572205	ORDER	barracks_range_9_heal	117	1300	false	560
+15.533333778381	HEAL	barracks_range_9_heal	117	143
+16.133335113525	RESULT	barracks_range_9_heal	125	true	true
+16.800001144409	ORDER	filler_9	90	1000	false	240
+17.800001144409	RESULT	filler_9	82	true	true
+18.466667175293	ORDER	filler_10	100	1000	false	240
+19.466667175293	RESULT	filler_10	100	true	false
+20.10000038147	ORDER	filler_11	110	1000	false	240
+21.10000038147	RESULT	filler_11	110	true	false
+21.800001144409	ORDER	filler_9_heal	90	1000	false	560
+22.433334350586	HEAL	filler_9_heal	90	110
+23.066667556763	RESULT	filler_9_heal	100	true	false

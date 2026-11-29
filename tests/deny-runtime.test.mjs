@@ -206,6 +206,37 @@ test('a tower healed above ten percent rejects release, but an in-flight deny la
  assert.equal(tower.hp,healed);
 });
 
+for(const kind of ['barracks','filler'])test(`a ${kind} deny checks health before release and lands after in-flight healing`,()=>{
+ const game=new Game({hero:'drow_ranger'});
+ const team=game.player.team;
+ const target=game.entities.find(e=>e.kind===kind&&e.team===team);
+ const guard=game.entities.find(e=>e.kind==='tower'&&e.team===team&&e.tier===3);
+ const {g,p}=buildingScene(game,target);
+ guard.dead=true;guard.hp=0;g.entities.push(guard);
+ const low=target.maxHp*.09,healed=target.maxHp*.11;
+
+ target.hp=low;
+ attack(g,p,target);
+ assert.ok(p.attackPhase);
+ target.hp=healed;
+ g.time=p.attackPhase.executeAt;
+ g._resolveOgreAttack(p);
+ assert.equal(g.pendingSpells.length,0);
+ assert.equal(target.hp,healed);
+
+ p.attackCooldown=0;
+ target.hp=low;
+ attack(g,p,target);
+ g.time=p.attackPhase.executeAt;
+ g._resolveOgreAttack(p);
+ assert.ok(g.pendingSpells.some(shot=>shot.type==='attack'&&shot.targetId===target.id));
+ target.hp=healed;
+ const restored=restoreMatch(JSON.parse(serializeMatch(g)));
+ const restoredTarget=restored.entities.find(e=>e.id===target.id);
+ restored.time+=1;tickAttacks(restored);
+ assert.ok(restoredTarget.hp>0&&restoredTarget.hp<healed);
+});
+
 test('backdoor repairs enemy damage without restoring damage from a tower deny',()=>{
  const {g,p,tower,enemy}=towerScene(new Game(),2);
  tower.hp=100;g._updateBackdoor();

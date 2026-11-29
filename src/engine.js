@@ -861,8 +861,8 @@ export class Game {
 
   _hitAttack(e,target,result){
     if(!alive(target)||Skills.isInvulnerable(this,target))return;
-    // A tower deny result is created only after its health check at release.
-    const denyHealthChecked=result.deny&&(target.kind==='tower'||result.laneAttackReleased);
+    // Building denies have already passed their health check when the attack was released.
+    const denyHealthChecked=result.deny&&(building(target)||result.laneAttackReleased);
     if(result.deny?!this.canDenyTarget(e,target,denyHealthChecked):e.team===target.team)return;
     const evasion=this.combatStats(target).evasion;
     if(!result.trueStrike&&evasion&&this._random()*100<evasion){Skills.onAttackMiss?.(this,e,target);this._effect('text',target.x,target.y-40,{text:'MISS',life:.5,color:'#bfcdb1'});return;}
