@@ -7,7 +7,7 @@
 - 向陈劝化生物发出的反补弹道在目标跨过半血后仍可命中。反补使用目标闪避，旧存档恢复的弹道适用同一判定。友方反补伤害不会触发支配头盔的换目标限制。22 条定向规则用例、Chromium 反补输入、`npm run build` 和 `npm run check:build` 通过，前端版本 `07a8b00b…a380`。[规则与用例](deny-runtime-sources.md)
 - 原版十个有效玩家槽位的金币记录确认四级塔反补双方每人获得 37、50、62、75 金，近战、远程兵营分别只给敌方每人 125、100 金，附属建筑反补双方零金币。[原版建筑记账](research/denies/client-7.42a-7007-building-gold.tsv)
 - 暗影突袭下恰好 25% 生命被拒绝，低于门槛的致命反补只把经验给施加减益的敌方英雄。阵容内的引燃、战斗饥渴、冰封禁制、虫群和两种常用持续伤害物品均有拒绝对照。B1 按现有十英雄阵容验收，阵容外特殊条件在来源文档保留。[英雄证据与采样范围](deny-runtime-sources.md#英雄资格与攻击修饰b12b13)
-- 本批发布由 `origin/main` 的生产工作流跟踪。[GitHub Actions](https://github.com/hyn-lei/dota2-2d/actions/workflows/docker.yml?query=branch%3Amain)
+- 功能提交 `11a3557` 已推送到 `origin/main`。Actions 的规则与浏览器验证、GHCR 两架构镜像发布和 SSH 部署均成功。公网 `/healthz` 返回 `11a355751081fa4fa83cd28c6e950d4f0ece421f`，浏览器 Origin 的 WebSocket 握手返回 welcome。[发布记录](https://github.com/hyn-lei/dota2-2d/actions/runs/47455995804)
 
 ## 已上线的最近进度
 
