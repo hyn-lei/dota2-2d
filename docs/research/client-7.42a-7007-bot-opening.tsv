@@ -27,3 +27,41 @@ PLAYER	START	0.033332824707031	6	3	npc_dota_hero_bloodseeker	true	-	10	1	0	0	0	1
 PLAYER	START	0.033332824707031	7	3	npc_dota_hero_viper	true	-	6	1	0	0	0	1223	-330	0:item_tango:3,1:item_null_talisman:0,15:item_tpscroll:1
 PLAYER	START	0.033332824707031	8	3	npc_dota_hero_necrolyte	true	-	11	1	0	0	0	1216	-384	0:item_tango:3,1:item_boots:0,15:item_tpscroll:1
 PLAYER	START	0.033332824707031	9	3	npc_dota_hero_crystal_maiden	true	-	346	1	0	0	0	1267	-365	0:item_ward_dispenser:1,1:item_tango:3,2:item_blood_grenade:1,3:item_enchanted_mango:1,15:item_tpscroll:1
+
+# Second group. Dedicated LAN, same seeded roster, dota_bot_set_difficulty 4 on all existing stock bots.
+# This build passes the numeric difficulty directly to the bot state in the console callback at RVA 0x2b267c0.
+# The standard all-disconnected timer ended the first bot-only attempt at the start. It was raised to 360s for this probe only.
+# No forced picks, gameplay orders or time skips. This is an unpaired diagnostic sample. MATCH adds the surrender timeout column.
+MATCH	PREGAME	0	8	1	0	-	0	360
+MATCH	START	0.0333251953125	10	1	0	-	0	360
+MATCH	T20	20.033325195313	10	1	0	-	0	360
+PLAYER	PREGAME	0	0	2	npc_dota_hero_sniper	true	-	10	1	0	0	0	-7020	-6021	0:item_tango:3,1:item_boots:0,15:item_tpscroll:1
+PLAYER	PREGAME	0	1	2	npc_dota_hero_tiny	true	-	10	1	0	0	0	-6854	-6087	0:item_tango:3,1:item_boots:0,15:item_tpscroll:1
+PLAYER	PREGAME	0	2	2	npc_dota_hero_earthshaker	true	-	10	1	0	0	0	-6658	-6266	0:item_tango:3,1:item_boots:0,15:item_tpscroll:1
+PLAYER	PREGAME	0	3	2	npc_dota_hero_bounty_hunter	true	-	345	1	0	0	0	-6555	-6354	0:item_ward_dispenser:1,1:item_tango:3,2:item_blood_grenade:1,3:item_enchanted_mango:1,15:item_tpscroll:1
+PLAYER	PREGAME	0	4	2	npc_dota_hero_nevermore	true	-	460	1	0	0	0	-6511	-6481	0:item_ward_dispenser:1,1:item_tango:3,15:item_tpscroll:1
+PLAYER	PREGAME	0	5	3	npc_dota_hero_pudge	true	-	205	1	0	0	0	6722	5656	0:item_ward_dispenser:1,1:item_tango:3,2:item_blood_grenade:1,3:item_enchanted_mango:1,4:item_gauntlets:0,15:item_tpscroll:1
+PLAYER	PREGAME	0	6	3	npc_dota_hero_bloodseeker	true	-	10	1	0	0	0	6531	5723	0:item_tango:3,1:item_boots:0,15:item_tpscroll:1
+PLAYER	PREGAME	0	7	3	npc_dota_hero_viper	true	-	5	1	0	0	0	6454	5764	0:item_tango:3,1:item_null_talisman:0,15:item_tpscroll:1
+PLAYER	PREGAME	0	8	3	npc_dota_hero_necrolyte	true	-	10	1	0	0	0	6333	5866	0:item_tango:3,1:item_boots:0,15:item_tpscroll:1
+PLAYER	PREGAME	0	9	3	npc_dota_hero_crystal_maiden	true	-	345	1	0	0	0	6246	6036	0:item_ward_dispenser:1,1:item_tango:3,2:item_blood_grenade:1,3:item_enchanted_mango:1,15:item_tpscroll:1
+PLAYER	START	0.0333251953125	0	2	npc_dota_hero_sniper	true	-	11	1	0	0	0	-7129	-6616	0:item_tango:3,1:item_boots:0
+PLAYER	START	0.0333251953125	1	2	npc_dota_hero_tiny	true	-	11	1	0	0	0	-7053	-6556	0:item_tango:3,1:item_boots:0
+PLAYER	START	0.0333251953125	2	2	npc_dota_hero_earthshaker	true	-	11	1	0	0	0	-7176	-6582	0:item_tango:3,1:item_boots:0
+PLAYER	START	0.0333251953125	3	2	npc_dota_hero_bounty_hunter	true	-	345	1	0	0	0	-7176	-6650	0:item_ward_dispenser:1,1:item_tango:3,2:item_blood_grenade:1,3:item_enchanted_mango:1
+PLAYER	START	0.0333251953125	4	2	npc_dota_hero_nevermore	true	-	461	1	0	0	0	-7077	-6634	0:item_ward_dispenser:1,1:item_tango:3
+PLAYER	START	0.0333251953125	5	3	npc_dota_hero_pudge	true	-	50	1	0	0	0	6752	6185	0:item_ward_dispenser:1,1:item_tango:3,2:item_blood_grenade:1,3:item_enchanted_mango:1,4:item_gauntlets:0,5:item_circlet:0
+PLAYER	START	0.0333251953125	6	3	npc_dota_hero_bloodseeker	true	-	11	1	0	0	0	6818	6121	0:item_tango:3,1:item_boots:0
+PLAYER	START	0.0333251953125	7	3	npc_dota_hero_viper	true	-	6	1	0	0	0	6874	6118	0:item_tango:3,1:item_null_talisman:0
+PLAYER	START	0.0333251953125	8	3	npc_dota_hero_necrolyte	true	-	11	1	0	0	0	6816	6176	0:item_tango:3,1:item_boots:0
+PLAYER	START	0.0333251953125	9	3	npc_dota_hero_crystal_maiden	true	-	346	1	0	0	0	6752	6240	0:item_ward_dispenser:1,1:item_tango:3,2:item_blood_grenade:1,3:item_enchanted_mango:1
+PLAYER	T20	20.033325195313	0	2	npc_dota_hero_sniper	true	-	40	1	16	0	0	-2389	-2273	0:item_tango:3,1:item_boots:0
+PLAYER	T20	20.033325195313	1	2	npc_dota_hero_tiny	true	-	40	1	16	0	0	-6325	-316	0:item_tango:3,1:item_boots:0
+PLAYER	T20	20.033325195313	2	2	npc_dota_hero_earthshaker	true	-	40	1	16	0	0	-2457	-6296	0:item_tango:3,1:item_boots:0
+PLAYER	T20	20.033325195313	3	2	npc_dota_hero_bounty_hunter	true	-	275	1	16	0	0	-6326	-517	0:item_ward_dispenser:1,1:item_tango:3,2:item_blood_grenade:1,3:item_enchanted_mango:1,15:item_tpscroll:1
+PLAYER	T20	20.033325195313	4	2	npc_dota_hero_nevermore	true	-	390	1	16	0	0	-1203	-6374	0:item_ward_dispenser:1,1:item_tango:3,15:item_tpscroll:1
+PLAYER	T20	20.033325195313	5	3	npc_dota_hero_pudge	true	-	80	1	16	0	0	6544	1160	0:item_ward_dispenser:1,1:item_tango:3,2:item_blood_grenade:1,3:item_enchanted_mango:1,4:item_gauntlets:0,5:item_circlet:0
+PLAYER	T20	20.033325195313	6	3	npc_dota_hero_bloodseeker	true	-	40	1	16	0	0	1705	5928	0:item_tango:3,1:item_boots:0
+PLAYER	T20	20.033325195313	7	3	npc_dota_hero_viper	true	-	35	1	16	0	0	3221	2472	0:item_tango:3,1:item_null_talisman:0
+PLAYER	T20	20.033325195313	8	3	npc_dota_hero_necrolyte	true	-	40	1	16	0	0	6541	1246	0:item_tango:3,1:item_boots:0
+PLAYER	T20	20.033325195313	9	3	npc_dota_hero_crystal_maiden	true	-	275	1	16	0	0	1605	5921	0:item_ward_dispenser:1,1:item_tango:3,2:item_blood_grenade:1,3:item_enchanted_mango:1,15:item_tpscroll:1
