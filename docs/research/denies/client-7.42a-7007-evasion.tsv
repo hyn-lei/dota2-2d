@@ -1,0 +1,14 @@
+# Dota 2 7.42a patch listing, Steam build 27133699, Client/Server 7007, SourceRevision 11305768.
+# Dedicated LAN dota map in GAME_IN_PROGRESS. Kunkka attacked lane creeps at 700 / 2000 HP, zero base armor and 126 distance.
+# Windrun trials applied the native Windrun modifier (100% evasion). Trials were spaced 2.25 seconds apart at a base attack time of 1.6.
+# ORDER/END fields after time/event: trial, current HP, max HP, health regeneration, attack target selected, Windrun active.
+47.766670227051	START	10
+47.866668701172	ORDER	enemy_plain	700	2000	0.5	false	false
+48.933334350586	END	enemy_plain	616	2000	0.5	true	false
+50.133335113525	ORDER	enemy_windrun	700	2000	0.5	false	true
+51.166667938232	END	enemy_windrun	700	2000	0.5	true	true
+52.366668701172	ORDER	ally_windrun	700	2000	0.5	false	true
+53.433334350586	END	ally_windrun	700	2000	0.5	true	true
+54.633335113525	ORDER	ally_plain	700	2000	0.5	false	false
+55.666667938232	END	ally_plain	616	2000	0.5	true	false
+64.366668701172	DONE

@@ -1,0 +1,23 @@
+# Dota 2 7.42a patch listing, Steam build 27133699, Client/Server 7007, SourceRevision 11305768.
+# Dedicated LAN dota map in GAME_IN_PROGRESS. Kunkka attempted to attack a 20% health allied Axe.
+# Opponents applied native Battle Hunger, Frostbite and The Swarm in the first probe and native Urn and Vessel casts in the second.
+# ORDER/PENDING/END fields after time/event: trial, current HP, max HP, attack target index, Axe index, active modifiers.
+47.766670227051	START	10
+49.166667938232	ORDER	hunger_20	140	700	-1	378	modifier_axe_battle_hunger,modifier_weaver_timelapse
+49.400001525879	PENDING	hunger_20	135	700	-1	378	modifier_axe_battle_hunger,modifier_weaver_timelapse
+50.100002288818	END	hunger_20	132	700	-1	378	modifier_axe_battle_hunger,modifier_weaver_timelapse
+52.166667938232	ORDER	frostbite_20	140	700	-1	378	modifier_crystal_maiden_frostbite,modifier_weaver_timelapse
+52.400001525879	PENDING	frostbite_20	122	700	-1	378	modifier_crystal_maiden_frostbite,modifier_weaver_timelapse
+53.100002288818	END	frostbite_20	87	700	-1	378	modifier_weaver_timelapse
+55.166667938232	ORDER	swarm_20	140	700	-1	378	modifier_weaver_swarm_debuff,modifier_weaver_threads_of_fate_established,modifier_weaver_timelapse
+55.400001525879	PENDING	swarm_20	141	700	-1	378	modifier_weaver_swarm_debuff,modifier_weaver_threads_of_fate_established,modifier_weaver_timelapse
+56.100002288818	END	swarm_20	127	700	-1	378	modifier_weaver_swarm_debuff,modifier_weaver_threads_of_fate_established,modifier_weaver_timelapse
+65.966667175293	DONE
+80.966667175293	START	10
+82.366668701172	ORDER	urn_20	140	700	-1	964	modifier_item_urn_damage,modifier_weaver_timelapse
+82.600006103516	PENDING	urn_20	141	700	-1	964	modifier_item_urn_damage,modifier_weaver_timelapse
+83.300003051758	END	urn_20	125	700	-1	964	modifier_item_urn_damage,modifier_weaver_timelapse
+85.366668701172	ORDER	vessel_20	140	700	-1	964	modifier_item_spirit_vessel_damage,modifier_weaver_timelapse
+85.600006103516	PENDING	vessel_20	140	700	-1	964	modifier_item_spirit_vessel_damage,modifier_weaver_timelapse
+86.300003051758	END	vessel_20	118	700	-1	964	modifier_item_spirit_vessel_damage,modifier_weaver_timelapse
+87.16667175293	DONE

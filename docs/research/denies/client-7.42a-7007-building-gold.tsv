@@ -1,0 +1,88 @@
+# Dota 2 7.42a patch listing, Steam build 27133699, Client/Server 7007, SourceRevision 11305768.
+# Local dedicated dota map, DOTA_GAMERULES_STATE_GAME_IN_PROGRESS, seeded built-in bots.
+# Native bot controllers occupy all ten slots. Bot behavior disabled after heroes were bound.
+# The acting hero was placed 137 units from the building. Attack-target orders used MoveToTargetToAttack.
+# SAMPLE and RESULT ledger entries are player id:team:gold change relative to the ORDER snapshot.
+# Take the first SAMPLE where the building is dead (false). Later samples can include bot purchases.
+# Simulation time in seconds, event and event-specific fields (tab-separated).
+97.833335876465	ROSTER	10:10:10:10:true:true
+97.833335876465	PASSIVE_GOLD	unknown
+97.833335876465	PLAYER	0	2	npc_dota_hero_drow_ranger	86
+97.833335876465	PLAYER	1	2	npc_dota_hero_tidehunter	56
+97.833335876465	PLAYER	2	2	npc_dota_hero_kunkka	6
+97.833335876465	PLAYER	3	2	npc_dota_hero_earthshaker	461
+97.833335876465	PLAYER	4	2	npc_dota_hero_skywrath_mage	51
+97.833335876465	PLAYER	5	3	npc_dota_hero_bristleback	11
+97.833335876465	PLAYER	6	3	npc_dota_hero_warlock	346
+97.833335876465	PLAYER	7	3	npc_dota_hero_chaos_knight	6
+97.833335876465	PLAYER	8	3	npc_dota_hero_vengefulspirit	51
+97.833335876465	PLAYER	9	3	npc_dota_hero_phantom_assassin	411
+98.266670227051	ORDER	deny_t1	dota_goodguys_tower1_mid	0	2	2	false	1	137
+98.300003051758	SAMPLE	deny_t1	1	true	1	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+98.600006103516	SAMPLE	deny_t1	10	true	1	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+98.733337402344	SAMPLE	deny_t1	14	false	0	true	0:2:37,1:2:37,2:2:37,3:2:37,4:2:37,5:3:37,6:3:37,7:3:37,8:3:37,9:3:37
+98.93334197998	SAMPLE	deny_t1	20	false	0	true	0:2:37,1:2:37,2:2:37,3:2:37,4:2:37,5:3:37,6:3:37,7:3:37,8:3:37,9:3:37
+98.93334197998	RESULT	deny_t1	20	false	0	0:2:37,1:2:37,2:2:37,3:2:37,4:2:37,5:3:37,6:3:37,7:3:37,8:3:37,9:3:37
+100.93334197998	ORDER	enemy_t1	dota_goodguys_tower1_bot	5	3	2	false	1	137
+100.96667480469	SAMPLE	enemy_t1	1	true	1	false	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+101.26667022705	SAMPLE	enemy_t1	10	true	1	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+101.36666870117	SAMPLE	enemy_t1	13	false	0	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:175,6:3:75,7:3:75,8:3:75,9:3:75
+101.56667327881	RESULT	enemy_t1	19	false	0	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:175,6:3:75,7:3:75,8:3:75,9:3:75
+104.43334197998	ORDER	deny_melee	good_rax_melee_mid	0	2	2	false	1	137
+104.46667480469	SAMPLE	deny_melee	1	true	2	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+104.76667022705	SAMPLE	deny_melee	10	true	3	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+104.86666870117	SAMPLE	deny_melee	13	false	0	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:125,6:3:125,7:3:125,8:3:125,9:3:125
+104.90000915527	SAMPLE	deny_melee	14	false	0	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:125,6:3:-375,7:3:125,8:3:125,9:3:125
+105.00000762939	SAMPLE	deny_melee	17	false	0	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:125,6:3:-375,7:3:125,8:3:-85,9:3:125
+105.06667327881	RESULT	deny_melee	19	false	0	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:125,6:3:-375,7:3:125,8:3:-85,9:3:125
+107.13333892822	ORDER	deny_ranged	good_rax_range_mid	0	2	2	false	1	137
+107.16667175293	SAMPLE	deny_ranged	1	true	1	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+107.46667480469	SAMPLE	deny_ranged	10	true	1	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+107.56667327881	SAMPLE	deny_ranged	13	false	0	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:100,6:3:100,7:3:100,8:3:100,9:3:100
+107.76667022705	RESULT	deny_ranged	19	false	0	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:100,6:3:100,7:3:100,8:3:100,9:3:100
+109.83333587646	ORDER	deny_filler	good_filler_1	0	2	2	false	1	137
+109.86666870117	SAMPLE	deny_filler	1	true	1	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+110.16667175293	SAMPLE	deny_filler	10	true	1	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+110.26667022705	SAMPLE	deny_filler	13	false	0	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+110.46667480469	RESULT	deny_filler	19	false	0	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+112.5333404541	ORDER	enemy_filler	good_filler_2	5	3	2	false	1	137
+112.56667327881	SAMPLE	enemy_filler	1	true	1	false	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+112.86667633057	SAMPLE	enemy_filler	10	true	1	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+113.00000762939	SAMPLE	enemy_filler	14	false	0	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:68,6:3:0,7:3:0,8:3:0,9:3:0
+113.10000610352	SAMPLE	enemy_filler	17	false	0	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:-382,6:3:0,7:3:0,8:3:0,9:3:0
+113.20000457764	SAMPLE	enemy_filler	20	false	0	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:-382,6:3:0,7:3:0,8:3:0,9:3:0
+113.20000457764	RESULT	enemy_filler	20	false	0	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:-382,6:3:0,7:3:0,8:3:0,9:3:0
+115.0333404541	DONE
+# Separate ten-player seeded match: tier 2 / 3 / 4. The same ledger schema applies.
+65.533340454102	ROSTER	10:10:10:10:true:true
+65.533340454102	PASSIVE_GOLD	unknown
+65.533340454102	PLAYER	0	2	npc_dota_hero_drow_ranger	86
+65.533340454102	PLAYER	1	2	npc_dota_hero_tidehunter	56
+65.533340454102	PLAYER	2	2	npc_dota_hero_kunkka	72
+65.533340454102	PLAYER	3	2	npc_dota_hero_earthshaker	461
+65.533340454102	PLAYER	4	2	npc_dota_hero_skywrath_mage	51
+65.533340454102	PLAYER	5	3	npc_dota_hero_bristleback	324
+65.533340454102	PLAYER	6	3	npc_dota_hero_warlock	414
+65.533340454102	PLAYER	7	3	npc_dota_hero_chaos_knight	6
+65.533340454102	PLAYER	8	3	npc_dota_hero_vengefulspirit	51
+65.533340454102	PLAYER	9	3	npc_dota_hero_phantom_assassin	411
+66	ORDER	deny_t2	dota_goodguys_tower2_mid	0	2	2	false	1	137
+66.033340454102	SAMPLE	deny_t2	1	true	1	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+66.333335876465	SAMPLE	deny_t2	10	true	1	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+66.466667175293	SAMPLE	deny_t2	14	false	0	true	0:2:50,1:2:50,2:2:50,3:2:50,4:2:50,5:3:50,6:3:50,7:3:50,8:3:50,9:3:50
+66.66667175293	SAMPLE	deny_t2	20	false	0	true	0:2:50,1:2:50,2:2:50,3:2:-450,4:2:50,5:3:50,6:3:50,7:3:50,8:3:50,9:3:50
+66.66667175293	RESULT	deny_t2	20	false	0	0:2:50,1:2:50,2:2:50,3:2:-450,4:2:50,5:3:50,6:3:50,7:3:50,8:3:50,9:3:50
+68.700004577637	ORDER	deny_t3	dota_goodguys_tower3_top	0	2	2	false	1	137
+68.733337402344	SAMPLE	deny_t3	1	true	1	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+69.033340454102	SAMPLE	deny_t3	10	true	1	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+69.16667175293	SAMPLE	deny_t3	14	false	0	true	0:2:62,1:2:62,2:2:62,3:2:62,4:2:62,5:3:62,6:3:62,7:3:62,8:3:62,9:3:62
+69.366668701172	SAMPLE	deny_t3	20	false	0	true	0:2:62,1:2:62,2:2:62,3:2:62,4:2:62,5:3:62,6:3:-438,7:3:62,8:3:62,9:3:62
+69.366668701172	RESULT	deny_t3	20	false	0	0:2:62,1:2:62,2:2:62,3:2:62,4:2:62,5:3:62,6:3:-438,7:3:62,8:3:62,9:3:62
+71.400001525879	ORDER	deny_t4	dota_goodguys_tower4_top	0	2	2	false	1	137
+71.433334350586	SAMPLE	deny_t4	1	true	1	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+71.733337402344	SAMPLE	deny_t4	10	true	1	true	0:2:0,1:2:0,2:2:0,3:2:0,4:2:0,5:3:0,6:3:0,7:3:0,8:3:0,9:3:0
+71.866668701172	SAMPLE	deny_t4	14	false	0	true	0:2:75,1:2:75,2:2:75,3:2:75,4:2:75,5:3:75,6:3:75,7:3:75,8:3:75,9:3:75
+72	SAMPLE	deny_t4	18	false	0	true	0:2:75,1:2:75,2:2:75,3:2:75,4:2:75,5:3:-375,6:3:75,7:3:75,8:3:75,9:3:75
+72.066673278809	SAMPLE	deny_t4	20	false	0	true	0:2:75,1:2:75,2:2:75,3:2:75,4:2:75,5:3:-375,6:3:75,7:3:75,8:3:75,9:3:75
+72.066673278809	RESULT	deny_t4	20	false	0	0:2:75,1:2:75,2:2:75,3:2:75,4:2:75,5:3:-375,6:3:75,7:3:75,8:3:75,9:3:75
+73.933334350586	DONE

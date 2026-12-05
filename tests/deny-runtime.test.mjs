@@ -80,6 +80,28 @@ test('lane deny does not consume Kunkka cleave or trigger lifesteal and item pro
  assert.equal(c.dead,true);assert.equal(p.cooldowns[1],0);assert.equal(p.hp,100);assert.equal(enemy.hp,hp);
  assert.equal(g.itemZones?.length||0,0);
 });
+test('an allied lane creep can evade a deny attack',()=>{
+ const {g,p,c}=scene('windranger');
+ c.x=p.x+500;
+ c.evasion=100;
+ attack(g,p,c);
+ const save=JSON.parse(serializeMatch(g));
+ const savedShot=save.state.pendingSpells.find(shot=>shot.type==='attack');
+ savedShot.result.trueStrike=true; // Earlier saves marked every deny as true strike.
+ const restored=restoreMatch(save);
+ const restoredCreep=restored.entities.find(unit=>unit.id===c.id);
+ g.time+=1;tickAttacks(g);
+ restored.time+=1;tickAttacks(restored);
+ assert.equal(c.hp,1);
+ assert.equal(restoredCreep.hp,1);
+ assert.equal(p.denies||0,0);
+ assert.equal(restored.player.denies||0,0);
+
+ p.attackCooldown=0;c.evasion=0;
+ attack(g,p,c);g.time+=1;tickAttacks(g);
+ assert.equal(c.dead,true);
+ assert.equal(p.denies,1);
+});
 test('ordinary friendly creeps cannot deny automatically and owned attackers credit their hero',()=>{
  const {g,p,c}=scene();const ordinary=g._unit('creep',p.team,p.x,p.y,{damage:999,range:150,attackCooldown:0});g.entities.push(ordinary);
  assert.equal(g._attack(ordinary,c),false);
@@ -366,6 +388,52 @@ test('a Chen-owned creep can be denied at half health without granting gold or e
  assert.equal(creep.dead,true);
  assert.deepEqual(heroes.map(h=>[h.gold,h.xp]),rewards);
  assert.equal(p.lastHits,0);
+});
+
+test('a ranged deny of a persuaded creep checks health at release and still hits after healing in flight',()=>{
+ const {g,p}=scene('drow_ranger');
+ const chen=g._makeHero('chen',p.team,0,false,1);
+ const creep=g._unit('summon',p.team,p.x+500,p.y,{ownerId:chen.id,chenPersuadedBy:chen.id,maxHp:450});
+ g.entities.push(creep);g._index();
+
+ const windup=()=>{
+  p.attackCooldown=0;creep.hp=220;
+  attack(g,p,creep);
+  assert.ok(p.attackPhase);
+  g.time=p.attackPhase.executeAt;
+ };
+
+ windup();creep.hp=270;g._resolveOgreAttack(p);
+ assert.equal(g.pendingSpells.length,0);
+ assert.equal(creep.hp,270);
+
+ windup();g._resolveOgreAttack(p);creep.hp=270;
+ assert.ok(g.pendingSpells.some(shot=>shot.type==='attack'&&shot.targetId===creep.id));
+ const restored=restoreMatch(JSON.parse(serializeMatch(g)));
+ g.time+=1;tickAttacks(g);
+ assert.ok(creep.hp>0&&creep.hp<270);
+ restored.time+=1;tickAttacks(restored);
+ assert.equal(restored.entities.find(unit=>unit.id===creep.id).hp,creep.hp);
+});
+
+test('a deny that hits a healed dominated creep does not block its replacement',()=>{
+ const {g,p,c,enemy}=scene('windranger');
+ p.inventory=['helm_of_the_dominator'];p.inventoryMeta=[];g._refreshHero(p);
+ c.team=enemy.team;
+ const replacement=g._unit('creep',enemy.team,p.x+300,p.y,{name:'Test creep',maxHp:450});
+ g.entities.push(replacement);g._index();
+ assert.equal(g.useItem(0,c).ok,true);
+ p.itemCooldowns={};p.inventoryMeta[0].cooldownRemaining=0;
+
+ c.hp=450;
+ attack(g,p,c);
+ c.hp=600;
+ g.time+=1;tickAttacks(g);
+ assert.ok(c.hp>0&&c.hp<600);
+
+ assert.equal(g.useItem(0,replacement).ok,true);
+ assert.equal(replacement.dominatedBy,p.id);
+ assert.equal(c.dead,true);
 });
 
 test('full-health allied observer ward can be denied by a teammate to unblock a camp',()=>{

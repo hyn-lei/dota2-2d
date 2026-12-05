@@ -1,0 +1,50 @@
+# Dota 2 7.42a patch listing, Steam build 27133699, Client/Server 7007, SourceRevision 11305768.
+# Local dedicated dota map, DOTA_GAMERULES_STATE_GAME_IN_PROGRESS; alternating allied and enemy melee lane creeps.
+# Attacks targeted lane creeps at 700 / 2000 HP with zero base armor. Attacker base attack time was 1.6 seconds.
+# RESULT: ability/item, side, repeat, target HP before/after, attacker HP before/after, cooldown, attack target still selected, frost modifier count, current/max mana, autocast.
+# Simulation time in seconds, event and event-specific fields (tab-separated).
+3.2333335876465	START	10
+5.966667175293	RESULT	geminate	ally	1	700	593	300	305	0	true	0	315	315	true
+7.4333338737488	RESULT	geminate	enemy	1	700	465	300	305	8.5999984741211	true	0	315	315	true
+8.9333333969116	RESULT	geminate	ally	2	700	592	300	305	0	true	0	315	315	true
+10.400000572205	RESULT	geminate	enemy	2	700	465	300	304	8.3999977111816	true	0	315	315	true
+11.866667747498	RESULT	blade_dance	ally	1	700	577	300	304	0	true	0	243	243	false
+13.366667747498	RESULT	blade_dance	enemy	1	700	526	300	304	0	true	0	243	243	false
+14.833333969116	RESULT	blade_dance	ally	2	700	574	300	304	0	true	0	243	243	false
+16.333333969116	RESULT	blade_dance	enemy	2	700	575	300	305	0	true	0	243	243	false
+17.800001144409	RESULT	blade_dance	ally	3	700	575	300	304	0	true	0	243	243	false
+19.266668319702	RESULT	blade_dance	enemy	3	700	574	300	304	0	true	0	243	243	false
+20.766668319702	RESULT	blade_dance	ally	4	700	572	300	304	0	true	0	243	243	false
+22.233333587646	RESULT	blade_dance	enemy	4	700	572	300	304	0	true	0	243	243	false
+23.733335494995	RESULT	blade_dance	ally	5	700	572	300	305	0	true	0	243	243	false
+25.200000762939	RESULT	blade_dance	enemy	5	700	518	300	304	0	true	0	243	243	false
+26.700000762939	RESULT	blade_dance	ally	6	700	569	300	305	0	true	0	243	243	false
+28.166667938232	RESULT	blade_dance	enemy	6	700	570	300	304	0	true	0	243	243	false
+29.633335113525	RESULT	blade_dance	ally	7	700	570	300	304	0	true	0	243	243	false
+31.133335113525	RESULT	blade_dance	enemy	7	700	516	300	304	0	true	0	243	243	false
+32.600002288818	RESULT	frost	ally	1	700	584	300	304	0	true	0	255	255	true
+34.100002288818	RESULT	frost	enemy	1	700	573	300	304	0	true	1	247	255	true
+35.566669464111	RESULT	frost	ally	2	700	585	300	303	0	true	0	255	255	true
+37.033336639404	RESULT	frost	enemy	2	700	572	300	303	0	true	1	247	255	true
+44.433334350586	RESULT	mkb	ally	1	700	532	300	305	0	true	0	291	291	false
+45.933334350586	RESULT	mkb	enemy	1	700	462	300	305	0	true	0	291	291	false
+47.400001525879	RESULT	mkb	ally	2	700	532	300	305	0	true	0	291	291	false
+48.900001525879	RESULT	mkb	enemy	2	700	461	300	306	0	true	0	291	291	false
+50.366668701172	RESULT	mkb	ally	3	700	532	300	305	0	true	0	291	291	false
+51.833335876465	RESULT	mkb	enemy	3	700	532	300	305	0	true	0	291	291	false
+53.333335876465	RESULT	mkb	ally	4	700	532	300	305	0	true	0	291	291	false
+54.800003051758	RESULT	mkb	enemy	4	700	461	300	305	0	true	0	291	291	false
+56.266670227051	RESULT	mkb	ally	5	700	532	300	305	0	true	0	291	291	false
+57.766670227051	RESULT	mkb	enemy	5	700	462	300	306	0	true	0	291	291	false
+59.233337402344	RESULT	mkb	ally	6	700	531	300	304	0	true	0	291	291	false
+60.733337402344	RESULT	mkb	enemy	6	700	461	300	305	0	true	0	291	291	false
+62.200004577637	RESULT	mkb	ally	7	700	532	300	305	0	true	0	291	291	false
+63.66667175293	RESULT	mkb	enemy	7	700	462	300	305	0	false	0	291	291	false
+63.766670227051	DONE
+# Separate trial: lifesteal uses equipped Mask of Madness. Same schema; two matched pairs.
+65.633338928223	START	10
+68.366668701172	RESULT	lifesteal	ally	1	700	572	300	304	0	true	0	291	291	false
+69.833335876465	RESULT	lifesteal	enemy	1	700	572	300	321	0	true	0	291	291	false
+71.333335876465	RESULT	lifesteal	ally	2	700	571	300	304	0	true	0	291	291	false
+72.800003051758	RESULT	lifesteal	enemy	2	700	572	300	321	0	true	0	291	291	false
+72.900001525879	DONE

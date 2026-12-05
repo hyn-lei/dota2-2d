@@ -1,0 +1,16 @@
+# Dota 2 7.42a patch listing, Steam build 27133699, Client/Server 7007, SourceRevision 11305768.
+# Dedicated LAN dota map in GAME_IN_PROGRESS. Level 4 Holy Persuasion converted a Centaur Conqueror before the attack orders.
+# Windranger issued attack-target orders at a distance of 560. Heal delay relative to ORDER was 0.10 s (early) or 0.60 s (late).
+# ORDER/BEFORE_HEAL/HEAL/END fields after time/event: trial, current HP, max HP, team, distance, attack target still selected.
+82.433334350586	START	10
+83.933334350586	ORDER	baseline	220	450	2	560	false
+85.033340454102	END	baseline	136	450	2	560	true
+87.433334350586	ORDER	early	220	450	2	560	false
+87.533340454102	BEFORE_HEAL	early	221	450	2	560	false
+87.533340454102	HEAL	early	270	450	2	560	false
+88.533340454102	END	early	271	450	2	560	false
+90.933334350586	ORDER	late	220	450	2	560	false
+91.533340454102	BEFORE_HEAL	late	221	450	2	560	true
+91.533340454102	HEAL	late	270	450	2	560	true
+92.033340454102	END	late	185	450	2	560	true
+92.433334350586	DONE

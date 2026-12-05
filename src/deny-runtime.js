@@ -15,5 +15,5 @@ export function canDenyTarget(source,target,owner=source,wardBlocksCamp=false,he
  if(['tower','barracks','filler'].includes(target.kind))return healthCheckedOnRelease||target.hp<target.maxHp*.1;
  if(isPlacedWard(target))return wardBlocksCamp;
  if(isLaneCreep(target))return healthCheckedOnRelease||target.hp<=target.maxHp*.5;
- return isDeniableControlledCreature(target)&&target.hp<=target.maxHp*.5;
+ return isDeniableControlledCreature(target)&&(healthCheckedOnRelease||target.hp<=target.maxHp*.5);
 }

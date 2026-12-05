@@ -1,0 +1,28 @@
+# Dota 2 7.42a patch listing, Steam build 27133699, Client/Server 7007, SourceRevision 11305768.
+# Dedicated LAN dota map in GAME_IN_PROGRESS. Four matched pairs of Kunkka with Monkey King Bar against 100% Windrun evasion.
+# Seven matched Drow Ranger pairs with rank 3 Marksmanship against unbuffed lane creeps. No enemy hero within disable range.
+# RESULT fields after time/event: trial, team relation, repeat, HP before, HP after, attack target still selected, Windrun active.
+47.933334350586	START	10
+49.200000762939	RESULT	mkb_evasion	ally	1	700	700	true	true
+51.266670227051	RESULT	mkb_evasion	enemy	1	700	491	true	true
+53.333335876465	RESULT	mkb_evasion	ally	2	700	700	true	true
+55.400001525879	RESULT	mkb_evasion	enemy	2	700	491	true	true
+57.433338165283	RESULT	mkb_evasion	ally	3	700	700	true	true
+59.500003814697	RESULT	mkb_evasion	enemy	3	700	700	true	true
+61.566669464111	RESULT	mkb_evasion	ally	4	700	700	true	true
+63.633335113525	RESULT	mkb_evasion	enemy	4	700	491	true	true
+65.66667175293	RESULT	marksmanship	ally	1	700	614	true	false
+67.733337402344	RESULT	marksmanship	enemy	1	700	524	true	false
+69.800003051758	RESULT	marksmanship	ally	2	700	614	true	false
+71.866668701172	RESULT	marksmanship	enemy	2	700	524	true	false
+73.933334350586	RESULT	marksmanship	ally	3	700	615	true	false
+76.000007629395	RESULT	marksmanship	enemy	3	700	615	true	false
+78.033340454102	RESULT	marksmanship	ally	4	700	615	true	false
+80.100006103516	RESULT	marksmanship	enemy	4	700	615	true	false
+82.16667175293	RESULT	marksmanship	ally	5	700	615	true	false
+84.233337402344	RESULT	marksmanship	enemy	5	700	615	true	false
+86.266670227051	RESULT	marksmanship	ally	6	700	615	true	false
+88.333335876465	RESULT	marksmanship	enemy	6	700	525	true	false
+90.400001525879	RESULT	marksmanship	ally	7	700	615	true	false
+92.466674804688	RESULT	marksmanship	enemy	7	700	615	true	false
+93.266670227051	DONE

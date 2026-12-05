@@ -844,7 +844,7 @@ export class Game {
     if(e.team===target.team){
       const stats=this.combatStats(e);
       result={damage:stats.damage*(e.kind==='illusion'?(e.illusionOutgoing||0):1),interval:stats.attackInterval,deny:true,
-        laneAttackReleased:Denies.isLaneCreep(target),trueStrike:true};
+        laneAttackReleased:Denies.isLaneCreep(target)};
     }else{
       const modifiers=Skills.attackModifiers(this,e,target,options);
       const trueStrike=ItemRuntime.trueStrike(this,e,target,modifiers);
@@ -861,16 +861,19 @@ export class Game {
 
   _hitAttack(e,target,result){
     if(!alive(target)||Skills.isInvulnerable(this,target))return;
-    // Building denies have already passed their health check when the attack was released.
-    const denyHealthChecked=result.deny&&(building(target)||result.laneAttackReleased);
-    if(result.deny?!this.canDenyTarget(e,target,denyHealthChecked):e.team===target.team)return;
+    const {deny}=result;
+    // A deny has already passed its health check on release.
+    if(deny?!this.canDenyTarget(e,target,true):e.team===target.team)return;
     const evasion=this.combatStats(target).evasion;
-    if(!result.trueStrike&&evasion&&this._random()*100<evasion){Skills.onAttackMiss?.(this,e,target);this._effect('text',target.x,target.y-40,{text:'MISS',life:.5,color:'#bfcdb1'});return;}
-    if(!result.deny)result.damage=Skills.attackImpactDamage(this,target,result);
-    let dealt=0;
-    dealt=this.damage(target,result.damage,e,'physical',{attack:true,deny:result.deny,denyHealthChecked,
+    if((deny||!result.trueStrike)&&evasion&&this._random()*100<evasion){
+      if(!deny)Skills.onAttackMiss?.(this,e,target);
+      this._effect('text',target.x,target.y-40,{text:'MISS',life:.5,color:'#bfcdb1'});
+      return;
+    }
+    if(!deny)result.damage=Skills.attackImpactDamage(this,target,result);
+    const dealt=this.damage(target,result.damage,e,'physical',{attack:true,deny,denyHealthChecked:deny,
       itemPotency:result.itemPotency,ignoreBaseArmor:result.marksmanship,armorIgnorePct:result.cleave?.values.pierces_armor||0});
-    if(!result.deny){
+    if(!deny){
       Skills.afterAttack(this,e,target,result,dealt);
       ItemRuntime.afterAttack(this,e,target,result,dealt);
       Creatures.creatureAfterAttack(this,e,target,result,dealt);

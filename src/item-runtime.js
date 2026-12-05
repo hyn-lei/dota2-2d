@@ -253,7 +253,7 @@ export function afterDamage(g,target,dealt,source,type,options){
  if(dealt<=0)return;
  NeutralItems.neutralAfterDamage(g,target,dealt,source,type,options,passive(g,target));
  if(source)NeutralItems.neutralSpellDamage(g,source,target,dealt,options,passive(g,source));
- const attacker=owner(g,source),heroDamage=attacker?.kind==='hero'||source?.isRoshan;
+ const attacker=owner(g,source),heroDamage=!options.deny&&(attacker?.kind==='hero'||source?.isRoshan);
  if(heroDamage)target.lastHeroDamageAt=g.time;
  if(options.attack)for(const e of passive(g,target))if(e.id==='tranquil_boots'){e.meta.brokenUntil=g.time+v(e.item,'break_time');C.refresh(g,target);}
  for(const s of statuses(g,target)){

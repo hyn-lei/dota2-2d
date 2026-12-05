@@ -1,0 +1,41 @@
+# Dota 2 7.42a patch listing, Steam build 27133699, Client/Server 7007, SourceRevision 11305768.
+# Local dedicated dota map, DOTA_GAMERULES_STATE_GAME_IN_PROGRESS, spawned heroes without player slots.
+# Kunkka attempted to attack allied Axe. Enemy heroes cast native abilities; read the modifier field to confirm application.
+# Tests with no applied modifier do not identify the ability as eligible or ineligible.
+# ORDER/PENDING/END: label, health, max health, attack target index, Axe index, modifiers (if any).
+# Simulation time in seconds, event and event-specific fields (tab-separated).
+12.566667556763	START	10
+13.966667175293	ORDER	plain_20	400	2000	-1	848
+14.200000762939	PENDING	plain_20	401	2000	-1	848
+14.900000572205	END	plain_20	404	2000	-1	848
+16.966667175293	ORDER	ignite_20	140	700	-1	848	modifier_ogre_magi_ignite
+17.200000762939	PENDING	ignite_20	141	700	-1	848	modifier_ogre_magi_ignite
+17.900001525879	END	ignite_20	136	700	-1	848	modifier_ogre_magi_ignite
+19.966667175293	ORDER	doom_20	140	700	-1	848	modifier_doom_bringer_doom,modifier_doom_bringer_doom_aura_enemy
+20.200000762939	PENDING	doom_20	140	700	-1	848	modifier_doom_bringer_doom,modifier_doom_bringer_doom_aura_enemy
+20.900001525879	END	doom_20	118	700	-1	848	modifier_doom_bringer_doom,modifier_doom_bringer_doom_aura_enemy
+22.966667175293	ORDER	shadow_strike_20	140	700	-1	848	modifier_queenofpain_shadow_strike
+23.200000762939	PENDING	shadow_strike_20	141	700	848	848	modifier_queenofpain_shadow_strike
+23.900001525879	END	shadow_strike_20	98	700	848	848	modifier_queenofpain_shadow_strike
+25.966667175293	ORDER	shadow_strike_24	168	700	-1	848	modifier_queenofpain_shadow_strike
+26.200000762939	PENDING	shadow_strike_24	169	700	848	848	modifier_queenofpain_shadow_strike
+26.900001525879	END	shadow_strike_24	134	700	848	848	modifier_queenofpain_shadow_strike
+28.966669082642	ORDER	shadow_strike_25	175	700	-1	848	modifier_queenofpain_shadow_strike
+29.200000762939	PENDING	shadow_strike_25	176	700	-1	848	modifier_queenofpain_shadow_strike
+29.900001525879	END	shadow_strike_25	179	700	-1	848	modifier_queenofpain_shadow_strike
+31.966669082642	ORDER	shadow_strike_26	182	700	-1	848	modifier_queenofpain_shadow_strike
+32.200000762939	PENDING	shadow_strike_26	183	700	-1	848	modifier_queenofpain_shadow_strike
+32.900001525879	END	shadow_strike_26	186	700	-1	848	modifier_queenofpain_shadow_strike
+34.966667175293	ORDER	gale_20	140	700	-1	848	modifier_venomancer_venomous_gale
+35.200000762939	PENDING	gale_20	141	700	-1	848	modifier_venomancer_venomous_gale
+35.900001525879	END	gale_20	107	700	848	848	modifier_venomancer_venomous_gale
+37.966667175293	ORDER	plague_20	140	700	-1	848
+38.200000762939	PENDING	plague_20	141	700	-1	848
+38.900001525879	END	plague_20	144	700	-1	848
+40.966667175293	ORDER	viper_strike_20	140	700	-1	848	modifier_viper_viper_strike_debuff,modifier_viper_viper_strike_slow
+41.200000762939	PENDING	viper_strike_20	90	700	-1	848	modifier_viper_viper_strike_debuff,modifier_viper_viper_strike_slow
+41.900001525879	END	viper_strike_20	28	700	-1	848	modifier_viper_viper_strike_debuff,modifier_viper_viper_strike_slow
+43.966667175293	ORDER	burning_spear_20	140	700	-1	848
+44.200000762939	PENDING	burning_spear_20	140	700	-1	848
+44.900001525879	END	burning_spear_20	140	700	-1	848
+45.766670227051	DONE

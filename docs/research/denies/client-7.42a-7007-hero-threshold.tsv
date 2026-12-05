@@ -1,0 +1,15 @@
+# Dota 2 7.42a patch listing, Steam build 27133699, Client/Server 7007, SourceRevision 11305768.
+# Dedicated LAN dota map in GAME_IN_PROGRESS. Queen of Pain applied Shadow Strike. A test modifier suppressed Axe's HP regeneration.
+# Kunkka issued attack-target orders during the debuff and before the first periodic damage tick of each cast.
+# ORDER/PENDING/END fields after time/event: trial, current HP, max HP, health regeneration, attack target selected, Shadow Strike active.
+47.933334350586	START	10
+58.266670227051	ORDER	shadow_24	168	700	0	false	true
+58.500003814697	PENDING	shadow_24	168	700	0	false	true
+59.266670227051	END	shadow_24	110	700	0	true	true
+60.766670227051	ORDER	shadow_25	175	700	0	false	true
+61.000003814697	PENDING	shadow_25	175	700	0	false	true
+61.766670227051	END	shadow_25	175	700	0	false	true
+63.266670227051	ORDER	shadow_26	182	700	0	false	true
+63.500003814697	PENDING	shadow_26	182	700	0	false	true
+64.266670227051	END	shadow_26	182	700	0	false	true
+64.533340454102	DONE

@@ -1,0 +1,24 @@
+# Dota 2 7.42a patch listing, Steam build 27133699, Client/Server 7007, SourceRevision 11305768.
+# Dedicated LAN dota map in GAME_IN_PROGRESS. All ten native bot player slots were occupied. Passive gold was set to zero.
+# Player 2 used a melee attack order on allied player 1. Enemy player 5 cast level 1 Shadow Strike. Player 6 was also nearby.
+# ORDER/END fields: trial, victim HP, max HP, HP regeneration, attack target selected, Shadow Strike active.
+# BEFORE/AFTER fields: trial and a ledger of player id:gold:XP:kills:deaths. AFTER was captured on the first death tick.
+# The quarter_health victim recovered after the order. Use this trial as an above-threshold control only.
+72.800003051758	ROSTER	10	10
+72.800003051758	PLAYER	0	2	npc_dota_hero_sniper
+72.800003051758	PLAYER	1	2	npc_dota_hero_tiny
+72.800003051758	PLAYER	2	2	npc_dota_hero_earthshaker
+72.800003051758	PLAYER	3	2	npc_dota_hero_bounty_hunter
+72.800003051758	PLAYER	4	2	npc_dota_hero_nevermore
+72.800003051758	PLAYER	5	3	npc_dota_hero_queenofpain
+72.800003051758	PLAYER	6	3	npc_dota_hero_bloodseeker
+72.800003051758	PLAYER	7	3	npc_dota_hero_viper
+72.800003051758	PLAYER	8	3	npc_dota_hero_necrolyte
+72.800003051758	PLAYER	9	3	npc_dota_hero_crystal_maiden
+76.400001525879	ORDER	quarter_health	200	800	3	false	true
+77.133338928223	END	quarter_health	202	800	3	false	true
+79.566673278809	ORDER	lethal	10	800	3	false	true
+79.566673278809	BEFORE	lethal	0:47:26:0:0,1:187:26:0:0,2:47:26:0:0,3:382:26:0:0,4:497:26:0:0,5:600:6:0:0,6:47:26:0:0,7:42:26:0:0,8:47:26:0:0,9:382:26:0:0
+80.033340454102	KILL	false	0	14
+80.033340454102	AFTER	lethal	0:47:26:0:0,1:157:26:0:1,2:47:26:0:0,3:382:26:0:0,4:497:26:0:0,5:600:109:0:0,6:47:26:0:0,7:42:26:0:0,8:47:26:0:0,9:382:26:0:0
+81.233337402344	DONE
