@@ -55,6 +55,8 @@ test('Item aura indicators follow the simulation update and backpack; mute prese
  assert.deepEqual(p,before,'projection does not mutate the hero');assert.deepEqual(g.combatStats(p),combat);
  addStatus(g,p,'mute',{muted:true,duration:3});g.step(.3);assert.ok(ids(g,ally).includes('itemAura:vladmir:ally'));
  applyDispel(g,p);p.backpack=p.inventory;p.backpackMeta=p.inventoryMeta;p.inventory=[];p.inventoryMeta=[];g.step(.3);
+ assert.ok(ids(g,ally).includes('itemAura:vladmir:ally'),'the last aura application lingers briefly');
+ for(let i=0;i<10;i++)g.step(.05);
  assert.ok(!ids(g,ally).includes('itemAura:vladmir:ally'));
 });
 
@@ -66,7 +68,10 @@ test('Hostile item auras, Radiance burn and permanent Culling armor have polarit
  assert.equal(effects.find(s=>s.id==='itemAura:assault:enemy').positive,false);
  p.abilityLevels[3]=1;p.cullingStacks=3;const armor=statusEffects(p,g.time,g).find(s=>s.id==='cullingArmor');
  assert.equal(armor.stacks,3);assert.equal(armor.remaining,null);
- enemy.x+=3000;g.step(.3);assert.ok(!ids(g).includes('radianceBurn'));assert.ok(!ids(g).includes('itemAura:assault:enemy'));
+ enemy.x+=3000;g.step(.3);assert.ok(!ids(g).includes('radianceBurn'));
+ assert.ok(ids(g).includes('itemAura:assault:enemy'),'the hostile aura also lingers after leaving range');
+ for(let i=0;i<10;i++)g.step(.05);
+ assert.ok(!ids(g).includes('itemAura:assault:enemy'));
 });
 
 test('Healing Ward, consumed upgrades and forced movement appear from authoritative non-status state',()=>{
