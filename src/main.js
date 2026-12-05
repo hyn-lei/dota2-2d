@@ -214,6 +214,7 @@ function startGame(providedGame=null,resume=false){
       const {index,area,uid}=pendingItem,info=game.itemState(index,area,game.controlledUnit);
       if(info.meta?.uid!==uid){cancelItemUse();toast('物品位置已改变');return;}
       const share=e.ctrlKey&&['ward_observer','ward_sentry','ward_dispenser'].includes(info.id);
+      if(info.id==='harpoon')cancelItemUse();
       useItem(index,area,share?{...p,share:true}:p);return;
     }
     const objective=worldObjectiveAt(game,p,Math.max(45,18/renderer.zoom));

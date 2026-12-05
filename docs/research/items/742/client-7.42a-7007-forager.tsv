@@ -1,0 +1,94 @@
+# Dota 2 7.42a, Steam build 27133699, Client/Server 7007, SourceRevision 11305768.
+# Ten valid player slots in local LAN. Bots were stopped for the rule probe, kit in slot 16.
+# Holders sampled natural trees, with prior items cleared. Reset cooldown after each award to accelerate trials.
+# AWARD: game_time, event, player_slot, trial, received_item (empty if none observed), gold_delta, cooldown_remaining, matched_thinker.
+# Gold delta is the wallet change since the preceding probe frame. Empty rewards with no 30-gold credit are unclassified.
+# START: time, event, player_slot, hero, owner_slot, kit_slot, forest_x, forest_y. END: time, event, player_slot, trials.
+48.100002288818	START	0	npc_dota_hero_sniper	0	16	-3420	-4160
+48.100002288818	START	1	npc_dota_hero_tiny	1	16	3370	4100
+48.100002288818	START	2	npc_dota_hero_earthshaker	2	16	-3600	2400
+48.100002288818	START	3	npc_dota_hero_bounty_hunter	3	16	4000	-2850
+48.100002288818	START	4	npc_dota_hero_nevermore	4	16	-600	3600
+48.100002288818	START	5	npc_dota_hero_pudge	5	16	-3420	-4160
+48.100002288818	START	6	npc_dota_hero_bloodseeker	6	16	3370	4100
+48.100002288818	START	7	npc_dota_hero_viper	7	16	-3600	2400
+48.100002288818	START	8	npc_dota_hero_necrolyte	8	16	4000	-2850
+48.100002288818	START	9	npc_dota_hero_crystal_maiden	9	16	-600	3600
+49.366668701172	AWARD	0	1	item_foragers_mana	0	50	false
+49.433334350586	AWARD	1	1	item_foragers_stats	0	50	false
+49.433334350586	AWARD	2	1	item_foragers_mana	0	50	false
+49.433334350586	AWARD	3	1	item_foragers_health	0	50	false
+49.433334350586	AWARD	4	1	item_foragers_mana	0	50	false
+49.433334350586	AWARD	5	1	item_foragers_health	0	50	false
+49.433334350586	AWARD	6	1	item_foragers_mana	0	50	false
+49.433334350586	AWARD	7	1	item_foragers_mana	0	50	false
+49.433334350586	AWARD	8	1	item_foragers_stats	0	50	false
+49.433334350586	AWARD	9	1	item_foragers_mana	0	50	false
+54.900001525879	AWARD	0	2	item_foragers_stats	0	50	false
+54.900001525879	AWARD	1	2	item_foragers_mana	0	50	false
+54.900001525879	AWARD	2	2		0	50	false
+54.900001525879	AWARD	3	2		0	50	false
+54.900001525879	AWARD	4	2	item_foragers_health	0	50	false
+54.900001525879	AWARD	5	2	item_foragers_mana	0	50	false
+54.900001525879	AWARD	6	2	item_foragers_stats	0	50	false
+54.900001525879	AWARD	7	2	item_foragers_stats	0	50	false
+54.900001525879	AWARD	8	2		0	50	false
+54.900001525879	AWARD	9	2		0	50	false
+59.900001525879	AWARD	0	3	item_foragers_health	0	50	false
+59.900001525879	AWARD	1	3		0	50	false
+59.900001525879	AWARD	2	3		0	50	false
+59.900001525879	AWARD	3	3	item_foragers_stats	0	50	false
+59.900001525879	AWARD	4	3		0	50	false
+59.900001525879	AWARD	5	3	item_foragers_stats	0	50	false
+59.900001525879	AWARD	6	3	item_foragers_health	0	50	false
+59.900001525879	AWARD	7	3	item_foragers_health	0	50	false
+59.900001525879	AWARD	8	3	item_foragers_mana	0	50	false
+59.900001525879	AWARD	9	3	item_foragers_stats	0	50	false
+65.400001525879	AWARD	0	4		0	50	false
+65.400001525879	AWARD	1	4	item_foragers_health	0	50	false
+65.400001525879	AWARD	2	4	item_foragers_health	0	50	false
+65.400001525879	AWARD	3	4	item_foragers_mana	0	50	false
+65.400001525879	AWARD	4	4	item_foragers_stats	0	50	false
+65.400001525879	AWARD	5	4		0	50	false
+65.400001525879	AWARD	6	4		0	50	false
+65.400001525879	AWARD	7	4		0	50	false
+65.400001525879	AWARD	8	4	item_foragers_health	0	50	false
+65.400001525879	AWARD	9	4	item_foragers_health	0	50	false
+70.400001525879	AWARD	0	5	item_foragers_mana	0	50	false
+70.400001525879	AWARD	1	5	item_foragers_health	0	50	false
+70.400001525879	AWARD	2	5	item_foragers_health	0	50	false
+70.400001525879	AWARD	3	5	item_foragers_health	0	50	false
+70.400001525879	AWARD	4	5	item_foragers_health	0	50	false
+70.400001525879	AWARD	5	5	item_foragers_health	0	50	false
+70.400001525879	AWARD	6	5	item_foragers_stats	0	50	false
+70.400001525879	AWARD	7	5		0	50	false
+70.400001525879	AWARD	8	5		0	50	false
+70.400001525879	AWARD	9	5		0	50	false
+75.866668701172	AWARD	0	6	item_foragers_stats	0	50	false
+75.933334350586	AWARD	2	6	item_foragers_stats	1	50	false
+75.933334350586	AWARD	3	6	item_foragers_mana	1	50	false
+75.933334350586	AWARD	4	6		1	50	false
+75.933334350586	AWARD	5	6	item_foragers_stats	0	50	false
+75.933334350586	AWARD	6	6	item_foragers_mana	1	50	false
+75.933334350586	AWARD	7	6	item_foragers_stats	1	50	false
+75.933334350586	AWARD	8	6	item_foragers_stats	1	50	false
+75.933334350586	AWARD	9	6	item_foragers_stats	1	50	false
+80.866668701172	AWARD	0	7	item_foragers_health	0	50	false
+80.933334350586	AWARD	2	7	item_foragers_stats	0	50	false
+80.933334350586	AWARD	3	7	item_foragers_stats	0	50	false
+80.933334350586	AWARD	4	7	item_foragers_stats	0	50	false
+80.933334350586	AWARD	5	7	item_foragers_mana	0	50	false
+80.933334350586	AWARD	6	7	item_foragers_health	0	50	false
+80.933334350586	AWARD	7	7	item_foragers_health	0	50	false
+80.933334350586	AWARD	8	7	item_foragers_mana	0	50	false
+80.933334350586	AWARD	9	7	item_foragers_mana	0	50	false
+83.133338928223	END	0	7
+83.133338928223	END	1	5
+83.133338928223	END	2	7
+83.133338928223	END	3	7
+83.133338928223	END	4	7
+83.133338928223	END	5	7
+83.133338928223	END	6	7
+83.133338928223	END	7	7
+83.133338928223	END	8	7
+83.133338928223	END	9	7

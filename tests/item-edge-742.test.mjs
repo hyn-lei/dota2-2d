@@ -26,16 +26,22 @@ function harpoonArena(){
  const result=arena('weaver'),{g,p,e}=result;
  assert.equal(giveItem(g,p,'harpoon').ok,true);
  p.mana=p.maxMana;
+ p.angle=0;
  e.x=p.x+570;
  return result;
 }
 function advanceItemWorld(g,time){const elapsed=time-g.time;g.time=time;tickWorld(g,elapsed);}
+function orderHarpoon(g,target){
+ assert.equal(g.useItem(0,target).ok,true);
+ g.step(1/30);
+ return g.time;
+}
 
 test('Harpoon independently pulls an enemy when the caster is rooted',()=>{
  const {g,p,e}=harpoonArena();
  addStatus(g,p,'harpoonRoot',{rooted:true,duration:2});
- assert.equal(g.useItem(0,e).projectile,true);
- advanceItemWorld(g,.3);
+ const launched=orderHarpoon(g,e);
+ advanceItemWorld(g,launched+.3);
  assert.equal(p.forcedMotion,undefined);
  assert.ok(e.forcedMotion.to.x<e.x);
 });
@@ -43,8 +49,8 @@ test('Harpoon independently pulls an enemy when the caster is rooted',()=>{
 test('Harpoon can target debuff immunity and only pulls the caster',()=>{
  const {g,p,e}=harpoonArena();
  addStatus(g,e,'harpoonBkb',{debuffImmune:true,duration:2,positive:true});
- assert.equal(g.useItem(0,e).projectile,true);
- advanceItemWorld(g,.3);
+ const launched=orderHarpoon(g,e);
+ advanceItemWorld(g,launched+.3);
  assert.equal(e.forcedMotion,undefined);
  assert.ok(p.forcedMotion.to.x>p.x);
 });
@@ -54,26 +60,27 @@ test('Roshan blocks the first Harpoon at impact and only the caster moves while 
  g._spawnRoshan();
  const roshan=g.entities.find(unit=>unit.isRoshan);
  Object.assign(roshan,{x:p.x+600,y:p.y});
+ g.entities=[p,roshan];g._index();
  const origin=p.x,targetX=roshan.x;
- assert.equal(g.useItem(0,roshan).projectile,true);
- advanceItemWorld(g,.29);
+ const first=orderHarpoon(g,roshan);
+ advanceItemWorld(g,first+.29);
  assert.deepEqual([p.x,roshan.x],[origin,targetX]);
- advanceItemWorld(g,.3);
+ advanceItemWorld(g,first+.3);
  assert.equal(p.forcedMotion,undefined);
  assert.equal(roshan.forcedMotion,undefined);
 
  p.inventoryMeta[0].cooldownRemaining=0;p.itemCooldowns.harpoon=0;p.mana=p.maxMana;
- assert.equal(g.useItem(0,roshan).projectile,true);
- advanceItemWorld(g,.59);
+ const second=orderHarpoon(g,roshan);
+ advanceItemWorld(g,second+.29);
  assert.equal(p.forcedMotion,undefined);
- advanceItemWorld(g,.6);
+ advanceItemWorld(g,second+.3);
  assert.ok(p.forcedMotion?.to.x>origin);
  assert.equal(roshan.forcedMotion,undefined);
- advanceItemWorld(g,.95);tickUnit(g,p,.35);
+ advanceItemWorld(g,second+.65);tickUnit(g,p,.35);
  const pulledX=p.x;
  assert.ok(pulledX>origin);
  assert.equal(roshan.x,targetX);
- advanceItemWorld(g,1.3);tickUnit(g,p,.35);
+ advanceItemWorld(g,second+1);tickUnit(g,p,.35);
  assert.deepEqual([p.x,roshan.x],[pulledX,targetX]);
 });
 
@@ -84,8 +91,8 @@ test('Harpoon clears trees on the pull path to a selected tree',()=>{
  const onPath={x:p.x+165,y:p.y};
  const besidePath={x:p.x+165,y:p.y+165};
  for(const tree of [target,onPath,besidePath])plantTree(g,tree);
- assert.equal(g.useItem(0,target).ok,true);
- advanceItemWorld(g,.16);
+ const launched=orderHarpoon(g,target);
+ advanceItemWorld(g,launched+.16);
  assert.equal(g.plantedTrees.length,3);
  g.step(.35);
  assert.deepEqual(g.plantedTrees.map(({x,y})=>({x,y})),[besidePath]);

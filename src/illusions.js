@@ -6,7 +6,7 @@ export const weakIllusion=unit=>unit?.kind==='illusion'&&unit.illusionType!=='st
 export const strongIllusion=unit=>unit?.kind==='illusion'&&unit.illusionType==='strong';
 export const ownsIllusion=(owner,unit)=>unit?.kind==='illusion'&&unit.ownerId===owner?.id&&unit.team===owner.team;
 export const WEAK_ILLUSION_TARGET_RADIUS=600;
-const skipped=new Set(['id','kind','x','y','isPlayer','isHuman','clientId','playerName','controller','courierId','ownerId','destination','explicitTarget','targetId','pickupTargetId','movementInput','attackPhase','castPhase','channel','itemChannel','forcedMotion','cloneHop','omnislash','freezingField','xMark','lastDamagers','dead','deathTime','respawnTimer','reincarnating','chaosCharge','chaosChargeOwnerId','chaosChargeOffset','armageddonPosition','navIndex','navRetryAt']);
+const skipped=new Set(['id','kind','x','y','isPlayer','isHuman','clientId','playerName','controller','courierId','ownerId','destination','explicitTarget','targetId','pickupTargetId','movementInput','attackPhase','castPhase','channel','itemChannel','itemWindup','forcedMotion','cloneHop','omnislash','freezingField','xMark','lastDamagers','dead','deathTime','respawnTimer','reincarnating','chaosCharge','chaosChargeOwnerId','chaosChargeOffset','armageddonPosition','navIndex','navRetryAt']);
 
 function snapshotStatuses(g,source,strong){
  // Buff values and their original expiry belong to the new unit. Casting and

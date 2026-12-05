@@ -181,6 +181,43 @@ test('commands mutate only the bound human, enforce item UIDs and increasing IDs
   const next=await second.next('snapshot',m=>m.frame>snapshot.frame);assert.equal(next.state.entities.find(e=>e.id===p.id).backpackMeta[0].uid,uid);
 });
 
+test('A held movement refresh does not cancel the authoritative Harpoon but a new direction does',async t=>{
+  const fixture=await lobby(t);await start(fixture);
+  const host=fixture.clients[0],game=fixture.service.manager.rooms.get(fixture.code).game;
+  const caster=game.entities.find(e=>e.clientId===host.clientId),target=game.entities.find(e=>e.kind==='hero'&&e.team===1);
+  Object.assign(caster,{x:10400,y:10400,angle:Math.PI,inventory:['harpoon'],inventoryMeta:[]});
+  Object.assign(target,{x:11000,y:10400});
+  game._refreshHero(caster);caster.mana=caster.maxMana;
+  game.entities.push(game._unit('ward',caster.team,target.x,target.y,{wardType:'observer',expiresAt:360}));
+  game._index();
+  const options={slotGuards:[{area:'inventory',index:0,uid:caster.inventoryMeta[0].uid}]};
+  const aim=[0,{x:target.x,y:target.y},'inventory'];
+  let id=0;
+  const command=async(action,args,extra)=>{
+    host.send({type:'command',id:++id,action,args,...extra});
+    assert.equal((await host.next('ack')).result.ok,true);
+  };
+  const shots=()=>game.itemZones.filter(z=>z.itemId==='harpoon');
+  await command('setMovement',[0,1]);
+  await command('useItem',aim,options);
+  game.step(.065);
+  await command('setMovement',[0,1]);
+  game.step(.11);
+  assert.equal(shots().length,1);
+  assert.equal(shots()[0].targetId,target.id);
+  assert.ok(caster.itemCooldowns.harpoon>0);
+
+  game.itemZones=[];caster.angle=Math.PI;caster.mana=caster.maxMana;
+  caster.itemCooldowns.harpoon=caster.inventoryMeta[0].cooldownRemaining=0;
+  await command('setMovement',[0,1]);
+  await command('useItem',aim,options);
+  await command('setMovement',[-1,0]);
+  game.step(.2);
+  assert.equal(shots().length,0);
+  assert.equal(caster.mana,caster.maxMana);
+  assert.equal(caster.itemCooldowns.harpoon,0);
+});
+
 test('disconnect clears held inputs and pauses; reconnect restores hero and command sequence',async t=>{
   const fixture=await lobby(t),snapshot=await start(fixture),[host,second]=fixture.clients;
   host.send({type:'command',id:1,action:'setMovement',args:[1,0]});await host.next('ack');

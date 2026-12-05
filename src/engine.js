@@ -123,7 +123,7 @@ export class Game {
     const previous=this._commandActor,keyboard=this.keyboard;this._commandActor=unit;
     try{
       unit.manualControl=true;
-      if(action==='stop'){Skills.interruptCast(this,unit,false);Object.assign(unit,{destination:null,explicitTarget:null,targetId:null,navPath:null,attackPhase:null,movementInput:{x:0,y:0}});setCreatureOrder(unit,'hold');return {ok:true};}
+      if(action==='stop'){Skills.interruptCast(this,unit,false,{finishItemTurn:true});Object.assign(unit,{destination:null,explicitTarget:null,targetId:null,navPath:null,attackPhase:null,movementInput:{x:0,y:0}});setCreatureOrder(unit,'hold');return {ok:true};}
       const values=[...args];if(['cast','castExtra','useItem'].includes(action)&&values[1]?.self)values[1]=unit;
       const result=this[action](...values);return result??{ok:true};
     }finally{this._commandActor=previous;this.keyboard=keyboard;}
@@ -137,7 +137,7 @@ export class Game {
   buyWithCourier(id) { return Courier.buyWithCourier(this,this.player,id); }
   selectEntity(id) { if(this.entities.some(e=>e.id===id&&this.canSee(this.player,e))){for(const selectedId of this.selectedIds||[this.controlledUnit?.id]){const previous=this.entities.find(e=>e.id===selectedId);if(previous&&id!==selectedId&&this.canControl(previous))this.clearMovement(previous);}this.selectedId=id;this.selectedIds=[id];} }
   selectControlledGroup(includeHero=true){const units=this.entities.filter(e=>alive(e)&&this.canControl(e)&&(includeHero||e.id!==this.player.id));if(!units.length)return;this.selectEntity(units[0].id);this.selectedIds=units.map(e=>e.id);}
-  stop(){const h=this.player;if(!this._canAct(h).ok)return {ok:false,reason:'当前无法操作'};Skills.interruptCast(this,h,false);Object.assign(h,{destination:null,explicitTarget:null,targetId:null,navPath:null,movementInput:{x:0,y:0}});this.clearMovement(h);return {ok:true};}
+  stop(){const h=this.player;if(!this._canAct(h).ok)return {ok:false,reason:'当前无法操作'};Skills.interruptCast(this,h,false,{finishItemTurn:true});Object.assign(h,{destination:null,explicitTarget:null,targetId:null,navPath:null,movementInput:{x:0,y:0}});this.clearMovement(h);return {ok:true};}
 
   _id(prefix) { return `${prefix}-${++this.serial}`; }
 
@@ -217,7 +217,7 @@ export class Game {
   }
   extraAbilities(hero=this.player) { return Skills.extraAbilities(hero); }
   castExtra(id,point) { return Skills.castExtraAbility(this,this.player,id,point); }
-  useItem(index,point,area='inventory') { const result=ItemRuntime.useItem(this,this.player,index,point,area);if(result?.ok&&!result.inventoryOnly)WorldRuntime.breakRuneInvisibility(this,this.player);return result; }
+  useItem(index,point,area='inventory') { const result=ItemRuntime.useItem(this,this.player,index,point,area);if(result?.ok&&!result.inventoryOnly&&!result.queued)WorldRuntime.breakRuneInvisibility(this,this.player);return result; }
   itemState(index,area='inventory',unit=this.player) { return ItemRuntime.itemState(this,unit,index,area); }
   blockTargetSpell(caster,target,spell) { return ItemRuntime.blockTargetSpell(this,caster,target,spell); }
   onSpellCast(hero,spell) { Weaver.breakShukuchiInvisibility(this,hero);WorldRuntime.breakRuneInvisibility(this,hero);ItemRuntime.onSpellCast(this,hero,spell); }
@@ -262,7 +262,13 @@ export class Game {
   setMovement(x, y) {
     const length = Math.hypot(x, y);
     if (length && (!this._canAct().ok || this._tauntSource(this.player))) return;
-    this.keyboard = length && Number.isFinite(length) ? {x:x / length, y:y / length} : {x:0, y:0};
+    const input=length&&Number.isFinite(length)?{x:x/length,y:y/length}:{x:0,y:0};
+    const order=this.player?.itemWindup;
+    if(order?.heldMovement){
+      if(input.x===order.heldMovement.x&&input.y===order.heldMovement.y)return;
+      delete order.heldMovement;
+    }
+    this.keyboard=input;
     if(this.player)this.player.movementInput={...this.keyboard};
     if (length && this.player && !this.player.dead) {
       if(this.player.zealot){setCreatureOrder(this.player,'hold');this.player.destination=null;}
@@ -275,6 +281,7 @@ export class Game {
 
   clearMovement(hero){
     if(!hero)return;hero.movementInput={x:0,y:0};
+    if(hero.itemWindup)delete hero.itemWindup.heldMovement;
     if(hero===this.player)this.keyboard={x:0,y:0};
   }
 
@@ -998,6 +1005,11 @@ export class Game {
     const busy=Skills.tickHeroAbilities(this,h,dt);
     if(this.isStunned(h))return;
     if(this._tauntedTick(h,dt))return;
+    if(h.itemWindup){
+      const result=ItemRuntime.tickItemWindup(this,h,dt);
+      if(result?.ok)WorldRuntime.breakRuneInvisibility(this,h);
+      if(result?.ok||h.itemWindup&&!h.itemWindup.facingOnly)return;
+    }
     if(busy){
       if(h.channel?.kind==='multishot'){
         const input=h.movementInput||{x:0,y:0};if(input.x||input.y)this._move(h,{x:h.x+input.x*100,y:h.y+input.y*100},dt);

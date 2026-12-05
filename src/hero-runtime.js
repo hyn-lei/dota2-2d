@@ -74,7 +74,8 @@ export function applyStun(g,e,duration,source,pierces=false){
  e.buffs||={};
   duration=Math.max(duration*(1+(source?.debuffAmp||0)/100)*(1-statusResistance(g,e)),(e.buffs.stunUntil||0)-g.time);
  const status=addStatus(g,e,'stun',{name:'眩晕',description:'无法移动、攻击或施法。',duration,icon:'snow',sourceId:source?.id,debuffAmpApplied:true});
- e.buffs.stunUntil=status.until;e.recallTimer=0;interruptCast(g,e,false);
+ e.buffs.stunUntil=status.until;e.recallTimer=0;interruptCast(g,e,false,{keepItemOrder:true});
+ if(e.itemWindup)e.itemWindup.resumeAt=status.until;
 }
 const stun=applyStun;
 export function applyRoot(g,e,duration,source,pierces=false,fields={}){
@@ -216,10 +217,12 @@ export function castExtraAbility(g,h,id,point){
  if(s.castPoint>0)addStatus(g,h,'casting',{name:`施放${s.name}`,description:'移动或被控制会取消施法。',positive:true,icon:s.icon,duration:s.castPoint});
  else releaseCast(g,h,phase);return {ok:true};
 }
-export function interruptCast(g,h,releasePartial=true){
+export function interruptCast(g,h,releasePartial=true,{keepItemOrder=false,finishItemTurn=false}={}){
  Chaos.interruptCharge(g,h,releasePartial);
  h.weaverManualGeminateTarget=null;
  h.frostArrowTarget=null;
+ if(finishItemTurn&&Number.isFinite(h.itemWindup?.aim))h.itemWindup={aim:h.itemWindup.aim,facingOnly:true};
+ else if(!keepItemOrder)delete h.itemWindup;
  if(h.attackPhase){h.attackPhase=null;h.attackCooldown=0;}
  if(h.itemChannel){h.itemChannel=null;h.recallTimer=0;removeStatus(h,'itemChannel');}
  h.castPhase=null;removeStatus(h,'casting');

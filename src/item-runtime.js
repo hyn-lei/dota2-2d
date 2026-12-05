@@ -18,6 +18,75 @@ const passive=(g,h)=>equipped(g,h).filter(e=>e.area!=='tp');
 const LINGERING_AURAS=new Set(['assault','buckler','pipe','vladmir']);
 const SANGE_REGEN_BONUSES=new Set(['sange','sange_and_yasha']);
 const itemSerial=entry=>Number(entry.meta.uid.split(':').at(-1));
+const HARPOON_TURN_ANGLES=[17.5,52.5,102.5,152.5];
+const HARPOON_TURN_PROFILES={
+ drow_ranger:{angles:[17.5,57.5,117.5,172.5],turnSpeed:11.1},
+ windranger:{angles:[17.5,62.5,132.5],turnSpeed:12},
+};
+const angleDifference=(from,to)=>Math.atan2(Math.sin(to-from),Math.cos(to-from));
+
+function harpoonTurnTime(h,aim){
+ // Native orders release on the next 30 Hz frame, plus the frames needed to turn.
+ const angle=Math.abs(angleDifference(h.angle||0,aim))*180/Math.PI;
+ const thresholds=HARPOON_TURN_PROFILES[h.heroId]?.angles||HARPOON_TURN_ANGLES;
+ return (1+thresholds.filter(threshold=>angle>threshold).length)/30;
+}
+
+function queueHarpoonWindup(g,h,entry,target,input){
+ const aim=Math.atan2(target.y-h.y,target.x-h.x),remaining=harpoonTurnTime(h,aim);
+ const targetLock=C.fighter(target)?{targetId:target.id}:{tree:{id:target.id,treeIndex:target.treeIndex,x:target.x,y:target.y}};
+ const heldMovement=input?.x||input?.y?input:undefined;
+ Object.assign(h,{destination:null,navPath:null,explicitTarget:null,targetId:null,pickupTargetId:null,recallTimer:0});
+ g.clearMovement(h);
+ h.itemWindup={uid:entry.meta.uid,...targetLock,aim,remaining,heldMovement};
+}
+
+function turnHarpoonCaster(h,aim,dt){
+ const angle=h.angle||0,turn=angleDifference(angle,aim);
+ const speed=HARPOON_TURN_PROFILES[h.heroId]?.turnSpeed||10.5,limit=speed*dt;
+ const direction=Math.abs(turn+Math.PI)<1e-7?Math.PI:turn;
+ h.angle=angleDifference(0,angle+Math.max(-limit,Math.min(limit,direction)));
+ return Math.abs(turn)<=limit+1e-7;
+}
+
+export function tickItemWindup(g,h,dt){
+ const order=h.itemWindup;
+ if(order.facingOnly){
+  if(turnHarpoonCaster(h,order.aim,dt))delete h.itemWindup;
+  return null;
+ }
+ const held=Inventory.itemEntries(h,['inventory']).find(e=>e.id==='harpoon'&&e.meta?.uid===order.uid);
+ const tree=order.tree;
+ let target;
+ if(tree?.treeIndex!==undefined)target=g.cutTrees?.has(tree.treeIndex)?null:tree;
+ else if(tree)target=g.plantedTrees?.find(t=>t.id===tree.id&&t.until>g.time);
+ else{
+  target=g.entities.find(e=>e.id===order.targetId);
+  if(!alive(target)||target.team===h.team||C.invulnerable(g,target)||!g.canSee(h,target))target=null;
+ }
+ if(!held||!target){
+  delete h.itemWindup;
+  return null;
+ }
+ if(hasFlag(g,h,'muted'))return null;
+ dt=Math.min(dt,Math.max(0,g.time-(order.resumeAt??-Infinity)));
+ const range=ITEM_BY_ID.harpoon.range+(h.castRangeBonus||0)+(target.radius||0);
+ if(distance(h,target)>range){
+  g._move(h,target,dt,range-5);
+  order.aim=null;
+  return null;
+ }
+ const aim=Math.atan2(target.y-h.y,target.x-h.x);
+ if(order.aim===null||Math.abs(angleDifference(order.aim,aim))>Math.PI/12){
+  order.aim=aim;
+  order.remaining=harpoonTurnTime(h,aim);
+ }
+ turnHarpoonCaster(h,aim,dt);
+ order.remaining-=dt;
+ if(order.remaining>1e-7)return null;
+ delete h.itemWindup;
+ return useItem(g,h,held.index,target,'inventory',{harpoonTarget:target});
+}
 
 export function statItems(g,h){
  const entries=passive(g,h);
@@ -80,11 +149,13 @@ export function useItem(g,h,index,point,area='inventory',options={}){
  const manaCost=item.mana*(1-(h.manaCostReduction||0)/100);
  if(h.mana<manaCost)return reject('魔法不足');
  if(point&&(!Number.isFinite(point.x)||!Number.isFinite(point.y)))return reject('无效目标位置');
- const selection=findItemTarget(g,h,entry,point);if(!selection.ok)return selection;
+ const selection=options.harpoonTarget?{ok:true,point,target:options.harpoonTarget}:findItemTarget(g,h,entry,point);if(!selection.ok)return selection;
  const {handler,target}=selection;
  if(Inventory.isWardItem(entry.id)&&point?.share===true)return Inventory.shareWard(g,h,entry,target,true);
  if(target?.team!==h.team&&target&&C.immune(g,target)&&!['abyssal_blade','nullifier','harpoon'].includes(item.id))return reject('目标处于减益免疫状态');
+ const heldMovement=h.itemWindup?.heldMovement??h.movementInput;
  if(!item.behaviors.includes('DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL')){Skills.interruptCast(g,h,true);h.itemChannel=null;delete h.statuses.itemChannel;}
+ if(entry.id==='harpoon'&&!options.harpoonTarget){queueHarpoonWindup(g,h,entry,target,heldMovement);return {ok:true,queued:true};}
  spendMana(h,manaCost);meta.used=true;
  const travel=item.id==='tpscroll'&&passive(g,h).find(e=>e.id.startsWith('travel_boots'));
  const cooldown=(travel?v(travel.item,'tp_cooldown'):item.id==='holy_locket'?v(item,'use_cooldown'):['armlet','berserkers_sabatons'].includes(item.id)?v(item,'toggle_cooldown'):entry.id==='ward_dispenser'?1:item.cooldown)*(1-(h.cooldownReduction||0)/100);

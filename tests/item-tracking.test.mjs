@@ -2,13 +2,95 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {arena} from './skill-arena.mjs';
 import {tickWorld,tickUnit,useItem} from '../src/item-runtime.js';
-import {addStatus} from '../src/hero-runtime.js';
+import {addStatus,applyStun} from '../src/hero-runtime.js';
 import {serializeMatch,parseMatch,restoreMatch} from '../src/game-save.js';
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,`${a} != ${b}`);
 function equipped(id,hero='kunkka'){
- const result=arena(hero,[0,0,0,3]),{g,p,e}=result;p.inventory=[id];p.inventoryMeta=[];g._refreshHero(p);p.mana=p.maxMana;e.x=p.x+700;return result;
+ const result=arena(hero,[0,0,0,3]),{g,p,e}=result;p.inventory=[id];p.inventoryMeta=[];g._refreshHero(p);p.mana=p.maxMana;p.angle=0;e.x=p.x+700;return result;
 }
 const at=(g,time)=>{const dt=time-g.time;g.time=time;tickWorld(g,dt);};
+const harpoonShots=g=>g.itemZones.filter(zone=>zone.itemId==='harpoon'&&zone.type==='itemTracking');
+
+test('Harpoon delays mana and launch by the sampled angle and caster turn speed',()=>{
+ for(const [hero,angle,ticks] of [['weaver',0,1],['weaver',30,2],['weaver',-90,3],['weaver',180,5],['drow_ranger',110,3],['windranger',180,4]]){
+  const {g,p,e}=equipped('harpoon',hero);p.angle=angle*Math.PI/180;e.x=p.x+600;
+  const mana=p.mana;
+  assert.equal(g.useItem(0,e).ok,true);
+  g.step(ticks/30-.002);
+  assert.equal(p.mana,mana,`${hero} ${angle}`);
+  assert.equal(p.inventoryMeta[0].cooldownRemaining,0);
+  assert.equal(harpoonShots(g).length,0);
+  if(angle)assert.ok(Math.abs(p.angle)<Math.abs(angle*Math.PI/180));
+  g.step(.003);
+  assert.equal(harpoonShots(g).length,1,`${hero} ${angle}`);
+  assert.equal(harpoonShots(g)[0].targetId,e.id);
+  close(p.mana,mana-50);
+  assert.equal(p.inventoryMeta[0].cooldownRemaining,19);
+ }
+});
+
+test('Stopping or moving before Harpoon launch spends nothing while stopping after launch preserves the pull',()=>{
+ for(const action of ['stop','move','attack']){
+  const {g,p,e}=equipped('harpoon','weaver');p.angle=Math.PI;e.x=p.x+600;
+  const mana=p.mana;
+  assert.equal(g.useItem(0,e).ok,true);
+  g.step(4/30);
+  if(action==='stop')g.stop();
+  else if(action==='move')g.moveTo(p.x-310,p.y);
+  else g.attackTarget(e.id);
+  g.step(.4);
+  assert.equal(p.mana,mana,action);
+  assert.equal(p.inventoryMeta[0].cooldownRemaining,0);
+  assert.equal(e.forcedMotion,undefined);
+  if(action==='stop')close(p.angle,0);
+ }
+ const {g,p,e}=equipped('harpoon','weaver');p.angle=Math.PI;e.x=p.x+600;
+ g.useItem(0,e);g.step(.17);assert.equal(harpoonShots(g).length,1);
+ g.stop();g.step(.3);
+ assert.ok(e.forcedMotion);
+ assert.ok(p.inventoryMeta[0].cooldownRemaining>0);
+});
+
+test('A second Harpoon order changes the target and only the held item instance can release',()=>{
+ const {g,p,e,c}=equipped('harpoon','weaver');p.angle=Math.PI;e.x=p.x+600;
+ c.x=p.x;c.y=p.y+490;
+ const mana=p.mana;
+ assert.equal(g.useItem(0,e).ok,true);
+ g.step(.065);
+ assert.equal(g.useItem(0,c).ok,true);
+ g.step(.134);
+ assert.equal(harpoonShots(g).length,1);
+ assert.equal(harpoonShots(g)[0].targetId,c.id);
+ assert.ok(p.mana<=mana-49);
+ const other=equipped('harpoon','weaver');other.p.angle=Math.PI;other.e.x=other.p.x+600;
+ other.g.useItem(0,other.e);
+ assert.equal(other.g.moveItem('inventory',0,'backpack',0).ok,true);
+ other.g.step(.2);
+ assert.equal(harpoonShots(other.g).length,0);
+ assert.equal(other.p.backpackMeta[0].cooldownRemaining,0);
+});
+
+test('A Harpoon order resumes after stun and retains its target through a paused save',()=>{
+ const {g,p,e}=equipped('harpoon','weaver');p.angle=Math.PI;e.x=p.x+600;
+ g.entities.push(g._unit('ward',p.team,e.x,e.y,{wardType:'observer',expiresAt:360}));
+ g._index();
+ g.useItem(0,e);g.step(.05);
+ applyStun(g,p,.4,e);
+ g.step(.3);
+ assert.equal(harpoonShots(g).length,0);
+ assert.equal(p.inventoryMeta[0].cooldownRemaining,0);
+ const saved=restoreMatch(parseMatch(serializeMatch(g)));
+ assert.ok(saved.canSee(saved.player,saved.entities.find(unit=>unit.id===e.id)));
+ saved.step(1);
+ assert.equal(harpoonShots(saved).length,0);
+ saved.setPaused(false);
+ saved.step(.07);
+ assert.equal(harpoonShots(saved).length,0);
+ saved.step(.17);
+ assert.equal(harpoonShots(saved).length,1);
+ assert.equal(harpoonShots(saved)[0].targetId,e.id);
+});
+
 test('Ethereal Blast flies at 1400, applies damage and debuff only on impact, and spends mana/cooldown once',()=>{
  const {g,p,e}=equipped('ethereal_blade');const mana=p.mana,damage=(50+p.strength+p.agility+p.intelligence)*1.3;
  assert.equal(g.useItem(0,e).projectile,true);assert.equal(e.hp,4000);assert.equal(e.statuses.ethereal,undefined);close(p.mana,mana-100);assert.equal(p.inventoryMeta[0].cooldownRemaining,20);
@@ -21,7 +103,9 @@ test('Tracking item follows a moving target beyond cast range and does not lose 
 });
 test('Blink disjoints Ethereal Blast, Nullify and Draw Forth after launch',()=>{
  for(const id of ['ethereal_blade','nullifier','harpoon']){
-  const {g,p,e}=equipped(id);e.x=p.x+600;assert.equal(g.useItem(0,e).projectile,true);at(g,.06);
+  const {g,p,e}=equipped(id);e.x=p.x+600;assert.equal(g.useItem(0,e).ok,true);
+  if(id==='harpoon')g.step(1/30);
+  assert.ok(g.itemZones.some(shot=>shot.itemId===id));at(g,.06);
   e.inventory=['blink'];e.inventoryMeta=[];g._refreshHero(e);
   assert.equal(useItem(g,e,0,{x:e.x,y:e.y+300}).ok,true);at(g,1);
   assert.equal(e.statuses.ethereal,undefined);assert.equal(e.statuses['itemDebuff:nullifier'],undefined);
@@ -31,7 +115,7 @@ test('Blink disjoints Ethereal Blast, Nullify and Draw Forth after launch',()=>{
 });
 test('Harpoon restored from an old save still misses when Manta disjoints it before impact',()=>{
  const {g,p,e}=equipped('harpoon');e.x=p.x+600;
- assert.equal(g.useItem(0,e).projectile,true);at(g,.06);
+ assert.equal(g.useItem(0,e).ok,true);g.step(1/30);at(g,.06);
  g.itemZones[0].disjointable=false;
  const restored=restoreMatch(parseMatch(serializeMatch(g)));
  restored.setPaused(false);

@@ -20,6 +20,8 @@
 
 对相距 600 的原版肉山连续投掷三次。首次命中使 15 秒法术抵挡进入冷却，两端位置不变。冷却期间的两次复投只带动施法者，肉山仍停在原处。二维通过同一个命中抵挡入口计时并结算牵引方向。[原版三次投掷](research/items/742/client-7.42a-7007-item-behavior.tsv)
 
+7007 的 30 Hz 对照将初始朝向从 0° 调到 180°，每隔 5° 取样。正向首帧发射，背向的编织者和卓尔游侠第 5 帧发射，风行者第 4 帧发射。编织者在第 4 帧停止仍保留满魔法，第 5 帧发射后停止仍被牵引。重复下单与改点另一目标均重新计时，施加 0.4 秒眩晕的试次在 0.567 秒发射。二维按相邻采样角的中点估计分界。停止时角色继续转完，移动或新攻击则接管动作。待发指令保留选中单位或树和物品实例，单机及权威联机在发射时才扣魔并结算冷却。其余英雄沿用默认转向档。[原版角度与指令记录](research/items/742/client-7.42a-7007-harpoon-turn.tsv)
+
 `tests/item-tracking.test.mjs` 覆盖速度、飞行途中移动、闪烁躲避、旧存档幻影斧躲避、命中时获得林肯或莲花、多重施法、暂停、减益免疫及死亡取消。浏览器检查使用实际物品快捷键、可见弹道、命中伤害、敌方共享 HUD 状态和鱼叉牵引。截图保存在 `artifacts/ethereal-item-flight-1366.png`，报告保存在 `artifacts/item-tracking-browser-report.json`。
 
 2026-11-08 初次发布前的完整规则检查共 499 项，498 通过，1 项 Docker Compose 环境检查跳过。`browser-item-tracking.mjs`、`browser-items.mjs`、`browser-ogre.mjs` 及当时的发布构建通过。历史规则日志保存在 `artifacts/item-tracking-rules.log`。[当前批次交接记录](development-progress.md)
