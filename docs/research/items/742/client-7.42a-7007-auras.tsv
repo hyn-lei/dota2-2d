@@ -1,0 +1,97 @@
+# Dota 2 7.42a patch listing, Steam build 27133699, Client/Server 7007, SourceRevision 11305768.
+# Stock dota map, local dedicated LAN, DOTA_GAMERULES_STATE_GAME_IN_PROGRESS. Times are match simulation seconds.
+# Group 1: mixed armor and health auras, short linger, Hivemind with Lens, Pipe and Cloak.
+# Neutral slot was not available through the script constant in group 1. Group 2 explicitly uses slot 16.
+# Unit stats are read from native entity methods. Empty final modifier columns are omitted.
+18.233333587646	ARMOR	BASE	8.8333339691162	1.3700000047684	modifier_tower_aura_bonus:0.50
+18.233333587646	REGEN	BASE	2.8499999046326	1.5
+18.233333587646	HIVE	BASE	520	0
+18.233333587646	TOWER	BASE	12	1.1000000238419	0	modifier_tower_aura:-17.93
+19.333333969116	ARMOR	BUCKLER	9.8333339691162	1.3700000047684	modifier_item_buckler_effect:0.47,modifier_tower_aura_bonus:0.50
+19.333333969116	REGEN	HEADDRESS	4.8499999046326	1.5	modifier_item_headdress_aura:0.47
+19.333333969116	HIVE	SELF	478	200	modifier_item_helm_of_the_hivemind:-1.90
+19.333333969116	TOWER	FRIENDLY	12	1.1000000238419	0	modifier_tower_aura:-19.03
+19.333333969116	EDGE	1195	1195	1.3700000047684
+19.333333969116	EDGE	1199	1199	1.3700000047684
+19.333333969116	EDGE	1200	1200	1.3700000047684
+19.333333969116	EDGE	1201	1201	1.3700000047684
+19.333333969116	EDGE	1205	1205	1.3700000047684
+20.433334350586	ARMOR	BUCKLER_VLAD	9.8333339691162	1.3700000047684	modifier_item_vladmir_aura:0.50,modifier_tower_aura_bonus:0.50
+20.433334350586	REGEN	HEADDRESS_MEK	7.3499999046326	1.5	modifier_item_headdress_aura:0.47,modifier_item_mekansm_aura:0.47
+20.433334350586	HIVE	ENEMY	436	280	modifier_item_helm_of_the_hivemind:-3.00
+20.433334350586	TOWER	BOTH	12	1.1000000238419	0	modifier_tower_aura:-20.13
+21.533334732056	ARMOR	ALL_FOUR	16.833333969116	1.6700000762939	modifier_item_assault_positive:0.47,modifier_item_buckler_effect:0.50,modifier_item_vladmir_aura:0.50,modifier_tower_aura_bonus:0.50
+21.533334732056	REGEN	HEADDRESS_MEK_GREAVES	9.8500003814697	3	modifier_item_guardian_greaves_aura:0.47,modifier_item_headdress_aura:0.47,modifier_item_mekansm_aura:0.47
+21.533334732056	HIVE	BACKPACK_LENS	436	480	modifier_item_aether_lens:-1.83,modifier_item_helm_of_the_hivemind:-4.10
+22.633335113525	REGEN	REGEN_AMP_GEAR	15.137999534607	3	modifier_item_guardian_greaves_aura:0.47,modifier_item_headdress_aura:0.47,modifier_item_mekansm_aura:0.47,modifier_item_sange:-1.83,modifier_item_sange_and_yasha:-1.83
+22.633335113525	HIVE	REMOVED_LENS	436	480	modifier_item_aether_lens:-2.93,modifier_item_helm_of_the_hivemind:-5.20
+22.633335113525	HIVE_ILLUSION	true	436	480	modifier_item_aether_lens:-1.83,modifier_item_helm_of_the_hivemind:-1.83
+25.233335494995	ARMOR	LEFT_0	19.5	2.0300002098083	modifier_black_king_bar_immune:8.10,modifier_item_assault_positive:0.47,modifier_item_black_king_bar:-1.90,modifier_item_buckler_effect:0.50,modifier_item_pipe_aura:0.50,modifier_item_planeswalkers_cloak:-4.43,modifier_item_sange_and_yasha:-4.43,modifier_item_vladmir_aura:0.50,modifier_tower_aura_bonus:0.50
+25.433334350586	ARMOR	LEFT_020	19.5	2.0300002098083	modifier_black_king_bar_immune:7.90,modifier_item_assault_positive:0.27,modifier_item_black_king_bar:-2.10,modifier_item_buckler_effect:0.30,modifier_item_pipe_aura:0.30,modifier_item_planeswalkers_cloak:-4.63,modifier_item_sange_and_yasha:-4.63,modifier_item_vladmir_aura:0.30,modifier_tower_aura_bonus:0.50
+25.733335494995	ARMOR	LEFT_050	11.5	1.7300000190735	modifier_black_king_bar_immune:7.60,modifier_item_black_king_bar:-2.40,modifier_item_planeswalkers_cloak:-4.93,modifier_item_sange_and_yasha:-4.93,modifier_tower_aura_bonus:0.50
+26.200000762939	ARMOR	LEFT_095	11.5	1.7300000190735	modifier_black_king_bar_immune:7.13,modifier_item_black_king_bar:-2.87,modifier_item_planeswalkers_cloak:-5.40,modifier_item_sange_and_yasha:-5.40,modifier_tower_aura_bonus:0.50
+26.433334350586	ARMOR	LEFT_120	11.5	1.7300000190735	modifier_black_king_bar_immune:6.90,modifier_item_black_king_bar:-3.10,modifier_item_planeswalkers_cloak:-5.63,modifier_item_sange_and_yasha:-5.63,modifier_tower_aura_bonus:0.50
+26.433334350586	END
+# Group 2: Robe, immunity, building stats, order-dependent restoration, neutral slot and backpack controls.
+2.3000001907349	ARMOR	BASE	8.8333339691162	1.3700000047684	modifier_tower_aura_bonus:0.50
+2.3000001907349	REGEN	BASE	2.8499999046326	1.5
+2.3000001907349	HIVE	BASE	520	0
+2.3000001907349	TOWER	BASE	12	1.1000000238419	0	modifier_tower_aura:-2.03
+2.5000002384186	EQUIP_SLOT	npc_dota_hero_weaver	helm_of_the_hivemind	16
+3.4000000953674	ARMOR	BUCKLER	9.8333339691162	1.3700000047684	modifier_item_buckler_effect:0.47,modifier_tower_aura_bonus:0.50
+3.4000000953674	REGEN	HEADDRESS	4.8499999046326	1.5	modifier_item_headdress_aura:0.47
+3.4000000953674	HIVE	SELF	478	200	modifier_item_helm_of_the_hivemind:-1.90
+3.4000000953674	TOWER	FRIENDLY	17	1.4000000953674	0	modifier_item_assault_positive:0.47,modifier_tower_aura:-3.13
+3.4000000953674	EDGE	1195	1195	1.6700000762939	modifier_item_assault_positive:0.47
+3.4000000953674	EDGE	1199	1199	1.6700000762939	modifier_item_assault_positive:0.47
+3.4000000953674	EDGE	1200	1200	1.6700000762939	modifier_item_assault_positive:0.47
+3.4000000953674	EDGE	1201	1201	1.6700000762939	modifier_item_assault_positive:0.47
+3.4000000953674	EDGE	1205	1205	1.6700000762939	modifier_item_assault_positive:0.47
+3.6666667461395	EQUIP_SLOT	npc_dota_hero_axe	helm_of_the_hivemind	16
+3.6666667461395	EQUIP_SLOT	npc_dota_hero_axe	ceremonial_robe	16
+4.5	ARMOR	BUCKLER_VLAD	9.8333339691162	1.3700000047684	modifier_item_vladmir_aura:0.50,modifier_tower_aura_bonus:0.50
+4.5	REGEN	HEADDRESS_MEK	7.3499999046326	1.5	modifier_item_headdress_aura:0.47,modifier_item_mekansm_aura:0.47
+4.5	HIVE	ENEMY	436	280	modifier_item_helm_of_the_hivemind:-3.00
+4.5	TOWER	BOTH	12	1.4000000953674	0	modifier_item_assault_negative_armor:0.50,modifier_item_assault_positive:0.47,modifier_tower_aura:-4.23
+4.7666668891907	HIVE_SLOT	BACKPACK	6
+5.6000003814697	ARMOR	ALL_FOUR	16.833333969116	1.6700000762939	modifier_item_assault_positive:0.47,modifier_item_buckler_effect:0.50,modifier_item_vladmir_aura:0.50,modifier_tower_aura_bonus:0.50
+5.6000003814697	REGEN	HEADDRESS_MEK_GREAVES	9.8500003814697	3	modifier_item_guardian_greaves_aura:0.47,modifier_item_headdress_aura:0.47,modifier_item_mekansm_aura:0.47
+5.6000003814697	HIVE	BACKPACK_LENS	478	400	modifier_item_aether_lens:-1.83,modifier_item_helm_of_the_hivemind:-4.10
+5.8666667938232	HIVE_REMOVED	true
+5.8666667938232	HIVE_ILLUSION_ITEM	item_helm_of_the_hivemind
+6.7000002861023	REGEN	REGEN_AMP_GEAR	15.137999534607	3	modifier_item_guardian_greaves_aura:0.47,modifier_item_headdress_aura:0.47,modifier_item_mekansm_aura:0.47,modifier_item_sange:-1.83,modifier_item_sange_and_yasha:-1.83
+6.7000002861023	HIVE	REMOVED_LENS	478	400	modifier_item_aether_lens:-2.93,modifier_item_helm_of_the_hivemind:-5.20
+6.7000002861023	HIVE_ILLUSION	true	478	400	modifier_item_aether_lens:-1.83,modifier_item_helm_of_the_hivemind:-1.83
+6.9333338737488	EQUIP_SLOT	npc_dota_hero_axe	ceremonial_robe	16
+6.9333338737488	EQUIP_SLOT	npc_dota_hero_axe	ceremonial_robe	16
+7.8666672706604	REGEN	REGEN_AMP_SANGE_YASHA	13.740000724792	3	modifier_item_guardian_greaves_aura:0.47,modifier_item_headdress_aura:0.47,modifier_item_mekansm_aura:0.47,modifier_item_sange_and_yasha:-3.00
+8.4000005722046	REGEN	REGEN_AMP_REVERSED	15.660000801086	3	modifier_item_guardian_greaves_aura:0.47,modifier_item_headdress_aura:0.47,modifier_item_mekansm_aura:0.47,modifier_item_sange:-1.53,modifier_item_sange_and_yasha:-3.53
+9.3000001907349	REGEN	REGEN_AMP_SANGE	13.281999588013	3	modifier_item_guardian_greaves_aura:0.47,modifier_item_headdress_aura:0.47,modifier_item_mekansm_aura:0.47,modifier_item_sange:-2.43
+9.3000001907349	ARMOR	LEFT_0	19.5	2.0300002098083	modifier_black_king_bar_immune:8.10,modifier_item_assault_positive:0.47,modifier_item_black_king_bar:-1.90,modifier_item_buckler_effect:0.50,modifier_item_pipe_aura:0.50,modifier_item_planeswalkers_cloak:-4.43,modifier_item_sange_and_yasha:-4.43,modifier_item_vladmir_aura:0.50,modifier_tower_aura_bonus:0.50
+9.5000009536743	ARMOR	LEFT_020	19.5	2.0300002098083	modifier_black_king_bar_immune:7.90,modifier_item_assault_positive:0.27,modifier_item_black_king_bar:-2.10,modifier_item_buckler_effect:0.30,modifier_item_pipe_aura:0.30,modifier_item_planeswalkers_cloak:-4.63,modifier_item_sange_and_yasha:-4.63,modifier_item_vladmir_aura:0.30,modifier_tower_aura_bonus:0.50
+9.8000001907349	ARMOR	LEFT_050	11.5	1.7300000190735	modifier_black_king_bar_immune:7.60,modifier_item_black_king_bar:-2.40,modifier_item_planeswalkers_cloak:-4.93,modifier_item_sange_and_yasha:-4.93,modifier_tower_aura_bonus:0.50
+10.233333587646	ARMOR	LEFT_095	11.5	1.7300000190735	modifier_black_king_bar_immune:7.17,modifier_item_black_king_bar:-2.83,modifier_item_planeswalkers_cloak:-5.37,modifier_item_sange_and_yasha:-5.37,modifier_tower_aura_bonus:0.50
+10.500000953674	ARMOR	LEFT_120	11.5	1.7300000190735	modifier_black_king_bar_immune:6.90,modifier_item_black_king_bar:-3.10,modifier_item_planeswalkers_cloak:-5.63,modifier_item_sange_and_yasha:-5.63,modifier_tower_aura_bonus:0.50
+10.500000953674	END
+# Group 3: RADIUS requested distance, first Weaver center distance and Assault aura, second Weaver center distance and Shiva aura.
+# ROBE samples include status-resistance delta and combined link duration used as a controlled modifier diagnostic.
+3.0333335399628	RADIUS	1200	1200	true	1200	true
+3.0333335399628	RADIUS	1205	1205	true	1205	true
+3.0333335399628	RADIUS	1210	1210	true	1210	true
+3.0333335399628	RADIUS	1216	1216	true	1216	true
+3.0333335399628	RADIUS	1220	1220	true	1220	true
+3.0333335399628	RADIUS	1223	1223	true	1223	true
+3.0333335399628	RADIUS	1224	1224	true	1224	true
+3.0333335399628	RADIUS	1225	1225	false	1225	true
+3.0333335399628	RADIUS	1228	1228	false	1228	true
+3.0333335399628	RADIUS	1232	1232	false	1232	true
+3.0333335399628	RADIUS	1240	1240	false	1240	true
+3.0333335399628	RADIUS	1250	1250	false	1250	true
+3.0333335399628	RADIUS	1275	1275	false	1275	true
+3.0333335399628	RADIUS	1320	1320	false	1320	false
+3.0333335399628	ROBE	SINGLE	-0.10000002384186	7.9750003814697
+3.6333334445953	ROBE	DOUBLE	-0.10000002384186	7.9750003814697
+3.6333334445953	ROBE	PURGED	-0.10000002384186	7.9750003814697
+4.1666669845581	ROBE	ONE_DEAD	-0.10000002384186	7.9750003814697
+4.8000001907349	ROBE	ALL_DEAD	0	7.25
+4.8000001907349	END

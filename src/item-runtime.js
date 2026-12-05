@@ -15,14 +15,26 @@ const reject=reason=>({ok:false,reason});
 const statuses=(g,h)=>Object.values(h.statuses||{}).filter(s=>s.startedAt<=g.time&&s.until>g.time);
 const owner=(g,e)=>e?.ownerId?g.entities.find(h=>h.id===e.ownerId)||e:e;
 const passive=(g,h)=>equipped(g,h).filter(e=>e.area!=='tp');
+const LINGERING_AURAS=new Set(['assault','buckler','pipe','vladmir']);
+const SANGE_REGEN_BONUSES=new Set(['sange','sange_and_yasha']);
+const itemSerial=entry=>Number(entry.meta.uid.split(':').at(-1));
 
 export function statItems(g,h){
  const entries=passive(g,h);
+ const sange=entries.filter(e=>SANGE_REGEN_BONUSES.has(e.id));
+ // The order of continuously active items survives match-clock changes.
+ if(sange.length){
+  const order=(h.sangeRegenOrder||[]).filter(uid=>sange.some(e=>e.meta.uid===uid));
+  const newlyActive=sange.filter(e=>!order.includes(e.meta.uid)).sort((a,b)=>itemSerial(a)-itemSerial(b));
+  h.sangeRegenOrder=order.concat(newlyActive.map(e=>e.meta.uid));
+ }else delete h.sangeRegenOrder;
+ const firstSange=h.sangeRegenOrder?.[0];
  if(!entries.some(e=>e.id==='berserkers_sabatons'&&e.meta.mode==='on')){delete h.statuses?.['itemBuff:berserkers_sabatons'];h.itemSlowResistance=0;}
  const key=entries.map(e=>e.id).join('|')+`:${!!h.consumedScepter}:${!!h.consumedShard}`;
  if(h.upgradeEquipmentKey!==key){h.hasScepter=!!h.consumedScepter||entries.some(e=>e.id==='ultimate_scepter');h.hasShard=!!h.consumedShard;h.upgradeEquipmentKey=key;}
  const items=entries.map(e=>{
   const item=e.item,stats={...item.stats},ranged=(h.baseRange??h.range)>300;
+  if(SANGE_REGEN_BONUSES.has(e.id)&&e.meta.uid!==firstSange)delete stats.healthRegenAmp;
   if(e.id==='power_treads')stats[e.meta.mode||'strength']=v(item,'bonus_stat');
   if(item.movementGroup==='boots')stats.speed=v(item,ranged?'bonus_movement_speed_ranged':'bonus_movement_speed_melee',stats.speed||0);
   if(['armlet','berserkers_sabatons'].includes(e.id)&&e.meta.mode==='on'){stats.strength=e.meta.armletStrength??v(item,'unholy_bonus_strength');stats.damage+=v(item,'unholy_bonus_damage');stats.armor=(stats.armor||0)+v(item,'unholy_bonus_armor');}
@@ -96,7 +108,10 @@ export function resolveTargetItem(g,h,entry,point,target,options={}){
 export function blockTargetSpell(g,caster,target,spell){
  if(!target||target.team===caster.team)return false;
  const transfer=statuses(g,target).find(s=>s.spellBlock);
- if(transfer){delete target.statuses[transfer.id];g._effect('burst',target.x,target.y,{radius:70,life:.5,color:'#92c8df'});return true;}
+ if(transfer||C.consumeRoshanSpellBlock(g,target)){
+  if(transfer)delete target.statuses[transfer.id];
+  g._effect('burst',target.x,target.y,{radius:70,life:.5,color:'#92c8df'});return true;
+ }
  const sphere=passive(g,target).find(e=>e.id==='sphere'&&(e.meta.cooldownRemaining||0)<=0);
  if(sphere){sphere.meta.cooldownRemaining=v(sphere.item,'block_cooldown');g._effect('text',target.x,target.y-40,{text:'法术抵挡',life:.8,color:'#92c8df'});return true;}
  return false;
@@ -126,8 +141,8 @@ export function combatStats(g,h,base,target){
  }
  const a=h.itemAura||{};result.armor+=a.armor||0;result.speed=Math.min(550,result.speed+(a.speed||0));result.attackSpeed=Math.max(20,Math.min(700,result.attackSpeed+(a.attackSpeed||0)));
  result.damage*=1+(a.damagePct||0)/100;
- if(a.magicResistanceReduction)result.magicResistance-=a.magicResistanceReduction/100;
  if(a.magicResistance)result.magicResistance=1-(1-result.magicResistance)*(1-a.magicResistance/100);
+ if(a.magicResistanceReduction&&!C.immune(g,h))result.magicResistance=1-(1-result.magicResistance)*(1+a.magicResistanceReduction/100);
 
  if(h.baseAttackTime)result.attackInterval=h.baseAttackTime*100/result.attackSpeed;
  result.range??=h.range;result.speed=Math.min(result.speed,maxMovementSpeed);return result;
@@ -249,6 +264,9 @@ export function blockAttackDamage(g,target,amount,type,options){
  }
  return Math.max(0,amount-blocked);
 }
+export function onAttackStarted(g,source,target){
+ if(target.neutralItem==='defiant_shell')NeutralItems.neutralOnAttackStarted(g,target,source,passive(g,target));
+}
 export function afterDamage(g,target,dealt,source,type,options){
  if(dealt<=0)return;
  NeutralItems.neutralAfterDamage(g,target,dealt,source,type,options,passive(g,target));
@@ -280,7 +298,16 @@ export function expiredStatus(g,h,s){
  if(s.bonusAgility)C.refresh(g,h);
  if(source&&alive(h)&&!C.building(h)&&['stunned','hex','taunted','feared','sleep','banished','cyclone','hypnosis'].some(flag=>s[flag]||s.id===flag)){const e=passive(g,source).find(e=>e.id==='starforge');if(e){const i={...e.item,id:'starforgeFlare'};dot(g,h,i,v(i,'passive_debuff_duration'),v(i,'burn_per_second'),source,'magical',{tickInterval:1,tickDamage:v(i,'burn_per_second'),nextTick:g.time+1});slow(g,h,i,v(i,'passive_debuff_duration'),v(i,'slow_pct'),source);}}
 }
+function itemAuraRegenMultiplier(g,h){
+ // Older saves already have the hero's amplified base regeneration, but omitted the amplifier.
+ if(h.healthRegenAmp==null&&(h.kind==='hero'||h.kind==='illusion')){
+  h.healthRegenAmp=statItems(g,h).reduce((amp,item)=>Math.max(amp,item.stats.healthRegenAmp||0),0);
+ }
+ return 1+(h.healthRegenAmp||0)/100;
+}
+
 export function tickUnit(g,h,dt){
+ if(h.itemAura?.hpRegen&&h.healthRegenAmp==null&&alive(h)&&(h.kind==='hero'||h.kind==='illusion'))h.itemAura.hpRegen*=itemAuraRegenMultiplier(g,h);
  if(['hero','illusion','courier'].includes(h.kind)){
   h.itemSlowResistance=0;const riposte=passive(g,h).find(e=>e.id==='skypiercer'),riposteRate=riposte&&g.entities.some(u=>alive(u)&&u.team!==h.team&&['hero','illusion'].includes(u.kind)&&distance(h,u)<=v(riposte.item,'close_radius')&&!hasFlag(g,u,'invisible'))?1+v(riposte.item,'buff_cooldown_acceleration_pct')/100:1;
   for(const e of Inventory.itemEntries(h,undefined).concat(Inventory.itemEntries(h,['neutral','enchantment']))){
@@ -332,31 +359,95 @@ export function tickUnit(g,h,dt){
   }
  }
 }
+function applyItemAura(g,target,i,sourceId,positive,crozierActive=false){
+ const a=target.itemAura;
+ if(i.id==='headdress'&&target.kind!=='hero'&&!target.ownerId){
+  if(positive&&C.building(target))a.hiddenHpRegen=Math.max(a.hiddenHpRegen||0,v(i,'aura_health_regen'));
+  return;
+ }
+ const armor=v(i,['armor_aura','aura_positive_armor','bonus_aoe_armor']), attackSpeed=v(i,'aura_attack_speed');
+ if(positive){
+  const damage=v(i,'damage_aura'),lifesteal=v(i,'lifesteal_aura'),spellLifesteal=v(i,'spell_lifesteal_aura');
+  const regen=v(i,'aura_health_regen'),manaRegen=v(i,['mana_regen_aura','aura_mana_regen']);
+  const magicResistance=v(i,['aura_magic_resistance','magic_resistance_aura']),speed=v(i,'aura_movement_speed');
+  if(armor||attackSpeed>0||damage||lifesteal||spellLifesteal||regen||manaRegen||magicResistance||speed)a.displayEffects.push({itemId:i.id,sourceId,positive});
+  if(armor){
+   const group=['vladmir','ristuls_devotion'].includes(i.id)?'vlad':i.id==='crimson_guard'?'crimson':i.id;
+   a.armorSources||={};
+   a.armorSources[group]=Math.max(a.armorSources[group]||0,armor);
+  }
+  a.attackSpeedBonus=Math.max(a.attackSpeedBonus||0,attackSpeed);
+  a.damagePct=Math.max(a.damagePct||0,damage);
+  a.lifesteal=Math.max(a.lifesteal||0,lifesteal);
+  a.spellLifesteal=Math.max(a.spellLifesteal||0,spellLifesteal);
+  a.manaRegen=Math.max(a.manaRegen||0,manaRegen);
+  a.magicResistance=Math.max(a.magicResistance||0,magicResistance);
+  a.speed=Math.max(a.speed||0,speed);
+  if(regen>0){
+   a.hpRegenSources||={};
+   const previous=a.hpRegenSources[i.id]||0;
+   if(regen>previous){a.hpRegenSources[i.id]=regen;a.hpRegen=(a.hpRegen||0)+regen-previous;}
+  }
+ }else if(C.fighter(target)||C.building(target)){
+  const negativeArmor=v(i,'aura_negative_armor'),spellVulnerability=v(i,'aura_spell_vulnerability');
+  const regenTheft=i.id==='crellas_crozier'&&target.kind==='hero'?v(i,crozierActive?'active_health_steal':'health_steal'):0;
+  const attackSpeedPenalty=i.id==='shivas_guard'&&C.fighter(target)?attackSpeed:0;
+  const ceremonialRobe=i.id==='ceremonial_robe'&&C.fighter(target);
+  if(negativeArmor||attackSpeedPenalty||spellVulnerability||regenTheft||(ceremonialRobe&&!C.immune(g,target)))a.displayEffects.push({itemId:i.id,sourceId,positive});
+  if(negativeArmor)a.negativeArmor=Math.min(a.negativeArmor||0,negativeArmor);
+  if(attackSpeedPenalty)a.attackSpeedPenalty=Math.min(a.attackSpeedPenalty||0,attackSpeedPenalty);
+  if(ceremonialRobe){
+   a.magicResistanceReduction=Math.max(a.magicResistanceReduction||0,v(i,'magic_resistance'));
+   a.statusResistanceReduction=Math.max(a.statusResistanceReduction||0,v(i,'status_resistance'));
+  }
+  a.spellVulnerability=Math.max(a.spellVulnerability||0,spellVulnerability);
+  if(regenTheft>(a.regenTheft?.percent||0))a.regenTheft={sourceId,percent:regenTheft,active:crozierActive};
+ }
+}
+
 export function tickWorld(g,dt){
  let treesChanged=false;
  for(const [id,until]of g.cutTrees||[])if(until<=g.time){g.cutTrees.delete(id);treesChanged=true;}
  if(g.plantedTrees?.some(t=>t.until<=g.time)){g.plantedTrees=g.plantedTrees.filter(t=>t.until>g.time);treesChanged=true;}
  if(treesChanged)C.rebuildTrees(g);
  if(g.time>=(g.nextItemAuraAt||0)){
-  g.nextItemAuraAt=g.time+.25;for(const unit of g.entities)unit.itemAura={displayEffects:[]};const sources=g.entities.filter(e=>alive(e)&&['hero','illusion'].includes(e.kind));
-  for(const h of sources)for(const e of passive(g,h)){const i=e.item,radius=i.id==='crellas_crozier'?v(i,'radius'):v(i,['aura_radius','bonus_aoe_radius'],v(i,'aura_movement_speed')?v(i,'radius'):0);if(!radius)continue;
-   for(const target of g.entities)if(alive(target)&&distance(h,target)<=radius){const a=target.itemAura;
+  g.nextItemAuraAt=g.time+.25;
+  for(const unit of g.entities){
+   const grants=unit.itemAura?.grants;
+   unit.itemAura={displayEffects:[]};
+   if(grants&&alive(unit))unit.itemAura.grants=grants;
+  }
+  const sources=g.entities.filter(e=>alive(e)&&['hero','illusion'].includes(e.kind));
+  for(const h of sources)for(const e of passive(g,h)){
+   const i=e.item,radius=i.id==='crellas_crozier'?v(i,'radius'):v(i,['aura_radius','bonus_aoe_radius'],v(i,'aura_movement_speed')?v(i,'radius'):0);
+   if(!radius)continue;
+   const lingers=LINGERING_AURAS.has(i.id),crozierActive=i.id==='crellas_crozier'&&hasFlag(g,h,'crozierActive');
+   for(const target of g.entities){
+    if(!alive(target))continue;
+    const heroHull=i.id==='assault'&&(target.kind==='hero'||target.kind==='illusion')?(target.collisionRadius??target.radius??0):0;
+    if(distance(h,target)>radius+heroHull)continue;
     const positive=target.team===h.team;
-    if(i.id==='headdress'&&target.kind!=='hero'&&!target.ownerId){
-     if(positive&&C.building(target))a.hiddenHpRegen=Math.max(a.hiddenHpRegen||0,v(i,'aura_health_regen'));
-     continue;
-    }
-    const values=positive?[v(i,['armor_aura','aura_positive_armor','bonus_aoe_armor']),v(i,'aura_attack_speed'),v(i,'damage_aura'),v(i,'lifesteal_aura'),v(i,'aura_health_regen'),v(i,['mana_regen_aura','aura_mana_regen']),v(i,['aura_magic_resistance','magic_resistance_aura']),v(i,'aura_movement_speed')]:[v(i,'aura_negative_armor'),i.id==='shivas_guard'?v(i,'aura_attack_speed'):0,v(i,'aura_spell_vulnerability'),i.id==='crellas_crozier'&&target.kind==='hero'?v(i,'health_steal'):0];
-    if((positive?values.some(n=>n>0):values.some(n=>n!==0))&&(positive||C.fighter(target)||C.building(target)))a.displayEffects.push({itemId:i.id,sourceId:h.id,positive});
-    if(target.team===h.team){const group=['vladmir','ristuls_devotion'].includes(i.id)?'vlad':i.id==='crimson_guard'?'crimson':i.id;a.armorSources||={};a.armorSources[group]=Math.max(a.armorSources[group]||0,v(i,['armor_aura','aura_positive_armor','bonus_aoe_armor']));a.attackSpeedBonus=Math.max(a.attackSpeedBonus||0,v(i,'aura_attack_speed'));a.damagePct=Math.max(a.damagePct||0,v(i,'damage_aura'));a.lifesteal=Math.max(a.lifesteal||0,v(i,'lifesteal_aura'));a.spellLifesteal=Math.max(a.spellLifesteal||0,v(i,'spell_lifesteal_aura'));a.hpRegen=Math.max(a.hpRegen||0,v(i,'aura_health_regen'));a.manaRegen=Math.max(a.manaRegen||0,v(i,['mana_regen_aura','aura_mana_regen']));a.magicResistance=Math.max(a.magicResistance||0,v(i,['aura_magic_resistance','magic_resistance_aura']));a.speed=Math.max(a.speed||0,v(i,'aura_movement_speed'));}
-    else if(C.fighter(target)||C.building(target)){if(v(i,'aura_negative_armor'))a.negativeArmor=Math.min(a.negativeArmor||0,v(i,'aura_negative_armor'));if(i.id==='shivas_guard')a.attackSpeedPenalty=Math.min(a.attackSpeedPenalty||0,v(i,'aura_attack_speed'));
-     if(i.id==='ceremonial_robe'){a.magicResistanceReduction=Math.max(a.magicResistanceReduction||0,v(i,'magic_resistance'));a.statusResistanceReduction=Math.max(a.statusResistanceReduction||0,v(i,'status_resistance'));}
-     a.spellVulnerability=Math.max(a.spellVulnerability||0,v(i,'aura_spell_vulnerability'));
-     if(i.id==='crellas_crozier'&&target.kind==='hero'){const enabled=hasFlag(g,h,'crozierActive'),percent=v(i,enabled?'active_health_steal':'health_steal');if(percent>(a.regenTheft?.percent||0))a.regenTheft={sourceId:h.id,percent,active:enabled};}
-    }
+    if(lingers){
+     if(i.id!=='assault'&&!positive)continue;
+     target.itemAura.grants||={};
+     target.itemAura.grants[h.id+':'+i.id]={itemId:i.id,sourceId:h.id,positive,until:g.time+.5};
+    }else applyItemAura(g,target,i,h.id,positive,crozierActive);
    }
   }
-  for(const target of g.entities){const a=target.itemAura,sources=a.armorSources||{};a.attackSpeed=(a.attackSpeedBonus||0)+(a.attackSpeedPenalty||0);a.armor=(a.negativeArmor||0)+Object.entries(sources).reduce((sum,[id,value])=>sum+(id==='buckler'&&(sources.vlad||sources.assault||sources.crimson)?0:value),0);}
+  for(const target of g.entities){
+   const a=target.itemAura;
+   if(a.grants){
+    for(const [key,grant] of Object.entries(a.grants)){
+     if(grant.until<=g.time+1e-7)delete a.grants[key];
+     else applyItemAura(g,target,ITEM_BY_ID[grant.itemId],grant.sourceId,grant.positive);
+    }
+    if(!Object.keys(a.grants).length)delete a.grants;
+   }
+   const armor=a.armorSources||{};
+   a.attackSpeed=(a.attackSpeedBonus||0)+(a.attackSpeedPenalty||0);
+   a.armor=(a.negativeArmor||0)+Object.entries(armor).reduce((sum,[id,value])=>sum+(id==='buckler'&&(armor.vlad||armor.assault||armor.crimson)?0:value),0);
+   if(a.hpRegen){a.hpRegen*=itemAuraRegenMultiplier(g,target);delete a.hpRegenSources;}
+  }
  }
  for(const h of g.entities)if(alive(h)&&hasFlag(g,h,'crozierActive')&&g.time>=(h.nextCrozierSteal||0)){
   const i=ITEM_BY_ID.crellas_crozier;h.nextCrozierSteal=g.time+v(i,'interval');const targets=enemies(g,h,h,v(i,'active_radius')).filter(e=>e.kind==='hero');

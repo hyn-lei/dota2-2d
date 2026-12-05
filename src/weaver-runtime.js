@@ -10,6 +10,7 @@ const swarmId=h=>'weaverSwarm:'+h.id;
 const markId=h=>'weaverShukuchiMark:'+h.id;
 const effect=(g,h,visual,x=h.x,y=h.y,fields={})=>g._effect('burst',x,y,{sourceId:h.id,heroId:'weaver',team:h.team,visual,...fields});
 const SAMPLE_INTERVAL=.1,HISTORY_SECONDS=6.2,HISTORY_LIMIT=64;
+const threadEnd=(thread,v)=>thread.until??((thread.establishedAt??thread.startedAt+v.thread_setup_time)+v.established_thread_duration);
 
 export function initializeHistory(g,h){
  if(g.isNetwork||!realHero(h))return;
@@ -179,7 +180,6 @@ function fireGeminate(g,h,target,s){
 }
 export function tickWeaverHero(g,h){
  if(h.heroId!=='weaver')return;
- tickThreads(g,h);
  const queue=h.weaverGeminateQueue||[];h.weaverGeminateQueue=queue.filter(q=>q.executeAt>g.time+1e-7);
  for(const q of queue)if(q.executeAt<=g.time+1e-7){
   if(!alive(h))continue;
@@ -203,12 +203,11 @@ export function weaverAttackModifiers(h,options,result){
  return result;
 }
 export function weaverCombatStats(g,h,result){
- if(h.heroId!=='weaver')return result;
- if(!Skills.hasStatusFlag(g,h,'break')){
-  const count=(h.weaverThreads||[]).filter(t=>t.phase==='established'||t.phase==='linger'&&t.until>g.time).length;
-  const hero=HERO_STATS.weaver,main=(hero.baseDamageMin+hero.baseDamageMax)/2+(h.attributes?.agility?.total??h.agility??0);
-  if(count)result.damage+=main*count*innateAt('weaver',h.level,h.talents||[],h).values.damage_per_thread_hero/100;
- }
+ if(h.heroId!=='weaver'||!h.weaverThreads?.length||Skills.hasStatusFlag(g,h,'break'))return result;
+ const v=innateAt('weaver',h.level,h.talents||[],h).values;
+ const count=h.weaverThreads.filter(t=>t.phase!=='setup'&&threadEnd(t,v)>g.time+1e-7).length;
+ const hero=HERO_STATS.weaver,main=(hero.baseDamageMin+hero.baseDamageMax)/2+(h.attributes?.agility?.total??h.agility??0);
+ if(count)result.damage+=main*count*v.damage_per_thread_hero/100;
  return result;
 }
 export function weaverMovementStats(g,h,result){
@@ -220,9 +219,16 @@ export function weaverMovementStats(g,h,result){
 }
 export function weaverDamage(g,target,dealt,source,type,options){
  if(!dealt||source?.heroId!=='weaver'||!['hero','illusion'].includes(source.kind)||!alive(source)||target.kind!=='hero'||source.team===target.team||options.itemProc||options.reflected||!(options.attack||options.weaverSwarm||options.weaverShukuchi)||Skills.hasStatusFlag(g,source,'break'))return;
+ const v=innateAt('weaver',source.level,source.talents||[],source).values;
+ if(distance(source,target)>v.thread_setup_distance)return;
  source.weaverThreads||=[];
- if(source.weaverThreads.some(t=>t.targetId===target.id)||distance(source,target)>700)return;
- const thread={targetId:target.id,phase:'setup',startedAt:g.time};
+ const previous=source.weaverThreads.find(t=>t.targetId===target.id);
+ if(previous&&threadEnd(previous,v)>g.time+1e-7){
+  if(previous.phase!=='linger')previous.until=g.time+v.established_thread_duration;
+  return;
+ }
+ if(previous)source.weaverThreads=source.weaverThreads.filter(t=>t!==previous);
+ const thread={targetId:target.id,phase:'setup',startedAt:g.time,until:g.time+v.thread_setup_time+v.established_thread_duration};
  if(g.canSee(source,target))Object.assign(thread,{x:target.x,y:target.y});
  source.weaverThreads.push(thread);
  Skills.addStatus(g,target,'weaverThread:'+source.id,{name:'命运之线连接',description:'保持连接，为编织者提供主攻击力加成。',duration:Infinity,sourceId:source.id,weaverThread:true,icon:'weaverThreads'});
@@ -231,7 +237,8 @@ function threadSlow(g,h,target,v){
  if(Skills.debuffImmune(g,target)||Skills.isInvulnerable(g,target))return;
  Skills.addStatus(g,target,'weaverThreadSlow:'+h.id,{name:'命运之线',description:'命运之线短暂减速。',duration:v.slow_duration*(1-Skills.statusResistance(g,target)),slowPct:v.slow_percent,sourceId:h.id,icon:'weaverThreads'});
 }
-function tickThreads(g,h){
+export function tickWeaverThreads(g,h){
+ if(h.heroId!=='weaver')return;
  h.weaverThreads||=[];
  if(!alive(h)||Skills.hasStatusFlag(g,h,'break')){clearThreads(g,h);return;}
  const v=innateAt('weaver',h.level,h.talents||[],h).values;
@@ -239,13 +246,15 @@ function tickThreads(g,h){
   const target=g.entities.find(e=>e.id===thread.targetId);
   if(thread.phase==='linger')return thread.until>g.time+1e-7;
   if(!target)return false;
+  thread.until=threadEnd(thread,v);
   if(g.canSee(h,target)){thread.x=target.x;thread.y=target.y;}
   if(!alive(target)){
-   if(thread.phase==='setup')return false;
-   thread.phase='linger';thread.until=(target.deathTime??g.time)+v.death_linger_duration;return thread.until>g.time;
+   const deathAt=target.deathTime??g.time;
+   if(thread.phase==='setup'||deathAt>=thread.until)return false;
+   thread.phase='linger';thread.until=deathAt+v.death_linger_duration;return thread.until>g.time;
   }
   if(!target.statuses?.['weaverThread:'+h.id])return false;
-  if(distance(h,target)>(thread.phase==='setup'?v.thread_setup_distance:v.established_thread_break_distance)){delete target.statuses['weaverThread:'+h.id];return false;}
+  if(thread.until<=g.time+1e-7||distance(h,target)>(thread.phase==='setup'?v.thread_setup_distance:v.established_thread_break_distance)){delete target.statuses['weaverThread:'+h.id];return false;}
   if(thread.phase==='setup'&&g.time+1e-7>=thread.startedAt+v.thread_setup_time){thread.phase='established';thread.establishedAt=g.time;thread.nextPulseAt=g.time+v.established_thread_duration;threadSlow(g,h,target,v);}
   else if(thread.phase==='established'&&thread.nextPulseAt<=g.time+1e-7){threadSlow(g,h,target,v);thread.nextPulseAt+=v.established_thread_duration;}
   return true;

@@ -1,0 +1,16 @@
+{
+  "allies": [
+    {"heroId":"drow_ranger","role":"carry","lane":2},
+    {"heroId":"kunkka","role":"mid","lane":1},
+    {"heroId":"weaver","role":"offlane","lane":0},
+    {"heroId":"chen","role":"roamer","lane":0},
+    {"heroId":"ogre_magi","role":"support","lane":2}
+  ],
+  "enemies": [
+    {"heroId":"juggernaut","role":"carry","lane":0},
+    {"heroId":"windranger","role":"mid","lane":1},
+    {"heroId":"chaos_knight","role":"offlane","lane":2},
+    {"heroId":"axe","role":"roamer","lane":2},
+    {"heroId":"crystal_maiden","role":"support","lane":0}
+  ]
+}

@@ -19,12 +19,29 @@ test('Tracking item follows a moving target beyond cast range and does not lose 
  e.y+=700;addStatus(g,e,'invisible',{duration:10,invisible:true,positive:true});at(g,.2);assert.ok(shot.y>p.y);assert.ok(shot.x<p.x+280);
  at(g,2);assert.ok(e.hp<4000);assert.ok(e.statuses.ethereal);
 });
-test('Blink disjoints ordinary tracking items while Harpoon keeps following its target',()=>{
+test('Blink disjoints Ethereal Blast, Nullify and Draw Forth after launch',()=>{
  for(const id of ['ethereal_blade','nullifier','harpoon']){
-  const {g,p,e}=equipped(id);e.x=p.x+600;g.useItem(0,e);e.inventory=['blink'];e.inventoryMeta=[];g._refreshHero(e);const point={x:e.x,y:e.y+300};assert.equal(useItem(g,e,0,point).ok,true);at(g,1);
-  if(id==='harpoon'){assert.ok(e.forcedMotion);assert.ok(p.forcedMotion);}else{assert.equal(e.statuses.ethereal,undefined);assert.equal(e.statuses['itemDebuff:nullifier'],undefined);}
+  const {g,p,e}=equipped(id);e.x=p.x+600;assert.equal(g.useItem(0,e).projectile,true);at(g,.06);
+  e.inventory=['blink'];e.inventoryMeta=[];g._refreshHero(e);
+  assert.equal(useItem(g,e,0,{x:e.x,y:e.y+300}).ok,true);at(g,1);
+  assert.equal(e.statuses.ethereal,undefined);assert.equal(e.statuses['itemDebuff:nullifier'],undefined);
+  assert.equal(e.forcedMotion,undefined);assert.equal(p.forcedMotion,undefined);
   assert.equal(g.itemZones.filter(z=>z.type==='itemTracking').length,0);
  }
+});
+test('Harpoon restored from an old save still misses when Manta disjoints it before impact',()=>{
+ const {g,p,e}=equipped('harpoon');e.x=p.x+600;
+ assert.equal(g.useItem(0,e).projectile,true);at(g,.06);
+ g.itemZones[0].disjointable=false;
+ const restored=restoreMatch(parseMatch(serializeMatch(g)));
+ restored.setPaused(false);
+ const target=restored.entities.find(unit=>unit.id===e.id);
+ target.inventory=['manta'];target.inventoryMeta=[];restored._refreshHero(target);target.mana=target.maxMana;
+ assert.equal(useItem(restored,target,0,target).ok,true);
+ at(restored,.36);
+ assert.equal(target.forcedMotion,undefined);
+ assert.equal(restored.player.forcedMotion,undefined);
+ assert.equal(restored.itemZones.length,0);
 });
 test('Linken acquired during flight blocks at impact and is not consumed at projectile launch',()=>{
  const {g,p,e}=equipped('ethereal_blade');g.useItem(0,e);e.inventory=['sphere'];e.inventoryMeta=[];g._refreshHero(e);const hp=e.hp;

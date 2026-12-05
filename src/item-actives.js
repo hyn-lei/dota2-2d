@@ -9,6 +9,7 @@ import {NEUTRAL_ACTIVE_HANDLERS} from './item-neutral-runtime.js';
 import {toggleArmlet} from './armlet-runtime.js';
 import {queueHarpoon,resolveHarpoon,startShiva} from './item-projectiles.js';
 import {invalidateTeamVision} from './vision.js';
+import {weakIllusion} from './illusions.js';
 const {alive,distance,value:v,status,active,immune,invulnerable,heal,regen,allies,enemies,slow,dot,stun,dispel,forceMove,teleport,consume,refresh}=C;
 const handlers={...NEUTRAL_ACTIVE_HANDLERS};
 function define(ids,target,run,validate){for(const id of ids.split(' '))handlers[id]={target,run,validate};}
@@ -128,7 +129,11 @@ define('force_staff hurricane_pike caduceus','anyUnit',(g,h,e,p,target)=>{
  else forceMove(g,target,{x:target.x+Math.cos(target.angle)*v(i,'push_length'),y:target.y+Math.sin(target.angle)*v(i,'push_length')},v(i,'push_time'),h);
  if(e.id==='caduceus')C.empowerSpell(g,h,target,i);
 });
-define('dagon dagon_2 dagon_3 dagon_4 dagon_5','enemyUnit',(g,h,e,p,target)=>{g.damage(target,v(e.item,'damage'),h,'magical');g._effect('beam',h.x,h.y,{tx:target.x,ty:target.y,life:.35,color:'#e6796a'});});
+define('dagon dagon_2 dagon_3 dagon_4 dagon_5','enemyUnit',(g,h,e,p,target)=>{
+ if(weakIllusion(target))g._kill(target,h);
+ else g.damage(target,v(e.item,'damage'),h,'magical');
+ g._effect('beam',h.x,h.y,{tx:target.x,ty:target.y,life:.35,color:'#e6796a'});
+});
 define('refresher','self',(g,h,e)=>{h.cooldowns=h.cooldowns.map(()=>0);for(const id of Object.keys(h.extraCooldowns||{}))h.extraCooldowns[id]=0;for(const other of C.equipped(g,h))if(other.id!=='refresher')other.meta.cooldownRemaining=0;for(const id of Object.keys(h.itemCooldowns||{}))if(id!=='refresher')h.itemCooldowns[id]=0;pulse(g,h,e.item);});
 define('black_king_bar','self',(g,h,e)=>{const i=e.item,levels=i.valueLevels?.duration||[v(i,'duration')],duration=levels[Math.min(e.meta.uses||0,levels.length-1)];dispel(g,h);buff(g,h,i,duration,{debuffImmune:true,magicResistancePct:v(i,'spell_reduce'),undispellable:true});});
 define('ghost','self',(g,h,e)=>buff(g,h,e.item,v(e.item,'duration',4),{ethereal:true,disarmed:true,magicVulnerability:Math.abs(v(e.item,'extra_spell_damage_percent',-40))}));

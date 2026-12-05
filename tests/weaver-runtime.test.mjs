@@ -11,6 +11,7 @@ import {physicalDamageMultiplier} from '../src/hero-stats.js';
 import {createIllusions} from '../src/illusions.js';
 import {NetworkGame} from '../src/network-game.js';
 import {tickAttacks} from '../src/attack-projectiles.js';
+import {forceMove} from '../src/item-common.js';
 
 const setup=(ranks=[1,1,1,1])=>{const a=arena('weaver',ranks);Weaver.initializeHistory(a.g,a.p);Weaver.initializeHistory(a.g,a.e);return a;};
 const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-5,`${actual} != ${expected}`);
@@ -235,12 +236,52 @@ test('Network clients retain only server rewind previews and never generate auth
  Weaver.recordHistories(client);client.step(5);assert.equal(client.player.weaverTimeLapseHistory,undefined);close(client.time,g.time);
 });
 
-test('Threads of Fate requires continuous proximity, pulses each six seconds, grants percentage damage and breaks at level-scaled distance',()=>{
+test('Threads of Fate renews on damage within setup range and keeps its slow cadence',()=>{
  const {g,p,e,c}=setup();c.y+=900;const base=g.combatStats(p).damage;
  g.damage(e,10,p,'magical',{weaverShukuchi:true});g.step(1.2);close(g.combatStats(p).damage,base);g.step(.05);
  assert.ok(p.weaverThreads?.length);assert.equal(p.weaverThreads[0].phase,'established');assert.equal(e.statuses['weaverThreadSlow:'+p.id].slowPct,100);close(g.combatStats(p).damage,base*1.1);
- g.step(.45);assert.equal(e.statuses['weaverThreadSlow:'+p.id],undefined);g.step(5.55);assert.ok(e.statuses['weaverThreadSlow:'+p.id]);
- e.x=p.x+901;g.step(.05);assert.equal(p.weaverThreads.length,0);close(g.combatStats(p).damage,base);
+ g.step(.45);assert.equal(e.statuses['weaverThreadSlow:'+p.id],undefined);
+ g.damage(e,10,p,'physical',{attack:true});
+ g.step(5.55);assert.ok(e.statuses['weaverThreadSlow:'+p.id]);close(g.combatStats(p).damage,base*1.1);
+ e.x=p.x+850;g.damage(e,10,p,'physical',{attack:true});
+ g.step(.46);assert.equal(p.weaverThreads.length,0);close(g.combatStats(p).damage,base);
+});
+
+test('Threads of Fate expires and can start again after restoring an older save',()=>{
+ const {g,p,e,c}=setup();c.y+=900;const base=g.combatStats(p).damage;
+ g.damage(e,10,p,'physical',{attack:true});g.step(1.25);g.step(5.9);
+ close(g.combatStats(p).damage,base*1.1);
+
+ const save=JSON.parse(serializeMatch(g));
+ const legacyWeaver=save.state.entities.find(unit=>unit.id===p.id);
+ delete legacyWeaver.weaverThreads[0].until;
+ const restored=restoreMatch(save),target=restored.entities.find(unit=>unit.id===e.id);
+ rebaseMatchTime(restored,300);restored.setPaused(false);
+ close(restored.combatStats(restored.player).damage,base*1.1);
+ g.step(.15);restored.step(.15);
+ close(g.combatStats(p).damage,base);close(restored.combatStats(restored.player).damage,base);
+ assert.equal(e.statuses['weaverThread:'+p.id],undefined);
+ assert.equal(target.statuses['weaverThread:'+p.id],undefined);
+
+ restored.damage(target,10,restored.player,'physical',{attack:true});
+ restored.step(.45);restored.damage(target,10,restored.player,'physical',{attack:true});restored.step(.8);
+ close(restored.combatStats(restored.player).damage,base*1.1);
+ restored.step(5.21);close(restored.combatStats(restored.player).damage,base);
+});
+
+test('Threads of Fate expires live links and retains the death bonus during forced movement',()=>{
+ const {g,p,e,c}=setup();c.y+=900;
+ const survivor=g._makeHero('axe',e.team,1,false,3);
+ Object.assign(survivor,{x:p.x+300,y:p.y,hpRegen:0,speed:0,aiTimer:Infinity,attackCooldown:999});
+ const base=g.combatStats(p).damage;
+ for(const target of [e,survivor])g.damage(target,10,p,'physical',{attack:true});
+ g.step(1.25);g.step(5.85);close(g.combatStats(p).damage,base*1.2);
+
+ forceMove(g,p,{x:p.x-100,y:p.y},.4);
+ g._kill(e,p);g.step(.2);
+ assert.ok(p.forcedMotion);
+ close(g.combatStats(p).damage,base*1.1);
+ assert.equal(survivor.statuses['weaverThread:'+p.id],undefined);
 });
 
 test('Threads of Fate excludes reflected item damage and illusions, loses setup out of range and leaves a five second damage bonus after enemy death',()=>{

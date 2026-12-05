@@ -2,7 +2,7 @@ import {ITEM_BY_ID,NEUTRAL_HERO_ADJECTIVES} from './item-data.js';
 import * as C from './item-common.js';
 import * as Skills from './hero-runtime.js';
 import {restoreMana} from './mana-runtime.js';
-import {launchAttack} from './attack-projectiles.js';
+import {isRangedAttack,launchAttack} from './attack-projectiles.js';
 import {giveItem,itemEntries} from './inventory.js';
 const {value:v,alive,distance,status,heal,slow,dot,allies,enemies,dispel}=C;
 export const ENCHANTMENT_TIERS=Object.freeze({vital:[1,2],alert:[1,2,3],brawny:[1,2,3],mystical:[1,2,3],quickened:[1,2,3],tough:[1,2,3],crude:[2,3],greedy:[3],keen_eyed:[2,3],nimble:[2,3],titanic:[2,3],evolved:[4],timeless:[4],audacious:[4],feverish:[4],fleetfooted:[4],hulking:[4],manic:[4],vampiric:[4]});
@@ -83,11 +83,20 @@ export function neutralIncomingDamage(g,h,amount,source,type,options,entries){
  }
  return amount;
 }
+export function neutralOnAttackStarted(g,h,source,entries){
+ const shell=entries.find(e=>e.id==='defiant_shell');
+ if(!shell||(shell.meta.procReadyAt||0)>g.time)return;
+ const {range,damage}=g.combatStats(h,source);
+ if(distance(h,source)>range)return;
+ shell.meta.procReadyAt=g.time+shell.item.cooldown;
+ const result={damage:damage*v(shell.item,'counter_damage')/100,secondary:true,trueStrike:false};
+ if(isRangedAttack(h))launchAttack(g,h,source,result);
+ else g._hitAttack(h,source,result);
+}
 export function neutralAfterDamage(g,h,dealt,source,type,options,entries){
  if(options.reflected)return;
  for(const e of entries){const i=e.item,m=e.meta;
   if(e.id==='chipped_vest'&&options.attack&&alive(source))g.damage(source,v(i,source.kind==='hero'?'damage_return_hero':'damage_return_creep'),h,type,{reflected:true});
-  if(e.id==='defiant_shell'&&options.attack&&alive(source)&&distance(h,source)<=h.range&&(m.procReadyAt||0)<=g.time){m.procReadyAt=g.time+i.cooldown;launchAttack(g,h,source,{damage:g.combatStats(h,source).damage*v(i,'counter_damage')/100,secondary:true,trueStrike:false});}
   if(e.id==='rattlecage'){if((m.damageAt??-Infinity)+v(i,'damage_reset_interval')<g.time)m.damage=0;m.damageAt=g.time;m.damage=(m.damage||0)+dealt;if(m.damage>=v(i,'damage_threshold')){m.damage-=v(i,'damage_threshold');for(const t of enemies(g,h,h,v(i,'radius')).sort((a,b)=>distance(a,h)-distance(b,h)).slice(0,v(i,'target_count'))){g.damage(t,v(i,'projectile_damage'),h,'magical',{itemProc:true});slow(g,t,i,v(i,'slow_duration'),v(i,'slow'),h);}}}
  }
 }

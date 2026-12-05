@@ -1,0 +1,33 @@
+# Dota 2 7.42a patch listing, Steam build 27133699, Client/Server 7007, SourceRevision 11305768.
+# Stock dota map, local dedicated LAN, DOTA_GAMERULES_STATE_GAME_IN_PROGRESS. Times are match simulation seconds.
+# Rank-1 Geminate Attack and Diffusal Blade. Weaver starts facing the target 360 units away. Both teams have vision.
+# ORDER: trial, autocast, Axe mana, Weaver disarmed. PROC and IMPACT include time since order.
+# IMPACT: trial, elapsed, mana-change sequence, mana spent since prior sample, Weaver disarmed, Axe HP.
+# Disarm mana-change sequence 1 is Axe spending 50 mana to cast Halberd. The two damage events have 40 and 46 mana burn.
+# In out_of_range Axe relocates to a distance of 990 at PROC.
+2.6000001430511	START	10	true
+3.1000001430511	ORDER	auto	true	291	false
+3.7000002861023	PROC	auto	0.60000014305115
+4.0666670799255	IMPACT	auto	0.96666693687439	1	40.000015258789	false	933
+4.3000001907349	IMPACT	auto	1.2000000476837	2	46	false	841
+5.3000001907349	RESULT	auto	2	true	false
+6.1000003814697	ORDER	off	false	291	false
+7.1333336830139	IMPACT	off	1.0333333015442	1	40	false	920
+8.3333339691162	RESULT	off	1	false	false
+9.1000003814697	ORDER	manual	false	291	false
+9.6666669845581	PROC	manual	0.56666660308838
+10.10000038147	IMPACT	manual	1	1	40	false	917
+10.266667366028	IMPACT	manual	1.1666669845581	2	46	false	829
+11.333333969116	RESULT	manual	2	true	false
+12.10000038147	ORDER	disarm	true	291	false
+12.766667366028	PROC	disarm	0.66666698455811
+12.933334350586	IMPACT	disarm	0.83333396911621	1	50	true	1000
+13.133334159851	IMPACT	disarm	1.0333337783813	2	40	true	928
+13.366667747498	IMPACT	disarm	1.2666673660278	3	46	true	831
+14.300001144409	RESULT	disarm	3	true	true
+15.10000038147	ORDER	out_of_range	true	291	false
+15.733334541321	PROC	out_of_range	0.63333415985107
+15.733334541321	RANGE	out_of_range	990
+16.833333969116	IMPACT	out_of_range	1.7333335876465	1	40	false	917
+17.033334732056	IMPACT	out_of_range	1.9333343505859	2	46	false	823
+17.300001144409	RESULT	out_of_range	2	true	false

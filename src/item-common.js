@@ -6,6 +6,7 @@ import {refreshedHealth} from './armlet-runtime.js';
 import {manaState,restoreManaRatio} from './mana-runtime.js';
 import {building} from './building-types.js';
 import {recordHeroContribution} from './hero-kills.js';
+import {NEUTRAL_ABILITIES} from './unit-data.js';
 export {building};
 
 export const alive=e=>!!e&&!e.dead&&e.hp>0;
@@ -16,6 +17,11 @@ export const active=(g,e,id)=>{const s=e?.statuses?.[id];return s&&s.startedAt<=
 export const hasFlag=(g,e,flag)=>Object.values(e?.statuses||{}).some(s=>s.startedAt<=g.time&&s.until>g.time&&s[flag]);
 export const immune=(g,e)=>Skills.debuffImmune?.(g,e)||hasFlag(g,e,'debuffImmune');
 export const invulnerable=(g,e)=>Skills.isInvulnerable(g,e)||hasFlag(g,e,'invulnerable');
+export function consumeRoshanSpellBlock(g,target){
+ if(!target.isRoshan||(target.roshanSpellBlockReadyAt??-Infinity)>g.time)return false;
+ target.roshanSpellBlockReadyAt=g.time+Number(NEUTRAL_ABILITIES.roshan_spell_block.cooldown);
+ return true;
+}
 export const status=(g,e,id,item,fields={})=>{
  const old=active(g,e,id);if(fields.itemPotency!==undefined&&old?.itemPotency>fields.itemPotency)return old;
  return Skills.addStatus(g,e,id,{name:item.name,description:item.description||'',icon:item.icon||'relic',duration:value(item,'duration',6),itemId:item.id,...fields});
@@ -120,11 +126,18 @@ export function rebuildTrees(g){
  g.navigation.updateTrees?.(allTrees(g),g.entities.filter(building));
  for(const e of g.entities)e.navPath=null;
 }
-export function cutTree(g,tree){
- if(tree.treeIndex!==undefined){g.cutTrees||=new Map();g.cutTrees.set(tree.treeIndex,g.time+180);}
- else g.plantedTrees=(g.plantedTrees||[]).filter(t=>t.id!==tree.id);
- rebuildTrees(g);g._effect('burst',tree.x,tree.y,{radius:45,color:'#a1b873',life:.4});
+export function cutTrees(g,trees){
+ if(!trees.length)return;
+ const plantedIds=new Set();
+ for(const tree of trees){
+  if(tree.treeIndex!==undefined){g.cutTrees||=new Map();g.cutTrees.set(tree.treeIndex,g.time+180);}
+  else plantedIds.add(tree.id);
+  g._effect('burst',tree.x,tree.y,{radius:45,color:'#a1b873',life:.4});
+ }
+ if(plantedIds.size)g.plantedTrees=(g.plantedTrees||[]).filter(t=>!plantedIds.has(t.id));
+ rebuildTrees(g);
 }
+export function cutTree(g,tree){cutTrees(g,[tree]);}
 export function plantTree(g,point){g.plantedTrees||=[];g.plantedTrees.push({id:g._id('tree'),x:point.x,y:point.y,until:g.time+20});rebuildTrees(g);}
 export {createIllusions as illusion} from './illusions.js';
 export function baseNearby(h){return distance(h,BASES[h.team])<1200;}

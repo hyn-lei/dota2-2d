@@ -30,7 +30,7 @@ export function calculateHeroStats(heroId, level = 1, inventory = [], options = 
   if (!hero) throw new RangeError(`Unknown hero: ${heroId}`);
   const actualLevel = Math.max(1, Math.min(30, Math.floor(Number(level) || 1)));
   const bonus = {};
-  let bootSpeed = 0, itemMagicMultiplier=1,evasionMultiplier=1;const unique={};
+  let bootSpeed = 0, itemMagicMultiplier=1,evasionMultiplier=1,hivemindCastRange=0;const unique={};
   for (const entry of inventory) {
     if (!entry) continue;
     const item = typeof entry === 'string' ? ITEM_BY_ID[entry] : entry;
@@ -39,6 +39,7 @@ export function calculateHeroStats(heroId, level = 1, inventory = [], options = 
       // Basic catalog has only flat Boots of Speed; duplicate boots do not stack.
       if(key==='magicResistance')itemMagicMultiplier*=1-value/100;
       else if(key==='evasion')evasionMultiplier*=1-value/100;
+      else if(key==='castRange'&&item.id==='helm_of_the_hivemind')hivemindCastRange=Math.max(hivemindCastRange,value);
       else if(['castRange','cooldownReduction','statusResistance','slowResistance','castSpeed','manaCostReduction','spellAoE','moveSpeedPct','healthRegenAmp','manaRegenAmp','attackRange'].includes(key))bonus[key]=Math.max(bonus[key]||0,value);
       else if((key==='spellAmp'&&['kaya','kaya_and_sange','yasha_and_kaya'].includes(item.id))||(key==='speed'&&item.id==='wind_lace')){const group=key+':'+(item.id==='wind_lace'?'windlace':'kaya');const old=unique[group]||0;unique[group]=Math.max(old,value);bonus[key]=(bonus[key]||0)+unique[group]-old;}
       else if (key === 'speed' && item.movementGroup === 'boots') bootSpeed = Math.max(bootSpeed, value);
@@ -70,6 +71,7 @@ export function calculateHeroStats(heroId, level = 1, inventory = [], options = 
     maxHp,
     maxMana: (hero.baseMana + intelligence * 12 + (dumbLuck?strength*dumbLuck.mana_per_str:0) + (bonus.maxMana || 0)) * (1+(bonus.maxManaPercent||0)/100),
     hpRegen: Math.max(0,(hero.baseHealthRegen + strength * 0.1 + (bonus.hpRegen || 0)+maxHp*(bonus.maxHealthRegenPct||0)/100)*(1+(bonus.healthRegenAmp||0)/100)-(bonus.hpRegenPenalty||0)),
+    healthRegenAmp:bonus.healthRegenAmp||0,
     manaRegen: (hero.baseManaRegen + intelligence * 0.05 + (dumbLuck?strength*dumbLuck.mana_regen_per_str:0) + (bonus.manaRegen || 0))*(1+(bonus.manaRegenAmp||0)/100),
     damageMin, damageMax, damage: (damageMin + damageMax) / 2,
     armor, baseArmor:hero.baseArmor+agility/6, magicResistance, physicalResistance: 1 - physicalDamageMultiplier(armor),
@@ -77,7 +79,7 @@ export function calculateHeroStats(heroId, level = 1, inventory = [], options = 
     attackSpeed, attackInterval: Math.max(.2,hero.baseAttackTime*(1-(bonus.baseAttackTimeReduction||0)/100)) / (attackSpeed / 100),
     range: hero.range+(bonus.attackRange||0), speed: Math.min(550,(hero.moveSpeed + bootSpeed + (bonus.speed || 0))*(1+(bonus.moveSpeedPct||0)/100)),
     visionDay: hero.visionDay*(1-(bonus.visionReduction||0)/100), visionNight: (hero.visionNight+(bonus.nightVision||0))*(1-(bonus.visionReduction||0)/100),
-    castRangeBonus:bonus.castRange||0,spellAmp:bonus.spellAmp||0,cooldownReduction:bonus.cooldownReduction||0,
+    castRangeBonus:(bonus.castRange||0)+hivemindCastRange,spellAmp:bonus.spellAmp||0,cooldownReduction:bonus.cooldownReduction||0,
     lifesteal:bonus.lifesteal||0,spellLifesteal:bonus.spellLifesteal||0,statusResistance:bonus.statusResistance||0,evasion:(1-evasionMultiplier)*100,
     slowResistance:bonus.slowResistance||0,spellAoE:bonus.spellAoE||0,manaCostReduction:bonus.manaCostReduction||0,castSpeed:bonus.castSpeed||0,
     healAmp:bonus.healAmp||0,gpm:bonus.gpm||0,debuffAmp:bonus.debuffAmp||0,knockbackResistance:bonus.knockbackResistance||0,incomingDamagePct:bonus.incomingDamagePct||0,itemPotencyBonus:bonus.itemPotencyBonus||0,

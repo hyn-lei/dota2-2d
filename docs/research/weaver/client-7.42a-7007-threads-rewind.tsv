@@ -1,0 +1,166 @@
+# Dota 2 7.42a patch listing, Steam build 27133699, Client/Server 7007, SourceRevision 11305768.
+# Stock dota map, local dedicated LAN, DOTA_GAMERULES_STATE_GAME_IN_PROGRESS. Times are match simulation seconds.
+# THREAD: label, distance, target HP/speed, Weaver average attack damage, Weaver and target modifiers, target alive.
+# REWIND: label, position, target HP/mana and alive, caster mana, caster R/D and returned Weaver R cooldowns.
+# Trial group 1 observes exact distances, dispelling, rank-2 Scepter rewind and shortly after returning from death.
+43.233337402344	START	10
+43.466667175293	THREAD	before	700	700	315	112	modifier_weaver_threads_of_fate		true
+43.733337402344	THREAD	setup_700	700	604	315	112	modifier_weaver_threads_of_fate	modifier_weaver_threads_of_fate_established	true
+43.733337402344	THREAD	setup_701	701	621	315	112	modifier_weaver_threads_of_fate		true
+43.766670227051	REWIND	ally_history	-2275	-3050	620	188	true	610	0	0	0
+43.766670227051	REWIND	before_death	-3500	-3500	420	245	true	610	0	0	0
+43.766670227051	SCEPTER	true	false	2	2
+44.966667175293	THREAD	established_700	700	610	315	112	modifier_weaver_threads_of_fate	modifier_weaver_threads_of_fate_established	true
+44.966667175293	THREAD	established_701	701	627	315	112	modifier_weaver_threads_of_fate		true
+45.533336639404	THREAD	break_900	900	612	315	117	modifier_weaver_threads_of_fate	modifier_weaver_threads_of_fate_established	true
+45.766670227051	THREAD	break_901	901	613	315	112	modifier_weaver_threads_of_fate		true
+46.833335876465	REWIND	ally_moved	-2190	-3050	150	80	true	610	0	0	0
+47.733337402344	THREAD	two_first	250	527	100	123	modifier_weaver_threads_of_fate	modifier_weaver_threads_of_fate_established	true
+47.733337402344	THREAD	two_second	450	609	100	123	modifier_weaver_threads_of_fate	modifier_weaver_threads_of_fate_established	true
+47.96667098999	THREAD	purge_order	250	528	315	117	modifier_weaver_threads_of_fate		true
+48.133335113525	THREAD	purged	250	529	315	117	modifier_weaver_threads_of_fate		true
+48.133335113525	THREAD	unpurged	450	611	315	117	modifier_weaver_threads_of_fate	modifier_weaver_threads_of_fate_established	true
+49.733337402344	REWIND	enemy_target	-2250	-2990	700	291	true	610	0	0	0
+50.566669464111	REWIND	ally_rewound	-2275	-3050	629	189	true	536	44.610004425049	44.700004577637	0
+51.333335876465	REWIND	last_living	-3500	-3500	464	256	true	538	43.910015106201	44.000015258789	0
+53.500003814697	THREAD	before_pulse	450	635	315	117	modifier_weaver_threads_of_fate	modifier_weaver_threads_of_fate_established	true
+53.766670227051	THREAD	next_pulse	450	636	315	112	modifier_weaver_threads_of_fate		true
+54.433334350586	THREAD	killed	450	0	315	112	modifier_weaver_threads_of_fate		false
+54.566669464111	THREAD	linger_start	450	0	315	112	modifier_weaver_threads_of_fate		false
+58.666667938232	REWIND	after_respawn	-3150	-3500	160	210	true	552	36.51012802124	36.600128173828	0
+59.300003051758	THREAD	linger_4_87	450	0	315	112	modifier_weaver_threads_of_fate		false
+59.366668701172	REWIND	rewound_during_death_window	-3460.1782226563	-3522.6928710938	440	250	true	554	35.810138702393	35.90013885498	69.700004577637
+59.566669464111	THREAD	linger_5_15	450	0	315	112	modifier_weaver_threads_of_fate		false
+60.233337402344	DONE
+# Trial group 2 observes independent thread timers with four Axe targets.
+# SAMPLE: stage, target, distance, alive, thread modifier, debuff time remaining, Weaver damage, Axe ideal speed.
+# Trial refreshed receives one new hit at stage second_hit. Target killed dies while its original thread is active.
+17.266668319702	START	10
+17.433334350586	SAMPLE	baseline	control	316.22775268555	true	false	0	57	315
+17.433334350586	SAMPLE	baseline	refreshed	462.08764648438	true	false	0	57	315
+17.433334350586	SAMPLE	baseline	killed	272.02941894531	true	false	0	57	315
+17.433334350586	SAMPLE	baseline	moved	625	true	false	0	57	315
+17.666667938232	SAMPLE	first_hits	control	316.22775268555	true	true	7.25	57	315
+17.666667938232	SAMPLE	first_hits	refreshed	462.08764648438	true	true	7.25	57	315
+17.666667938232	SAMPLE	first_hits	killed	272.02941894531	true	true	7.25	57	315
+17.666667938232	SAMPLE	first_hits	moved	625	true	true	7.25	57	315
+18	SAMPLE	left_setup	control	316.22775268555	true	true	6.9166679382324	57	315
+18	SAMPLE	left_setup	refreshed	462.08764648438	true	true	6.9166679382324	57	315
+18	SAMPLE	left_setup	killed	272.02941894531	true	true	6.9166679382324	57	315
+18	SAMPLE	left_setup	moved	750	true	true	6.9166679382324	57	315
+18.433334350586	SAMPLE	returned_before_setup	control	316.22775268555	true	true	6.4833335876465	57	315
+18.433334350586	SAMPLE	returned_before_setup	refreshed	462.08764648438	true	true	6.4833335876465	57	315
+18.433334350586	SAMPLE	returned_before_setup	killed	272.02941894531	true	true	6.4833335876465	57	315
+18.433334350586	SAMPLE	returned_before_setup	moved	625	true	false	0	57	315
+19.233333587646	SAMPLE	established	control	316.22775268555	true	true	5.6833343505859	74	100
+19.233333587646	SAMPLE	established	refreshed	462.08764648438	true	true	5.6833343505859	74	100
+19.233333587646	SAMPLE	established	killed	272.02941894531	true	true	5.6833343505859	74	100
+19.233333587646	SAMPLE	established	moved	625	true	false	0	74	315
+19.500001907349	SAMPLE	immediate_death	control	316.22775268555	true	true	5.4166660308838	74	315
+19.500001907349	SAMPLE	immediate_death	refreshed	462.08764648438	true	true	5.4166660308838	74	315
+19.500001907349	SAMPLE	immediate_death	killed	272.02941894531	false	false	0	74	315
+19.500001907349	SAMPLE	immediate_death	moved	625	true	false	0	74	315
+19.700000762939	SAMPLE	linger_after_death	control	316.22775268555	true	true	5.216667175293	74	315
+19.700000762939	SAMPLE	linger_after_death	refreshed	462.08764648438	true	true	5.216667175293	74	315
+19.700000762939	SAMPLE	linger_after_death	killed	272.02941894531	false	false	0	74	315
+19.700000762939	SAMPLE	linger_after_death	moved	625	true	false	0	74	315
+21.466667175293	SAMPLE	second_hit	control	316.22775268555	true	true	3.4500007629395	74	315
+21.466667175293	SAMPLE	second_hit	refreshed	462.08764648438	true	true	6	74	315
+21.466667175293	SAMPLE	second_hit	killed	272.02941894531	false	false	0	74	315
+21.466667175293	SAMPLE	second_hit	moved	625	true	false	0	74	315
+21.60000038147	SAMPLE	after_second_hit	control	316.22775268555	true	true	3.3166675567627	74	315
+21.60000038147	SAMPLE	after_second_hit	refreshed	462.08764648438	true	true	5.8666667938232	74	315
+21.60000038147	SAMPLE	after_second_hit	killed	272.02941894531	false	false	0	74	315
+21.60000038147	SAMPLE	after_second_hit	moved	625	true	false	0	74	315
+24.333333969116	SAMPLE	death_linger_before_five	control	316.22775268555	true	true	0.58333396911621	74	315
+24.333333969116	SAMPLE	death_linger_before_five	refreshed	462.08764648438	true	true	3.1333332061768	74	315
+24.333333969116	SAMPLE	death_linger_before_five	killed	272.02941894531	false	false	0	74	315
+24.333333969116	SAMPLE	death_linger_before_five	moved	625	true	false	0	74	315
+24.666667938232	SAMPLE	death_linger_after_five	control	316.22775268555	true	true	0.25	68	315
+24.666667938232	SAMPLE	death_linger_after_five	refreshed	462.08764648438	true	true	2.7999992370605	68	315
+24.666667938232	SAMPLE	death_linger_after_five	killed	272.02941894531	false	false	0	68	315
+24.666667938232	SAMPLE	death_linger_after_five	moved	625	true	false	0	68	315
+25.133335113525	SAMPLE	after_original_expiry	control	316.22775268555	true	false	0	62	315
+25.133335113525	SAMPLE	after_original_expiry	refreshed	462.08764648438	true	true	2.3333320617676	62	100
+25.133335113525	SAMPLE	after_original_expiry	killed	272.02941894531	false	false	0	62	315
+25.133335113525	SAMPLE	after_original_expiry	moved	625	false	false	0	62	315
+25.466667175293	SAMPLE	attack_after_expiry	control	316.22775268555	true	true	7.25	62	315
+25.466667175293	SAMPLE	attack_after_expiry	refreshed	462.08764648438	true	true	2	62	315
+25.466667175293	SAMPLE	attack_after_expiry	killed	272.02941894531	false	false	0	62	315
+25.466667175293	SAMPLE	attack_after_expiry	moved	625	false	false	0	62	315
+26.900001525879	SAMPLE	newly_established	control	316.22775268555	true	true	5.8166656494141	68	100
+26.900001525879	SAMPLE	newly_established	refreshed	462.08764648438	true	true	0.56666564941406	68	315
+26.900001525879	SAMPLE	newly_established	killed	272.02941894531	false	false	0	68	315
+26.900001525879	SAMPLE	newly_established	moved	625	false	false	0	68	315
+29.033334732056	SAMPLE	after_refresh_window	control	316.22775268555	true	true	3.6833324432373	62	315
+29.033334732056	SAMPLE	after_refresh_window	refreshed	462.08764648438	true	false	0	62	315
+29.033334732056	SAMPLE	after_refresh_window	killed	272.02941894531	false	false	0	62	315
+29.033334732056	SAMPLE	after_refresh_window	moved	625	false	false	0	62	315
+29.366668701172	DONE
+# Trial group 3 repeats the controls. Control takes another hit during setup. Refreshed moves to 850 before the second hit.
+2	START	10
+2.1666667461395	SAMPLE	baseline	control	316.22775268555	true	false	0	57	315
+2.1666667461395	SAMPLE	baseline	refreshed	462.08764648438	true	false	0	57	315
+2.1666667461395	SAMPLE	baseline	killed	272.02941894531	true	false	0	57	315
+2.1666667461395	SAMPLE	baseline	moved	625	true	false	0	57	315
+2.4000000953674	SAMPLE	first_hits	control	316.22775268555	true	true	7.2499995231628	57	315
+2.4000000953674	SAMPLE	first_hits	refreshed	462.08764648438	true	true	7.2499995231628	57	315
+2.4000000953674	SAMPLE	first_hits	killed	272.02941894531	true	true	7.2499995231628	57	315
+2.4000000953674	SAMPLE	first_hits	moved	625	true	true	7.2499995231628	57	315
+2.7333335876465	SAMPLE	left_setup	control	316.22775268555	true	true	6.9166660308838	57	315
+2.7333335876465	SAMPLE	left_setup	refreshed	462.08764648438	true	true	6.9166660308838	57	315
+2.7333335876465	SAMPLE	left_setup	killed	272.02941894531	true	true	6.9166660308838	57	315
+2.7333335876465	SAMPLE	left_setup	moved	750	true	true	6.9166660308838	57	315
+2.8666667938232	SAMPLE	repeat_during_setup	control	316.22775268555	true	true	6	57	315
+2.8666667938232	SAMPLE	repeat_during_setup	refreshed	462.08764648438	true	true	6.783332824707	57	315
+2.8666667938232	SAMPLE	repeat_during_setup	killed	272.02941894531	true	true	6.783332824707	57	315
+2.8666667938232	SAMPLE	repeat_during_setup	moved	750	true	false	0	57	315
+3.1666667461395	SAMPLE	returned_before_setup	control	316.22775268555	true	true	5.6999998092651	57	315
+3.1666667461395	SAMPLE	returned_before_setup	refreshed	462.08764648438	true	true	6.4833326339722	57	315
+3.1666667461395	SAMPLE	returned_before_setup	killed	272.02941894531	true	true	6.4833326339722	57	315
+3.1666667461395	SAMPLE	returned_before_setup	moved	625	true	false	0	57	315
+3.9666669368744	SAMPLE	established	control	316.22775268555	true	true	4.8999996185303	74	100
+3.9666669368744	SAMPLE	established	refreshed	462.08764648438	true	true	5.6833324432373	74	100
+3.9666669368744	SAMPLE	established	killed	272.02941894531	true	true	5.6833324432373	74	100
+3.9666669368744	SAMPLE	established	moved	625	true	false	0	74	315
+4.2333335876465	SAMPLE	immediate_death	control	316.22775268555	true	true	4.6333332061768	74	315
+4.2333335876465	SAMPLE	immediate_death	refreshed	462.08764648438	true	true	5.4166660308838	74	315
+4.2333335876465	SAMPLE	immediate_death	killed	272.02941894531	false	false	0	74	315
+4.2333335876465	SAMPLE	immediate_death	moved	625	true	false	0	74	315
+4.4333333969116	SAMPLE	linger_after_death	control	316.22775268555	true	true	4.4333333969116	74	315
+4.4333333969116	SAMPLE	linger_after_death	refreshed	462.08764648438	true	true	5.2166662216187	74	315
+4.4333333969116	SAMPLE	linger_after_death	killed	272.02941894531	false	false	0	74	315
+4.4333333969116	SAMPLE	linger_after_death	moved	625	true	false	0	74	315
+6.2000002861023	SAMPLE	second_hit	control	316.22775268555	true	true	2.6666665077209	74	315
+6.2000002861023	SAMPLE	second_hit	refreshed	850	true	true	3.449999332428	74	315
+6.2000002861023	SAMPLE	second_hit	killed	272.02941894531	false	false	0	74	315
+6.2000002861023	SAMPLE	second_hit	moved	625	true	false	0	74	315
+6.3333334922791	SAMPLE	after_second_hit	control	316.22775268555	true	true	2.5333333015442	74	315
+6.3333334922791	SAMPLE	after_second_hit	refreshed	850	true	true	3.3166661262512	74	315
+6.3333334922791	SAMPLE	after_second_hit	killed	272.02941894531	false	false	0	74	315
+6.3333334922791	SAMPLE	after_second_hit	moved	625	true	false	0	74	315
+9.0666675567627	SAMPLE	death_linger_before_five	control	316.22775268555	true	false	0	68	315
+9.0666675567627	SAMPLE	death_linger_before_five	refreshed	850	true	true	0.58333206176758	68	315
+9.0666675567627	SAMPLE	death_linger_before_five	killed	272.02941894531	false	false	0	68	315
+9.0666675567627	SAMPLE	death_linger_before_five	moved	625	true	false	0	68	315
+9.4000005722046	SAMPLE	death_linger_after_five	control	316.22775268555	true	false	0	62	315
+9.4000005722046	SAMPLE	death_linger_after_five	refreshed	850	true	true	0.24999904632568	62	315
+9.4000005722046	SAMPLE	death_linger_after_five	killed	272.02941894531	false	false	0	62	315
+9.4000005722046	SAMPLE	death_linger_after_five	moved	625	true	false	0	62	315
+9.8666667938232	SAMPLE	after_original_expiry	control	316.22775268555	true	false	0	57	315
+9.8666667938232	SAMPLE	after_original_expiry	refreshed	850	true	false	0	57	315
+9.8666667938232	SAMPLE	after_original_expiry	killed	272.02941894531	false	false	0	57	315
+9.8666667938232	SAMPLE	after_original_expiry	moved	625	true	false	0	57	315
+10.200000762939	SAMPLE	attack_after_expiry	control	316.22775268555	true	true	7.25	57	315
+10.200000762939	SAMPLE	attack_after_expiry	refreshed	850	true	false	0	57	315
+10.200000762939	SAMPLE	attack_after_expiry	killed	272.02941894531	false	false	0	57	315
+10.200000762939	SAMPLE	attack_after_expiry	moved	625	true	false	0	57	315
+11.633334159851	SAMPLE	newly_established	control	316.22775268555	true	true	5.8166666030884	62	100
+11.633334159851	SAMPLE	newly_established	refreshed	850	true	false	0	62	315
+11.633334159851	SAMPLE	newly_established	killed	272.02941894531	false	false	0	62	315
+11.633334159851	SAMPLE	newly_established	moved	625	false	false	0	62	315
+13.766667366028	SAMPLE	after_refresh_window	control	316.22775268555	true	true	3.6833333969116	62	315
+13.766667366028	SAMPLE	after_refresh_window	refreshed	850	true	false	0	62	315
+13.766667366028	SAMPLE	after_refresh_window	killed	272.02941894531	false	false	0	62	315
+13.766667366028	SAMPLE	after_refresh_window	moved	625	false	false	0	62	315
+14.10000038147	DONE

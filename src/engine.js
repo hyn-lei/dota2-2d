@@ -831,6 +831,10 @@ export class Game {
     if(!target||!alive(target)&&!options.weaverGeminate||!alive(e)||!options.spinAttack&&(this.isStunned(e)||!options.weaverGeminate&&Skills.hasStatusFlag(this,e,'disarmed'))||!this.canSee(e,target)||target.attackImmune||
       (e.castPhase||e.channel||e.omnislash||e.neutralCast||e.neutralChannel||e.creatureMotion)&&!options.omni&&!options.spinAttack&&!options.weaverGeminate||Skills.isInvulnerable(this,target)||
       !options.weaverGeminate&&distance(e,target)>(options.chaosCharge?150+(e.spellAoE||0):(this.combatStats(e,target).range||e.range))+target.radius+8||e.attackCooldown>0&&!options.attackReleased)return false;
+    if(!options.attackReleased&&!options.omni&&!options.spinAttack&&!options.chaosCharge&&!options.weaverGeminate){
+      ItemRuntime.onAttackStarted(this,e,target);
+      if(!alive(e))return true;
+    }
     const attackPoint=normalAttackWindup(e);
     if(attackPoint&&!options.attackReleased&&!options.omni&&!options.spinAttack&&!options.chaosCharge){
       const stats=this.combatStats(e,target),duration=attackPoint*100/stats.attackSpeed;
@@ -989,6 +993,7 @@ export class Game {
     const ownBase=BASES[h.team];
     if(distance(h,ownBase)<1200){h.hp=Math.min(h.maxHp,h.hp+h.maxHp*.05*dt);restoreMana(h,(h.maxMana*.06+14)*dt);}
     if(h.dead)return;
+    Weaver.tickWeaverThreads(this,h);
     if(h.itemChannel||h.forcedMotion)return;
     const busy=Skills.tickHeroAbilities(this,h,dt);
     if(this.isStunned(h))return;

@@ -44,7 +44,11 @@ export const isStunned=(g,e)=>hasStatusFlag(g,e,'stunned')||(e.buffs?.stunUntil|
 export const isRooted=(g,e)=>hasStatusFlag(g,e,'rooted')||(e.buffs?.rootUntil||0)>g.time;
 export const isInvulnerable=(g,e)=>hasStatusFlag(g,e,'invulnerable');
 export const debuffImmune=(g,e)=>!!e?.spellImmune||hasStatusFlag(g,e,'debuffImmune');
-export const statusResistance=(g,e)=>1-(1-(e.statusResistance||0)/100)*Object.values(e.statuses||{}).filter(s=>s.until>g.time).reduce((n,s)=>n*(1-(s.statusResistance||0)/100),1);
+export function statusResistance(g,e){
+ const auraReduction=e.itemAura?.statusResistanceReduction;
+ const auraMultiplier=auraReduction&&!debuffImmune(g,e)?1+auraReduction/100:1;
+ return 1-(1-(e.statusResistance||0)/100)*auraMultiplier*Object.values(e.statuses||{}).filter(s=>s.until>g.time).reduce((n,s)=>n*(1-(s.statusResistance||0)/100),1);
+}
 
 export function addStatus(g,e,id,fields){
  const source=!fields.positive&&!fields.debuffAmpApplied&&fields.sourceId?g.entities.find(unit=>unit.id===fields.sourceId):null;
