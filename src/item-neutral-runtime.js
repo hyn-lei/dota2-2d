@@ -111,6 +111,18 @@ export function neutralSpellDamage(g,h,target,dealt,options,entries){
  if(options.itemProc||options.reflected||options.attack||options.attackDamage)return;
  for(const e of entries)if(e.id==='conjurers_catalyst'&&dealt>=v(e.item,'damage_threshold')&&(e.meta.procReadyAt||0)<=g.time){e.meta.procReadyAt=g.time+v(e.item,'cooldown');for(const t of enemies(g,h,target,v(e.item,'damage_aoe')))if(t!==target)g.damage(t,v(e.item,target.kind==='hero'?'damage':'damage_creep'),h,'magical',{itemProc:true});}
 }
+
+function refillForageRewards(g){
+ const rewards=['foragers_stats','foragers_mana','foragers_health','gold'];
+ for(let index=0;index<rewards.length-1;index++){
+  const other=index+Math.floor(g._random()*(rewards.length-index));
+  const reward=rewards[index];
+  rewards[index]=rewards[other];
+  rewards[other]=reward;
+ }
+ return rewards;
+}
+
 export function tickNeutralUnit(g,h,dt,entries){
  for(const e of entries){const i=e.item,m=e.meta;
   if(e.id==='harmonizer'){const key=(h.cooldowns||[]).map(t=>t>0?1:0).join('');if(m.statSignature!==key){m.statSignature=key;C.refresh(g,h);}}
@@ -124,7 +136,14 @@ export function tickNeutralUnit(g,h,dt,entries){
    if(g.time>=(m.nextTreeAt||0)){m.nextTreeAt=g.time+v(i,'tree_creation_interval');const available=trees.filter(t=>distance(h,t)<=v(i,'radius')&&!m.forageTrees.some(old=>treeKey(old)===treeKey(t)));while(m.forageTrees.length<v(i,'max_trees')&&available.length)m.forageTrees.push(available.splice(Math.floor(g._random()*available.length),1)[0]);for(const tree of m.forageTrees)g._effect('ring',tree.x,tree.y,{radius:45,life:v(i,'tree_creation_interval'),color:'#b7cc81'});}
    const tree=m.forageTrees.find(t=>distance(h,t)<=v(i,'tree_radius'));
    if(tree){if(!m.forageOrigin||distance(h,m.forageOrigin)>5){m.forageStart=g.time;m.forageOrigin={x:h.x,y:h.y};}if(g.time-m.forageStart>=(i.channelTime||.75)){
-    const reward=['foragers_stats','foragers_mana','foragers_health','gold'][Math.floor(g._random()*4)];const received=reward==='gold'?{ok:true}:giveItem(g,h,reward);if(received.ok){if(reward==='gold')h.gold+=v(i,'gold_amount');m.procReadyAt=g.time+i.cooldown;m.forageOrigin=null;m.forageStart=null;m.forageTrees=m.forageTrees.filter(t=>treeKey(t)!==treeKey(tree));g._effect('text',h.x,h.y-40,{text:reward==='gold'?'+'+v(i,'gold_amount'):ITEM_BY_ID[reward].name,life:1,color:'#dbb56d'});}
+    if(!m.forageRewards?.length)m.forageRewards=refillForageRewards(g);
+    const reward=m.forageRewards[0];
+    if(reward!=='gold'&&!giveItem(g,h,reward).ok)continue;
+    m.forageRewards.shift();
+    if(reward==='gold')h.gold+=v(i,'gold_amount');
+    m.procReadyAt=g.time+i.cooldown;m.forageOrigin=null;m.forageStart=null;
+    m.forageTrees=m.forageTrees.filter(t=>treeKey(t)!==treeKey(tree));
+    g._effect('text',h.x,h.y-40,{text:reward==='gold'?'+'+v(i,'gold_amount'):ITEM_BY_ID[reward].name,life:1,color:'#dbb56d'});
    }}else {m.forageStart=null;m.forageOrigin=null;}
   }
  }

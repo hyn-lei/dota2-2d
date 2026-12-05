@@ -7,6 +7,7 @@ import {createIllusions} from '../src/illusions.js';
 import {tickArmlet} from '../src/armlet-runtime.js';
 import {addStatus,applyDispel} from '../src/hero-runtime.js';
 import {plantTree} from '../src/item-common.js';
+import {parseMatch,restoreMatch,serializeMatch} from '../src/game-save.js';
 function setup(ids){const s=arena('crystal_maiden',[0,0,0,0]);s.p.inventory=ids;s.p.inventoryMeta=[];s.g._refreshHero(s.p);s.p.hp=s.p.maxHp;s.p.mana=3000;return s;}
 test('Mordiggian sabatons toggle gains health nonlethally and grants phased speed with health-scaled slow resistance',()=>{
  const {g,p}=setup(['berserkers_sabatons']),max=p.maxHp;assert.equal(g.useItem(0,p).ok,true);const state=Items.itemState(g,p,0);tickArmlet(g,p,state,.6);assert.equal(p.maxHp,max+600);assert.equal(Items.combatStats(g,p,g.combatStats(p)).slowResistance,40);assert.equal(Items.itemState(g,p,0).mode,'on');
@@ -101,6 +102,30 @@ test('Red Ledger can include Weaver in its real shared blue-hero bounty',()=>{
 test('Foragers Kit collects each actual consumable and their stacks grant and consume the correct bonuses',()=>{
  for(const [roll,id]of [[0,'foragers_stats'],[.25,'foragers_mana'],[.5,'foragers_health']]){const {g,p}=setup([]);p.neutralItem='foragers_kit';g._refreshHero(p);plantTree(g,p);const tree=g.plantedTrees[0];p.neutralItemMeta.forageTrees=[tree];p.neutralItemMeta.nextTreeAt=999;g._random=()=>roll;Items.tickUnit(g,p,.1);g.time=.75;Items.tickUnit(g,p,.75);assert.ok(p.inventory.includes(id),id);assert.equal(p.neutralItemMeta.procReadyAt,50.75);}
  const {g,p,e}=setup(['foragers_stats','foragers_mana','foragers_health']);const initial=p.intelligence;p.inventoryMeta[0].charges=2;g._refreshHero(p);assert.equal(g.useItem(0,p).ok,true);assert.equal(p.intelligence,initial+1);e.team=p.team;e.maxMana=1000;e.mana=0;assert.equal(g.useItem(1,e).ok,true);assert.equal(e.mana,100);e.maxHp=1000;e.hp=100;assert.equal(g.useItem(2,e).ok,true);g.time+=1;Items.tickUnit(g,e,1);assert.equal(e.hp,110);
+});
+test('Foragers Kit delivers each reward once per draw cycle and preserves the remaining rewards across a save',()=>{
+ let {g,p}=setup([]);
+ p.neutralItem='foragers_kit';g._refreshHero(p);
+ const consumables=['foragers_health','foragers_mana','foragers_stats'];
+ const expected=['gold',...consumables].sort();
+ const collect=()=>{
+  const charges=id=>p.inventoryMeta.filter(meta=>meta?.itemId===id).reduce((total,meta)=>total+meta.charges,0);
+  const gold=p.gold,before=consumables.map(charges);
+  g._random=()=>0;
+  plantTree(g,p);
+  p.neutralItemMeta.forageTrees=[g.plantedTrees.at(-1)];p.neutralItemMeta.nextTreeAt=Infinity;
+  Items.tickUnit(g,p,.05);g.time+=.75;Items.tickUnit(g,p,.75);
+  g.time=p.neutralItemMeta.procReadyAt;
+  const received=consumables.filter((id,index)=>charges(id)===before[index]+1);
+  if(p.gold!==gold){assert.equal(p.gold-gold,30);received.push('gold');}
+  assert.equal(received.length,1);
+  return received[0];
+ };
+ const first=[collect(),collect()];
+ g=restoreMatch(parseMatch(serializeMatch(g)));p=g.player;g.setPaused(false);
+ first.push(collect(),collect());
+ assert.deepEqual(first.sort(),expected);
+ assert.deepEqual(Array.from({length:4},collect).sort(),expected);
 });
 test('Harmonizer switches its actual mana reduction and spell lifesteal as abilities enter cooldown',()=>{
  const {g,p}=setup([]);p.neutralItem='harmonizer';g._refreshHero(p);assert.equal(p.spellLifesteal,0);assert.equal(p.manaCostReduction,28);p.cooldowns[0]=2;Items.tickUnit(g,p,.1);assert.equal(p.spellLifesteal,9);assert.equal(p.manaCostReduction,21);p.cooldowns[0]=0;Items.tickUnit(g,p,.1);assert.equal(p.spellLifesteal,0);
