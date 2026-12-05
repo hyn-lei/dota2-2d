@@ -109,7 +109,7 @@ function requests(g,world,team){
     if(!heroes.length&&threats.length<3)continue;
     const base=t.kind==='ancient'||t.kind==='barracks'||t.tier>=3;
     objectives.push({key:`defend:${t.id}`,mode:'defend',objectiveId:t.id,lane:t.lane,goal:defensePoint(t),
-      score:(base?8500:5000)+heroes.length*300+(1-t.hp/t.maxHp)*650+threats.length*35,
+      score:(base?15000:10000)+heroes.length*500+(1-t.hp/t.maxHp)*1000+threats.length*100,
       demand:base?(t.hp/t.maxHp<.35||heroes.length>=3||threats.length>=7?5:Math.min(5,Math.max(3,heroes.length+1))):Math.min(4,Math.max(1,heroes.length+1)),
       critical:base,threats});
   }
@@ -170,11 +170,11 @@ function allocate(g,world,team,previous){
       plans.set(h.id,request);available.delete(h);recruited.push(h);needed--;used++;power+=tacticalPower(g,world,h);
     }
     const enemyPower=request.threats.filter(e=>e.kind==='hero').reduce((n,e)=>n+tacticalPower(g,world,e),0);
-    const candidates=[...available].filter(h=>canLeaveLane(h,request)&&!h.retreating&&
+    const candidates=[...available].filter(h=>!h.retreating&&
       h.hp/h.maxHp>(distance(h,request.goal)<1500?.3:.42)&&
       (!h.itemChannel&&!h.channel&&!h.castPhase||distance(h,request.goal)<1500&&!h.itemChannel)&&
       (request.mode!=='push'||distance(h,request.goal)<4800)&&
-      (request.critical||distance(h,request.goal)<1500||!view.visibleHeroes.some(e=>e.targetId===h.id&&distance(h,e)<900)))
+      (request.critical||canLeaveLane(h,request)||distance(h,request.goal)<1500||!view.visibleHeroes.some(e=>e.targetId===h.id&&distance(h,e)<900)))
       .map(h=>{const eta=routeCost(g,h,world,request.goal),role=botProfile(g,h).advanced&&request.mode==='assist'?
         (['roamer','support'].includes(h.draftRole)?-3:h.draftRole==='carry'?3:0):0;
         const capable=botProfile(g,h).advanced&&request.mode==='defend'?
