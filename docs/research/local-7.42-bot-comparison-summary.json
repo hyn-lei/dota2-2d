@@ -1,0 +1,2969 @@
+{
+  "collectedAt": "2026-12-06",
+  "patch": "7.42",
+  "draft": "docs/research/bot-comparison-draft.json",
+  "engineCommit": "9db3678",
+  "matches": {
+    "nightmare-seed42-normal": {
+      "difficulty": "nightmare",
+      "seed": 42,
+      "swappedDraft": false,
+      "teamProfiles": {
+        "radiant": "normal",
+        "dire": "nightmare"
+      },
+      "requestedSeconds": 3600,
+      "seconds": 3600,
+      "completed": false,
+      "winner": null,
+      "score": [
+        64,
+        52
+      ],
+      "checkpoints": {
+        "T0": {
+          "time": 0,
+          "score": [
+            0,
+            0
+          ],
+          "radiant": {
+            "lastHits": 0,
+            "laneLastHits": 0,
+            "denies": 0,
+            "kills": 0,
+            "deaths": 0,
+            "assists": 0,
+            "gold": 3000,
+            "netWorth": 3500,
+            "avgLevel": 1
+          },
+          "dire": {
+            "lastHits": 0,
+            "laneLastHits": 0,
+            "denies": 0,
+            "kills": 0,
+            "deaths": 0,
+            "assists": 0,
+            "gold": 3000,
+            "netWorth": 3500,
+            "avgLevel": 1
+          }
+        },
+        "T300": {
+          "time": 300,
+          "score": [
+            4,
+            2
+          ],
+          "radiant": {
+            "lastHits": 16,
+            "laneLastHits": 16,
+            "denies": 3,
+            "kills": 3,
+            "deaths": 4,
+            "assists": 4,
+            "gold": 657,
+            "netWorth": 6177,
+            "avgLevel": 3
+          },
+          "dire": {
+            "lastHits": 19,
+            "laneLastHits": 16,
+            "denies": 3,
+            "kills": 2,
+            "deaths": 5,
+            "assists": 3,
+            "gold": 456,
+            "netWorth": 5401,
+            "avgLevel": 3.2
+          }
+        },
+        "T600": {
+          "time": 600,
+          "score": [
+            8,
+            4
+          ],
+          "radiant": {
+            "lastHits": 55,
+            "laneLastHits": 54,
+            "denies": 5,
+            "kills": 7,
+            "deaths": 6,
+            "assists": 8,
+            "gold": 1270,
+            "netWorth": 10015,
+            "avgLevel": 4.8
+          },
+          "dire": {
+            "lastHits": 56,
+            "laneLastHits": 46,
+            "denies": 10,
+            "kills": 4,
+            "deaths": 9,
+            "assists": 5,
+            "gold": 751,
+            "netWorth": 8471,
+            "avgLevel": 4.8
+          }
+        },
+        "T900": {
+          "time": 900,
+          "score": [
+            15,
+            7
+          ],
+          "radiant": {
+            "lastHits": 70,
+            "laneLastHits": 68,
+            "denies": 8,
+            "kills": 14,
+            "deaths": 9,
+            "assists": 18,
+            "gold": 1079,
+            "netWorth": 13649,
+            "avgLevel": 6.8
+          },
+          "dire": {
+            "lastHits": 101,
+            "laneLastHits": 86,
+            "denies": 18,
+            "kills": 7,
+            "deaths": 16,
+            "assists": 8,
+            "gold": 640,
+            "netWorth": 11765,
+            "avgLevel": 6.6
+          }
+        },
+        "T1200": {
+          "time": 1200,
+          "score": [
+            20,
+            12
+          ],
+          "radiant": {
+            "lastHits": 128,
+            "laneLastHits": 121,
+            "denies": 18,
+            "kills": 19,
+            "deaths": 14,
+            "assists": 26,
+            "gold": 1956,
+            "netWorth": 19301,
+            "avgLevel": 9
+          },
+          "dire": {
+            "lastHits": 163,
+            "laneLastHits": 145,
+            "denies": 34,
+            "kills": 12,
+            "deaths": 21,
+            "assists": 10,
+            "gold": 3001,
+            "netWorth": 17191,
+            "avgLevel": 8.8
+          }
+        },
+        "T1500": {
+          "time": 1500,
+          "score": [
+            27,
+            15
+          ],
+          "radiant": {
+            "lastHits": 190,
+            "laneLastHits": 183,
+            "denies": 33,
+            "kills": 26,
+            "deaths": 18,
+            "assists": 41,
+            "gold": 4681,
+            "netWorth": 26996,
+            "avgLevel": 11.2
+          },
+          "dire": {
+            "lastHits": 224,
+            "laneLastHits": 199,
+            "denies": 43,
+            "kills": 14,
+            "deaths": 28,
+            "assists": 15,
+            "gold": 1238,
+            "netWorth": 22468,
+            "avgLevel": 10.8
+          }
+        },
+        "T1800": {
+          "time": 1800,
+          "score": [
+            36,
+            17
+          ],
+          "radiant": {
+            "lastHits": 258,
+            "laneLastHits": 249,
+            "denies": 53,
+            "kills": 35,
+            "deaths": 20,
+            "assists": 58,
+            "gold": 2472,
+            "netWorth": 35647,
+            "avgLevel": 14
+          },
+          "dire": {
+            "lastHits": 288,
+            "laneLastHits": 258,
+            "denies": 46,
+            "kills": 16,
+            "deaths": 37,
+            "assists": 17,
+            "gold": 2165,
+            "netWorth": 26645,
+            "avgLevel": 12.2
+          }
+        },
+        "T2100": {
+          "time": 2100,
+          "score": [
+            39,
+            26
+          ],
+          "radiant": {
+            "lastHits": 302,
+            "laneLastHits": 289,
+            "denies": 66,
+            "kills": 38,
+            "deaths": 29,
+            "assists": 63,
+            "gold": 3331,
+            "netWorth": 41111,
+            "avgLevel": 16
+          },
+          "dire": {
+            "lastHits": 377,
+            "laneLastHits": 335,
+            "denies": 47,
+            "kills": 25,
+            "deaths": 40,
+            "assists": 39,
+            "gold": 2841,
+            "netWorth": 37006,
+            "avgLevel": 16.2
+          }
+        },
+        "T2400": {
+          "time": 2400,
+          "score": [
+            43,
+            33
+          ],
+          "radiant": {
+            "lastHits": 397,
+            "laneLastHits": 370,
+            "denies": 77,
+            "kills": 42,
+            "deaths": 36,
+            "assists": 71,
+            "gold": 896,
+            "netWorth": 46616,
+            "avgLevel": 18.4
+          },
+          "dire": {
+            "lastHits": 466,
+            "laneLastHits": 417,
+            "denies": 59,
+            "kills": 31,
+            "deaths": 44,
+            "assists": 49,
+            "gold": 2880,
+            "netWorth": 45545,
+            "avgLevel": 19.2
+          }
+        },
+        "T2700": {
+          "time": 2700,
+          "score": [
+            48,
+            36
+          ],
+          "radiant": {
+            "lastHits": 506,
+            "laneLastHits": 462,
+            "denies": 91,
+            "kills": 47,
+            "deaths": 39,
+            "assists": 78,
+            "gold": 3592,
+            "netWorth": 56987,
+            "avgLevel": 21.2
+          },
+          "dire": {
+            "lastHits": 569,
+            "laneLastHits": 502,
+            "denies": 70,
+            "kills": 34,
+            "deaths": 49,
+            "assists": 52,
+            "gold": 2591,
+            "netWorth": 52451,
+            "avgLevel": 21.4
+          }
+        },
+        "T3000": {
+          "time": 3000,
+          "score": [
+            52,
+            42
+          ],
+          "radiant": {
+            "lastHits": 573,
+            "laneLastHits": 524,
+            "denies": 104,
+            "kills": 51,
+            "deaths": 45,
+            "assists": 88,
+            "gold": 2693,
+            "netWorth": 65428,
+            "avgLevel": 23.4
+          },
+          "dire": {
+            "lastHits": 692,
+            "laneLastHits": 616,
+            "denies": 94,
+            "kills": 40,
+            "deaths": 53,
+            "assists": 60,
+            "gold": 4034,
+            "netWorth": 67674,
+            "avgLevel": 24
+          }
+        },
+        "T3300": {
+          "time": 3300,
+          "score": [
+            59,
+            47
+          ],
+          "radiant": {
+            "lastHits": 674,
+            "laneLastHits": 621,
+            "denies": 137,
+            "kills": 58,
+            "deaths": 50,
+            "assists": 100,
+            "gold": 2227,
+            "netWorth": 79882,
+            "avgLevel": 25.4
+          },
+          "dire": {
+            "lastHits": 769,
+            "laneLastHits": 685,
+            "denies": 100,
+            "kills": 45,
+            "deaths": 60,
+            "assists": 70,
+            "gold": 3008,
+            "netWorth": 78133,
+            "avgLevel": 25.8
+          }
+        },
+        "T3600": {
+          "time": 3600,
+          "score": [
+            64,
+            52
+          ],
+          "radiant": {
+            "lastHits": 786,
+            "laneLastHits": 727,
+            "denies": 156,
+            "kills": 63,
+            "deaths": 55,
+            "assists": 107,
+            "gold": 5830,
+            "netWorth": 94105,
+            "avgLevel": 27.4
+          },
+          "dire": {
+            "lastHits": 903,
+            "laneLastHits": 804,
+            "denies": 122,
+            "kills": 50,
+            "deaths": 65,
+            "assists": 78,
+            "gold": 3557,
+            "netWorth": 89912,
+            "avgLevel": 27.8
+          }
+        }
+      },
+      "objectiveCount": 9,
+      "objectives": [
+        {
+          "time": 1396.35,
+          "type": "tower",
+          "objective": "tower-47",
+          "lane": 1,
+          "team": 1,
+          "killer": "hero-1",
+          "killerTeam": 0,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        },
+        {
+          "time": 1559.4,
+          "type": "tower",
+          "objective": "tower-63",
+          "lane": 2,
+          "team": 1,
+          "killer": "hero-3",
+          "killerTeam": 0,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        },
+        {
+          "time": 1791.65,
+          "type": "tower",
+          "objective": "tower-43",
+          "lane": 0,
+          "team": 1,
+          "killer": "hero-3",
+          "killerTeam": 0,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        },
+        {
+          "time": 2859.6,
+          "type": "tower",
+          "objective": "tower-41",
+          "lane": 0,
+          "team": 1,
+          "killer": "hero-3",
+          "killerTeam": 0,
+          "denied": false,
+          "tier": 2,
+          "barracksType": null
+        },
+        {
+          "time": 2941.3,
+          "type": "tower",
+          "objective": "tower-35",
+          "lane": 0,
+          "team": 0,
+          "killer": "creep-115498",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        },
+        {
+          "time": 2946.7,
+          "type": "tower",
+          "objective": "tower-29",
+          "lane": 2,
+          "team": 0,
+          "killer": "hero-8",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        },
+        {
+          "time": 2976.15,
+          "type": "tower",
+          "objective": "tower-33",
+          "lane": 0,
+          "team": 0,
+          "killer": "hero-6",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 2,
+          "barracksType": null
+        },
+        {
+          "time": 3180.8,
+          "type": "tower",
+          "objective": "tower-53",
+          "lane": 0,
+          "team": 1,
+          "killer": "hero-4",
+          "killerTeam": 0,
+          "denied": false,
+          "tier": 3,
+          "barracksType": null
+        },
+        {
+          "time": 3520.3,
+          "type": "tower",
+          "objective": "tower-61",
+          "lane": 1,
+          "team": 0,
+          "killer": "hero-7",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        }
+      ],
+      "mapPickups": {
+        "powerRunes": 12,
+        "wisdoms": 8
+      },
+      "channels": {
+        "started": 446,
+        "ended": 446,
+        "endedEarly": 13,
+        "radiantStarted": 186,
+        "radiantEndedEarly": 5,
+        "direStarted": 260,
+        "direEndedEarly": 8
+      },
+      "goalTransitions": 21061,
+      "finalHeroes": [
+        {
+          "id": "hero-1",
+          "hero": "drow_ranger",
+          "team": 0,
+          "role": "carry",
+          "level": 27,
+          "lastHits": 145,
+          "laneLastHits": 142,
+          "denies": 37,
+          "kills": 12,
+          "deaths": 11,
+          "assists": 22,
+          "gold": 56,
+          "netWorth": 16956,
+          "shopSpent": 21145,
+          "inventory": [
+            "power_treads",
+            "manta",
+            "black_king_bar",
+            "dragon_lance",
+            "recipe_hurricane_pike",
+            "ultimate_scepter"
+          ]
+        },
+        {
+          "id": "hero-2",
+          "hero": "kunkka",
+          "team": 0,
+          "role": "mid",
+          "level": 26,
+          "lastHits": 244,
+          "laneLastHits": 227,
+          "denies": 45,
+          "kills": 11,
+          "deaths": 17,
+          "assists": 22,
+          "gold": 2422,
+          "netWorth": 19322,
+          "shopSpent": 21745,
+          "inventory": [
+            "phase_boots",
+            "black_king_bar",
+            "ultimate_scepter",
+            "blade_mail",
+            "blink",
+            "ring_of_tarrasque"
+          ]
+        },
+        {
+          "id": "hero-3",
+          "hero": "weaver",
+          "team": 0,
+          "role": "offlane",
+          "level": 27,
+          "lastHits": 146,
+          "laneLastHits": 115,
+          "denies": 30,
+          "kills": 15,
+          "deaths": 11,
+          "assists": 15,
+          "gold": 1593,
+          "netWorth": 16843,
+          "shopSpent": 20135,
+          "inventory": [
+            "power_treads",
+            "dragon_lance",
+            "black_king_bar",
+            "mjollnir",
+            "quarterstaff",
+            "talisman_of_evasion"
+          ]
+        },
+        {
+          "id": "hero-4",
+          "hero": "chen",
+          "team": 0,
+          "role": "roamer",
+          "level": 27,
+          "lastHits": 123,
+          "laneLastHits": 123,
+          "denies": 17,
+          "kills": 11,
+          "deaths": 6,
+          "assists": 27,
+          "gold": 391,
+          "netWorth": 17216,
+          "shopSpent": 20745,
+          "inventory": [
+            "guardian_greaves",
+            "holy_locket",
+            "pipe",
+            "force_staff",
+            "ultimate_scepter"
+          ]
+        },
+        {
+          "id": "hero-5",
+          "hero": "ogre_magi",
+          "team": 0,
+          "role": "support",
+          "level": 30,
+          "lastHits": 128,
+          "laneLastHits": 120,
+          "denies": 27,
+          "kills": 14,
+          "deaths": 10,
+          "assists": 21,
+          "gold": 1368,
+          "netWorth": 23768,
+          "shopSpent": 27905,
+          "inventory": [
+            "arcane_boots",
+            "heart",
+            "force_staff",
+            "hand_of_midas",
+            "ultimate_scepter",
+            "black_king_bar"
+          ]
+        },
+        {
+          "id": "hero-6",
+          "hero": "juggernaut",
+          "team": 1,
+          "role": "carry",
+          "level": 28,
+          "lastHits": 206,
+          "laneLastHits": 167,
+          "denies": 22,
+          "kills": 9,
+          "deaths": 8,
+          "assists": 17,
+          "gold": 1923,
+          "netWorth": 18253,
+          "shopSpent": 22565,
+          "inventory": [
+            "phase_boots",
+            "bfury",
+            "manta",
+            "black_king_bar",
+            "quarterstaff",
+            "talisman_of_evasion"
+          ]
+        },
+        {
+          "id": "hero-7",
+          "hero": "windranger",
+          "team": 1,
+          "role": "mid",
+          "level": 28,
+          "lastHits": 204,
+          "laneLastHits": 189,
+          "denies": 41,
+          "kills": 12,
+          "deaths": 17,
+          "assists": 15,
+          "gold": 190,
+          "netWorth": 20940,
+          "shopSpent": 25975,
+          "inventory": [
+            "power_treads",
+            "black_king_bar",
+            "ultimate_scepter",
+            "maelstrom",
+            "satanic",
+            "lesser_crit"
+          ]
+        },
+        {
+          "id": "hero-8",
+          "hero": "chaos_knight",
+          "team": 1,
+          "role": "offlane",
+          "level": 27,
+          "lastHits": 186,
+          "laneLastHits": 176,
+          "denies": 20,
+          "kills": 6,
+          "deaths": 15,
+          "assists": 17,
+          "gold": 207,
+          "netWorth": 16557,
+          "shopSpent": 21805,
+          "inventory": [
+            "power_treads",
+            "armlet",
+            "echo_sabre",
+            "manta",
+            "black_king_bar",
+            "ward_sentry"
+          ]
+        },
+        {
+          "id": "hero-9",
+          "hero": "axe",
+          "team": 1,
+          "role": "roamer",
+          "level": 28,
+          "lastHits": 151,
+          "laneLastHits": 130,
+          "denies": 18,
+          "kills": 16,
+          "deaths": 15,
+          "assists": 11,
+          "gold": 165,
+          "netWorth": 18840,
+          "shopSpent": 24630,
+          "inventory": [
+            "phase_boots",
+            "blade_mail",
+            "black_king_bar",
+            "blink",
+            "heart",
+            "ward_sentry"
+          ]
+        },
+        {
+          "id": "hero-10",
+          "hero": "crystal_maiden",
+          "team": 1,
+          "role": "support",
+          "level": 28,
+          "lastHits": 156,
+          "laneLastHits": 142,
+          "denies": 21,
+          "kills": 7,
+          "deaths": 10,
+          "assists": 18,
+          "gold": 1072,
+          "netWorth": 15322,
+          "shopSpent": 20495,
+          "inventory": [
+            "tranquil_boots",
+            "black_king_bar",
+            "glimmer_cape",
+            "force_staff",
+            "ultimate_scepter",
+            "recipe_aether_lens"
+          ]
+        }
+      ]
+    },
+    "hell-seed42-normal": {
+      "difficulty": "hell",
+      "seed": 42,
+      "swappedDraft": false,
+      "teamProfiles": {
+        "radiant": "normal",
+        "dire": "hell"
+      },
+      "requestedSeconds": 3600,
+      "seconds": 3600,
+      "completed": false,
+      "winner": null,
+      "score": [
+        61,
+        52
+      ],
+      "checkpoints": {
+        "T0": {
+          "time": 0,
+          "score": [
+            0,
+            0
+          ],
+          "radiant": {
+            "lastHits": 0,
+            "laneLastHits": 0,
+            "denies": 0,
+            "kills": 0,
+            "deaths": 0,
+            "assists": 0,
+            "gold": 3000,
+            "netWorth": 3500,
+            "avgLevel": 1
+          },
+          "dire": {
+            "lastHits": 0,
+            "laneLastHits": 0,
+            "denies": 0,
+            "kills": 0,
+            "deaths": 0,
+            "assists": 0,
+            "gold": 3000,
+            "netWorth": 3500,
+            "avgLevel": 1
+          }
+        },
+        "T300": {
+          "time": 300,
+          "score": [
+            0,
+            0
+          ],
+          "radiant": {
+            "lastHits": 28,
+            "laneLastHits": 27,
+            "denies": 3,
+            "kills": 0,
+            "deaths": 1,
+            "assists": 0,
+            "gold": 264,
+            "netWorth": 5444,
+            "avgLevel": 3.2
+          },
+          "dire": {
+            "lastHits": 14,
+            "laneLastHits": 12,
+            "denies": 6,
+            "kills": 0,
+            "deaths": 1,
+            "assists": 0,
+            "gold": 224,
+            "netWorth": 4754,
+            "avgLevel": 3.2
+          }
+        },
+        "T600": {
+          "time": 600,
+          "score": [
+            7,
+            4
+          ],
+          "radiant": {
+            "lastHits": 53,
+            "laneLastHits": 52,
+            "denies": 8,
+            "kills": 6,
+            "deaths": 5,
+            "assists": 12,
+            "gold": 767,
+            "netWorth": 9837,
+            "avgLevel": 4.8
+          },
+          "dire": {
+            "lastHits": 64,
+            "laneLastHits": 56,
+            "denies": 11,
+            "kills": 4,
+            "deaths": 9,
+            "assists": 3,
+            "gold": 797,
+            "netWorth": 8722,
+            "avgLevel": 5.2
+          }
+        },
+        "T900": {
+          "time": 900,
+          "score": [
+            10,
+            7
+          ],
+          "radiant": {
+            "lastHits": 89,
+            "laneLastHits": 78,
+            "denies": 10,
+            "kills": 8,
+            "deaths": 8,
+            "assists": 18,
+            "gold": 896,
+            "netWorth": 12991,
+            "avgLevel": 6.8
+          },
+          "dire": {
+            "lastHits": 120,
+            "laneLastHits": 107,
+            "denies": 25,
+            "kills": 7,
+            "deaths": 12,
+            "assists": 10,
+            "gold": 1095,
+            "netWorth": 13050,
+            "avgLevel": 7.2
+          }
+        },
+        "T1200": {
+          "time": 1200,
+          "score": [
+            12,
+            13
+          ],
+          "radiant": {
+            "lastHits": 148,
+            "laneLastHits": 133,
+            "denies": 20,
+            "kills": 10,
+            "deaths": 14,
+            "assists": 20,
+            "gold": 1218,
+            "netWorth": 17413,
+            "avgLevel": 8.6
+          },
+          "dire": {
+            "lastHits": 178,
+            "laneLastHits": 159,
+            "denies": 40,
+            "kills": 13,
+            "deaths": 14,
+            "assists": 22,
+            "gold": 2918,
+            "netWorth": 18403,
+            "avgLevel": 9.4
+          }
+        },
+        "T1500": {
+          "time": 1500,
+          "score": [
+            18,
+            17
+          ],
+          "radiant": {
+            "lastHits": 213,
+            "laneLastHits": 179,
+            "denies": 27,
+            "kills": 15,
+            "deaths": 18,
+            "assists": 29,
+            "gold": 3527,
+            "netWorth": 24722,
+            "avgLevel": 10.6
+          },
+          "dire": {
+            "lastHits": 241,
+            "laneLastHits": 195,
+            "denies": 46,
+            "kills": 17,
+            "deaths": 21,
+            "assists": 28,
+            "gold": 3396,
+            "netWorth": 22286,
+            "avgLevel": 11.2
+          }
+        },
+        "T1800": {
+          "time": 1800,
+          "score": [
+            27,
+            21
+          ],
+          "radiant": {
+            "lastHits": 277,
+            "laneLastHits": 240,
+            "denies": 42,
+            "kills": 24,
+            "deaths": 22,
+            "assists": 43,
+            "gold": 2907,
+            "netWorth": 34662,
+            "avgLevel": 14
+          },
+          "dire": {
+            "lastHits": 307,
+            "laneLastHits": 249,
+            "denies": 51,
+            "kills": 21,
+            "deaths": 30,
+            "assists": 36,
+            "gold": 3194,
+            "netWorth": 28474,
+            "avgLevel": 13.2
+          }
+        },
+        "T2100": {
+          "time": 2100,
+          "score": [
+            34,
+            26
+          ],
+          "radiant": {
+            "lastHits": 337,
+            "laneLastHits": 288,
+            "denies": 60,
+            "kills": 29,
+            "deaths": 27,
+            "assists": 53,
+            "gold": 2318,
+            "netWorth": 40508,
+            "avgLevel": 16.6
+          },
+          "dire": {
+            "lastHits": 389,
+            "laneLastHits": 310,
+            "denies": 56,
+            "kills": 26,
+            "deaths": 37,
+            "assists": 48,
+            "gold": 3635,
+            "netWorth": 35700,
+            "avgLevel": 15.8
+          }
+        },
+        "T2400": {
+          "time": 2400,
+          "score": [
+            41,
+            29
+          ],
+          "radiant": {
+            "lastHits": 430,
+            "laneLastHits": 381,
+            "denies": 79,
+            "kills": 36,
+            "deaths": 30,
+            "assists": 65,
+            "gold": 2728,
+            "netWorth": 51073,
+            "avgLevel": 19.8
+          },
+          "dire": {
+            "lastHits": 476,
+            "laneLastHits": 385,
+            "denies": 70,
+            "kills": 29,
+            "deaths": 45,
+            "assists": 52,
+            "gold": 3056,
+            "netWorth": 41336,
+            "avgLevel": 17.8
+          }
+        },
+        "T2700": {
+          "time": 2700,
+          "score": [
+            45,
+            34
+          ],
+          "radiant": {
+            "lastHits": 542,
+            "laneLastHits": 479,
+            "denies": 95,
+            "kills": 40,
+            "deaths": 35,
+            "assists": 71,
+            "gold": 2346,
+            "netWorth": 60791,
+            "avgLevel": 21.8
+          },
+          "dire": {
+            "lastHits": 551,
+            "laneLastHits": 455,
+            "denies": 76,
+            "kills": 34,
+            "deaths": 49,
+            "assists": 59,
+            "gold": 1903,
+            "netWorth": 49153,
+            "avgLevel": 20.4
+          }
+        },
+        "T3000": {
+          "time": 3000,
+          "score": [
+            49,
+            40
+          ],
+          "radiant": {
+            "lastHits": 663,
+            "laneLastHits": 597,
+            "denies": 120,
+            "kills": 44,
+            "deaths": 41,
+            "assists": 78,
+            "gold": 2711,
+            "netWorth": 69726,
+            "avgLevel": 24
+          },
+          "dire": {
+            "lastHits": 653,
+            "laneLastHits": 538,
+            "denies": 92,
+            "kills": 40,
+            "deaths": 53,
+            "assists": 70,
+            "gold": 4697,
+            "netWorth": 62047,
+            "avgLevel": 23.2
+          }
+        },
+        "T3300": {
+          "time": 3300,
+          "score": [
+            55,
+            47
+          ],
+          "radiant": {
+            "lastHits": 779,
+            "laneLastHits": 703,
+            "denies": 140,
+            "kills": 50,
+            "deaths": 48,
+            "assists": 93,
+            "gold": 5997,
+            "netWorth": 84272,
+            "avgLevel": 26.2
+          },
+          "dire": {
+            "lastHits": 734,
+            "laneLastHits": 615,
+            "denies": 96,
+            "kills": 47,
+            "deaths": 59,
+            "assists": 78,
+            "gold": 3273,
+            "netWorth": 72323,
+            "avgLevel": 25.2
+          }
+        },
+        "T3600": {
+          "time": 3600,
+          "score": [
+            61,
+            52
+          ],
+          "radiant": {
+            "lastHits": 911,
+            "laneLastHits": 816,
+            "denies": 153,
+            "kills": 56,
+            "deaths": 53,
+            "assists": 105,
+            "gold": 5061,
+            "netWorth": 99496,
+            "avgLevel": 27.8
+          },
+          "dire": {
+            "lastHits": 857,
+            "laneLastHits": 733,
+            "denies": 120,
+            "kills": 52,
+            "deaths": 65,
+            "assists": 91,
+            "gold": 6637,
+            "netWorth": 86762,
+            "avgLevel": 27.6
+          }
+        }
+      },
+      "objectiveCount": 9,
+      "objectives": [
+        {
+          "time": 1292.45,
+          "type": "tower",
+          "objective": "tower-47",
+          "lane": 1,
+          "team": 1,
+          "killer": "hero-4",
+          "killerTeam": 0,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        },
+        {
+          "time": 1586.45,
+          "type": "tower",
+          "objective": "tower-43",
+          "lane": 0,
+          "team": 1,
+          "killer": "creep-55928",
+          "killerTeam": 0,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        },
+        {
+          "time": 1880.05,
+          "type": "tower",
+          "objective": "tower-63",
+          "lane": 2,
+          "team": 1,
+          "killer": "hero-3",
+          "killerTeam": 0,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        },
+        {
+          "time": 2438,
+          "type": "tower",
+          "objective": "tower-41",
+          "lane": 0,
+          "team": 1,
+          "killer": "hero-3",
+          "killerTeam": 0,
+          "denied": false,
+          "tier": 2,
+          "barracksType": null
+        },
+        {
+          "time": 2872.6,
+          "type": "tower",
+          "objective": "tower-29",
+          "lane": 2,
+          "team": 0,
+          "killer": "hero-8",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        },
+        {
+          "time": 3289.3,
+          "type": "tower",
+          "objective": "tower-49",
+          "lane": 2,
+          "team": 1,
+          "killer": "hero-1",
+          "killerTeam": 0,
+          "denied": false,
+          "tier": 2,
+          "barracksType": null
+        },
+        {
+          "time": 3402.1,
+          "type": "tower",
+          "objective": "tower-35",
+          "lane": 0,
+          "team": 0,
+          "killer": "hero-6",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        },
+        {
+          "time": 3403.35,
+          "type": "tower",
+          "objective": "tower-61",
+          "lane": 1,
+          "team": 0,
+          "killer": "hero-7",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        },
+        {
+          "time": 3416.5,
+          "type": "tower",
+          "objective": "tower-27",
+          "lane": 2,
+          "team": 0,
+          "killer": "hero-8",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 2,
+          "barracksType": null
+        }
+      ],
+      "mapPickups": {
+        "powerRunes": 14,
+        "wisdoms": 6
+      },
+      "channels": {
+        "started": 453,
+        "ended": 453,
+        "endedEarly": 14,
+        "radiantStarted": 201,
+        "radiantEndedEarly": 4,
+        "direStarted": 252,
+        "direEndedEarly": 10
+      },
+      "goalTransitions": 21800,
+      "finalHeroes": [
+        {
+          "id": "hero-1",
+          "hero": "drow_ranger",
+          "team": 0,
+          "role": "carry",
+          "level": 27,
+          "lastHits": 188,
+          "laneLastHits": 178,
+          "denies": 45,
+          "kills": 14,
+          "deaths": 13,
+          "assists": 13,
+          "gold": 355,
+          "netWorth": 18205,
+          "shopSpent": 22675,
+          "inventory": [
+            "power_treads",
+            "manta",
+            "black_king_bar",
+            "dragon_lance",
+            "ultimate_scepter",
+            "fluffy_hat"
+          ]
+        },
+        {
+          "id": "hero-2",
+          "hero": "kunkka",
+          "team": 0,
+          "role": "mid",
+          "level": 28,
+          "lastHits": 233,
+          "laneLastHits": 199,
+          "denies": 27,
+          "kills": 3,
+          "deaths": 9,
+          "assists": 28,
+          "gold": 1884,
+          "netWorth": 18784,
+          "shopSpent": 22345,
+          "inventory": [
+            "phase_boots",
+            "black_king_bar",
+            "ultimate_scepter",
+            "blade_mail",
+            "ring_of_tarrasque",
+            "blink"
+          ]
+        },
+        {
+          "id": "hero-3",
+          "hero": "weaver",
+          "team": 0,
+          "role": "offlane",
+          "level": 29,
+          "lastHits": 230,
+          "laneLastHits": 208,
+          "denies": 39,
+          "kills": 14,
+          "deaths": 10,
+          "assists": 18,
+          "gold": 752,
+          "netWorth": 21132,
+          "shopSpent": 25585,
+          "inventory": [
+            "power_treads",
+            "black_king_bar",
+            "dragon_lance",
+            "mjollnir",
+            "butterfly",
+            "dust"
+          ]
+        },
+        {
+          "id": "hero-4",
+          "hero": "chen",
+          "team": 0,
+          "role": "roamer",
+          "level": 27,
+          "lastHits": 137,
+          "laneLastHits": 130,
+          "denies": 18,
+          "kills": 8,
+          "deaths": 8,
+          "assists": 32,
+          "gold": 441,
+          "netWorth": 17346,
+          "shopSpent": 20885,
+          "inventory": [
+            "guardian_greaves",
+            "holy_locket",
+            "pipe",
+            "ultimate_scepter",
+            "force_staff",
+            "dust"
+          ]
+        },
+        {
+          "id": "hero-5",
+          "hero": "ogre_magi",
+          "team": 0,
+          "role": "support",
+          "level": 28,
+          "lastHits": 123,
+          "laneLastHits": 101,
+          "denies": 24,
+          "kills": 17,
+          "deaths": 13,
+          "assists": 14,
+          "gold": 1629,
+          "netWorth": 24029,
+          "shopSpent": 27405,
+          "inventory": [
+            "arcane_boots",
+            "heart",
+            "force_staff",
+            "hand_of_midas",
+            "ultimate_scepter",
+            "black_king_bar"
+          ]
+        },
+        {
+          "id": "hero-6",
+          "hero": "juggernaut",
+          "team": 1,
+          "role": "carry",
+          "level": 27,
+          "lastHits": 195,
+          "laneLastHits": 157,
+          "denies": 22,
+          "kills": 14,
+          "deaths": 12,
+          "assists": 12,
+          "gold": 1427,
+          "netWorth": 17677,
+          "shopSpent": 22095,
+          "inventory": [
+            "phase_boots",
+            "bfury",
+            "manta",
+            "black_king_bar",
+            "quarterstaff",
+            "talisman_of_evasion"
+          ]
+        },
+        {
+          "id": "hero-7",
+          "hero": "windranger",
+          "team": 1,
+          "role": "mid",
+          "level": 27,
+          "lastHits": 179,
+          "laneLastHits": 152,
+          "denies": 45,
+          "kills": 12,
+          "deaths": 16,
+          "assists": 21,
+          "gold": 2998,
+          "netWorth": 17948,
+          "shopSpent": 20405,
+          "inventory": [
+            "power_treads",
+            "black_king_bar",
+            "ultimate_scepter",
+            "maelstrom",
+            "lifesteal",
+            "claymore"
+          ]
+        },
+        {
+          "id": "hero-8",
+          "hero": "chaos_knight",
+          "team": 1,
+          "role": "offlane",
+          "level": 30,
+          "lastHits": 209,
+          "laneLastHits": 198,
+          "denies": 30,
+          "kills": 21,
+          "deaths": 12,
+          "assists": 17,
+          "gold": 21,
+          "netWorth": 26546,
+          "shopSpent": 31680,
+          "inventory": [
+            "power_treads",
+            "heart",
+            "echo_sabre",
+            "manta",
+            "black_king_bar",
+            "ultimate_scepter"
+          ]
+        },
+        {
+          "id": "hero-9",
+          "hero": "axe",
+          "team": 1,
+          "role": "roamer",
+          "level": 27,
+          "lastHits": 135,
+          "laneLastHits": 106,
+          "denies": 12,
+          "kills": 5,
+          "deaths": 11,
+          "assists": 19,
+          "gold": 1277,
+          "netWorth": 13227,
+          "shopSpent": 17825,
+          "inventory": [
+            "phase_boots",
+            "blade_mail",
+            "black_king_bar",
+            "ward_sentry",
+            "blink",
+            "recipe_heart"
+          ]
+        },
+        {
+          "id": "hero-10",
+          "hero": "crystal_maiden",
+          "team": 1,
+          "role": "support",
+          "level": 27,
+          "lastHits": 139,
+          "laneLastHits": 120,
+          "denies": 11,
+          "kills": 0,
+          "deaths": 14,
+          "assists": 22,
+          "gold": 914,
+          "netWorth": 11364,
+          "shopSpent": 15945,
+          "inventory": [
+            "tranquil_boots",
+            "force_staff",
+            "glimmer_cape",
+            "black_king_bar",
+            "arcane",
+            "ward_sentry"
+          ]
+        }
+      ]
+    },
+    "nightmare-seed42-swapped": {
+      "difficulty": "nightmare",
+      "seed": 42,
+      "swappedDraft": true,
+      "teamProfiles": {
+        "radiant": "normal",
+        "dire": "nightmare"
+      },
+      "requestedSeconds": 3600,
+      "seconds": 3600,
+      "completed": false,
+      "winner": null,
+      "score": [
+        56,
+        45
+      ],
+      "checkpoints": {
+        "T0": {
+          "time": 0,
+          "score": [
+            0,
+            0
+          ],
+          "radiant": {
+            "lastHits": 0,
+            "laneLastHits": 0,
+            "denies": 0,
+            "kills": 0,
+            "deaths": 0,
+            "assists": 0,
+            "gold": 3000,
+            "netWorth": 3500,
+            "avgLevel": 1
+          },
+          "dire": {
+            "lastHits": 0,
+            "laneLastHits": 0,
+            "denies": 0,
+            "kills": 0,
+            "deaths": 0,
+            "assists": 0,
+            "gold": 3000,
+            "netWorth": 3500,
+            "avgLevel": 1
+          }
+        },
+        "T300": {
+          "time": 300,
+          "score": [
+            1,
+            2
+          ],
+          "radiant": {
+            "lastHits": 34,
+            "laneLastHits": 34,
+            "denies": 7,
+            "kills": 1,
+            "deaths": 3,
+            "assists": 1,
+            "gold": 577,
+            "netWorth": 6182,
+            "avgLevel": 3.2
+          },
+          "dire": {
+            "lastHits": 16,
+            "laneLastHits": 10,
+            "denies": 2,
+            "kills": 2,
+            "deaths": 1,
+            "assists": 5,
+            "gold": 495,
+            "netWorth": 5740,
+            "avgLevel": 3.2
+          }
+        },
+        "T600": {
+          "time": 600,
+          "score": [
+            8,
+            6
+          ],
+          "radiant": {
+            "lastHits": 81,
+            "laneLastHits": 79,
+            "denies": 20,
+            "kills": 5,
+            "deaths": 7,
+            "assists": 8,
+            "gold": 303,
+            "netWorth": 10968,
+            "avgLevel": 5.4
+          },
+          "dire": {
+            "lastHits": 53,
+            "laneLastHits": 45,
+            "denies": 11,
+            "kills": 6,
+            "deaths": 8,
+            "assists": 10,
+            "gold": 1147,
+            "netWorth": 9082,
+            "avgLevel": 5
+          }
+        },
+        "T900": {
+          "time": 900,
+          "score": [
+            13,
+            7
+          ],
+          "radiant": {
+            "lastHits": 138,
+            "laneLastHits": 115,
+            "denies": 33,
+            "kills": 10,
+            "deaths": 8,
+            "assists": 14,
+            "gold": 3606,
+            "netWorth": 15621,
+            "avgLevel": 7.4
+          },
+          "dire": {
+            "lastHits": 80,
+            "laneLastHits": 68,
+            "denies": 16,
+            "kills": 7,
+            "deaths": 13,
+            "assists": 13,
+            "gold": 814,
+            "netWorth": 11324,
+            "avgLevel": 6.6
+          }
+        },
+        "T1200": {
+          "time": 1200,
+          "score": [
+            15,
+            7
+          ],
+          "radiant": {
+            "lastHits": 217,
+            "laneLastHits": 184,
+            "denies": 54,
+            "kills": 12,
+            "deaths": 8,
+            "assists": 17,
+            "gold": 2197,
+            "netWorth": 19747,
+            "avgLevel": 9.2
+          },
+          "dire": {
+            "lastHits": 138,
+            "laneLastHits": 123,
+            "denies": 23,
+            "kills": 7,
+            "deaths": 15,
+            "assists": 13,
+            "gold": 1134,
+            "netWorth": 14669,
+            "avgLevel": 7.8
+          }
+        },
+        "T1500": {
+          "time": 1500,
+          "score": [
+            22,
+            9
+          ],
+          "radiant": {
+            "lastHits": 286,
+            "laneLastHits": 239,
+            "denies": 77,
+            "kills": 19,
+            "deaths": 10,
+            "assists": 27,
+            "gold": 2399,
+            "netWorth": 24629,
+            "avgLevel": 11.8
+          },
+          "dire": {
+            "lastHits": 192,
+            "laneLastHits": 170,
+            "denies": 30,
+            "kills": 9,
+            "deaths": 22,
+            "assists": 16,
+            "gold": 2915,
+            "netWorth": 19045,
+            "avgLevel": 10
+          }
+        },
+        "T1800": {
+          "time": 1800,
+          "score": [
+            29,
+            12
+          ],
+          "radiant": {
+            "lastHits": 346,
+            "laneLastHits": 293,
+            "denies": 96,
+            "kills": 26,
+            "deaths": 13,
+            "assists": 34,
+            "gold": 3848,
+            "netWorth": 29993,
+            "avgLevel": 14
+          },
+          "dire": {
+            "lastHits": 254,
+            "laneLastHits": 232,
+            "denies": 35,
+            "kills": 12,
+            "deaths": 29,
+            "assists": 22,
+            "gold": 3878,
+            "netWorth": 24893,
+            "avgLevel": 11.8
+          }
+        },
+        "T2100": {
+          "time": 2100,
+          "score": [
+            35,
+            17
+          ],
+          "radiant": {
+            "lastHits": 411,
+            "laneLastHits": 340,
+            "denies": 120,
+            "kills": 32,
+            "deaths": 18,
+            "assists": 42,
+            "gold": 3446,
+            "netWorth": 34951,
+            "avgLevel": 15.8
+          },
+          "dire": {
+            "lastHits": 280,
+            "laneLastHits": 257,
+            "denies": 37,
+            "kills": 17,
+            "deaths": 35,
+            "assists": 27,
+            "gold": 1972,
+            "netWorth": 31127,
+            "avgLevel": 14
+          }
+        },
+        "T2400": {
+          "time": 2400,
+          "score": [
+            38,
+            24
+          ],
+          "radiant": {
+            "lastHits": 493,
+            "laneLastHits": 416,
+            "denies": 141,
+            "kills": 35,
+            "deaths": 25,
+            "assists": 46,
+            "gold": 3538,
+            "netWorth": 41978,
+            "avgLevel": 17.8
+          },
+          "dire": {
+            "lastHits": 375,
+            "laneLastHits": 349,
+            "denies": 50,
+            "kills": 24,
+            "deaths": 38,
+            "assists": 42,
+            "gold": 3649,
+            "netWorth": 41069,
+            "avgLevel": 18
+          }
+        },
+        "T2700": {
+          "time": 2700,
+          "score": [
+            43,
+            25
+          ],
+          "radiant": {
+            "lastHits": 574,
+            "laneLastHits": 477,
+            "denies": 156,
+            "kills": 40,
+            "deaths": 26,
+            "assists": 54,
+            "gold": 3494,
+            "netWorth": 47184,
+            "avgLevel": 20.4
+          },
+          "dire": {
+            "lastHits": 449,
+            "laneLastHits": 411,
+            "denies": 61,
+            "kills": 25,
+            "deaths": 44,
+            "assists": 45,
+            "gold": 2901,
+            "netWorth": 46676,
+            "avgLevel": 19.4
+          }
+        },
+        "T3000": {
+          "time": 3000,
+          "score": [
+            47,
+            33
+          ],
+          "radiant": {
+            "lastHits": 675,
+            "laneLastHits": 571,
+            "denies": 185,
+            "kills": 44,
+            "deaths": 34,
+            "assists": 59,
+            "gold": 4738,
+            "netWorth": 56848,
+            "avgLevel": 22.4
+          },
+          "dire": {
+            "lastHits": 540,
+            "laneLastHits": 495,
+            "denies": 85,
+            "kills": 33,
+            "deaths": 48,
+            "assists": 60,
+            "gold": 5449,
+            "netWorth": 59574,
+            "avgLevel": 22.8
+          }
+        },
+        "T3300": {
+          "time": 3300,
+          "score": [
+            51,
+            40
+          ],
+          "radiant": {
+            "lastHits": 750,
+            "laneLastHits": 637,
+            "denies": 208,
+            "kills": 48,
+            "deaths": 41,
+            "assists": 68,
+            "gold": 4139,
+            "netWorth": 67854,
+            "avgLevel": 24.6
+          },
+          "dire": {
+            "lastHits": 651,
+            "laneLastHits": 593,
+            "denies": 98,
+            "kills": 39,
+            "deaths": 52,
+            "assists": 73,
+            "gold": 5419,
+            "netWorth": 72944,
+            "avgLevel": 25.6
+          }
+        },
+        "T3600": {
+          "time": 3600,
+          "score": [
+            56,
+            45
+          ],
+          "radiant": {
+            "lastHits": 839,
+            "laneLastHits": 724,
+            "denies": 234,
+            "kills": 53,
+            "deaths": 46,
+            "assists": 75,
+            "gold": 3950,
+            "netWorth": 80755,
+            "avgLevel": 26.2
+          },
+          "dire": {
+            "lastHits": 763,
+            "laneLastHits": 703,
+            "denies": 129,
+            "kills": 44,
+            "deaths": 57,
+            "assists": 78,
+            "gold": 4294,
+            "netWorth": 87269,
+            "avgLevel": 27.6
+          }
+        }
+      },
+      "objectiveCount": 9,
+      "objectives": [
+        {
+          "time": 2313,
+          "type": "tower",
+          "objective": "tower-63",
+          "lane": 2,
+          "team": 1,
+          "killer": "hero-1",
+          "killerTeam": 0,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        },
+        {
+          "time": 2454.85,
+          "type": "tower",
+          "objective": "tower-61",
+          "lane": 1,
+          "team": 0,
+          "killer": "hero-9",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        },
+        {
+          "time": 2810.2,
+          "type": "tower",
+          "objective": "tower-35",
+          "lane": 0,
+          "team": 0,
+          "killer": "hero-8",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        },
+        {
+          "time": 2844.2,
+          "type": "tower",
+          "objective": "tower-33",
+          "lane": 0,
+          "team": 0,
+          "killer": "hero-9",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 2,
+          "barracksType": null
+        },
+        {
+          "time": 3097.35,
+          "type": "tower",
+          "objective": "tower-29",
+          "lane": 2,
+          "team": 0,
+          "killer": "hero-8",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        },
+        {
+          "time": 3221.9,
+          "type": "tower",
+          "objective": "tower-47",
+          "lane": 1,
+          "team": 1,
+          "killer": "hero-2",
+          "killerTeam": 0,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        },
+        {
+          "time": 3350.7,
+          "type": "tower",
+          "objective": "tower-27",
+          "lane": 2,
+          "team": 0,
+          "killer": "hero-9",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 2,
+          "barracksType": null
+        },
+        {
+          "time": 3370.5,
+          "type": "tower",
+          "objective": "tower-21",
+          "lane": 2,
+          "team": 0,
+          "killer": "creep-109740",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 3,
+          "barracksType": null
+        },
+        {
+          "time": 3458.85,
+          "type": "tower",
+          "objective": "tower-43",
+          "lane": 0,
+          "team": 1,
+          "killer": "creep-116248",
+          "killerTeam": 0,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        }
+      ],
+      "mapPickups": {
+        "powerRunes": 15,
+        "wisdoms": 11
+      },
+      "channels": {
+        "started": 463,
+        "ended": 463,
+        "endedEarly": 11,
+        "radiantStarted": 266,
+        "radiantEndedEarly": 6,
+        "direStarted": 197,
+        "direEndedEarly": 5
+      },
+      "goalTransitions": 19673,
+      "finalHeroes": [
+        {
+          "id": "hero-1",
+          "hero": "juggernaut",
+          "team": 0,
+          "role": "carry",
+          "level": 24,
+          "lastHits": 166,
+          "laneLastHits": 145,
+          "denies": 34,
+          "kills": 3,
+          "deaths": 8,
+          "assists": 15,
+          "gold": 1225,
+          "netWorth": 13675,
+          "shopSpent": 17075,
+          "inventory": [
+            "phase_boots",
+            "bfury",
+            "manta",
+            "ogreaxe",
+            "recipe_black_king_bar"
+          ]
+        },
+        {
+          "id": "hero-2",
+          "hero": "windranger",
+          "team": 0,
+          "role": "mid",
+          "level": 26,
+          "lastHits": 177,
+          "laneLastHits": 159,
+          "denies": 81,
+          "kills": 10,
+          "deaths": 9,
+          "assists": 18,
+          "gold": 677,
+          "netWorth": 15627,
+          "shopSpent": 20335,
+          "inventory": [
+            "power_treads",
+            "black_king_bar",
+            "maelstrom",
+            "ultimate_scepter",
+            "lifesteal",
+            "claymore"
+          ]
+        },
+        {
+          "id": "hero-3",
+          "hero": "chaos_knight",
+          "team": 0,
+          "role": "offlane",
+          "level": 26,
+          "lastHits": 127,
+          "laneLastHits": 108,
+          "denies": 34,
+          "kills": 10,
+          "deaths": 12,
+          "assists": 14,
+          "gold": 1483,
+          "netWorth": 15183,
+          "shopSpent": 17805,
+          "inventory": [
+            "power_treads",
+            "armlet",
+            "echo_sabre",
+            "manta",
+            "recipe_black_king_bar",
+            "ogreaxe"
+          ]
+        },
+        {
+          "id": "hero-4",
+          "hero": "axe",
+          "team": 0,
+          "role": "roamer",
+          "level": 28,
+          "lastHits": 219,
+          "laneLastHits": 185,
+          "denies": 50,
+          "kills": 19,
+          "deaths": 10,
+          "assists": 13,
+          "gold": 514,
+          "netWorth": 21219,
+          "shopSpent": 26310,
+          "inventory": [
+            "phase_boots",
+            "dust",
+            "black_king_bar",
+            "heart",
+            "blink",
+            "assault"
+          ]
+        },
+        {
+          "id": "hero-5",
+          "hero": "crystal_maiden",
+          "team": 0,
+          "role": "support",
+          "level": 27,
+          "lastHits": 150,
+          "laneLastHits": 127,
+          "denies": 35,
+          "kills": 11,
+          "deaths": 7,
+          "assists": 15,
+          "gold": 51,
+          "netWorth": 15051,
+          "shopSpent": 21345,
+          "inventory": [
+            "tranquil_boots",
+            "force_staff",
+            "glimmer_cape",
+            "black_king_bar",
+            "ultimate_scepter",
+            "recipe_aether_lens"
+          ]
+        },
+        {
+          "id": "hero-6",
+          "hero": "drow_ranger",
+          "team": 1,
+          "role": "carry",
+          "level": 28,
+          "lastHits": 105,
+          "laneLastHits": 100,
+          "denies": 22,
+          "kills": 13,
+          "deaths": 12,
+          "assists": 17,
+          "gold": 32,
+          "netWorth": 15132,
+          "shopSpent": 20345,
+          "inventory": [
+            "power_treads",
+            "manta",
+            "dragon_lance",
+            "black_king_bar",
+            "arcane",
+            "ogreaxe"
+          ]
+        },
+        {
+          "id": "hero-7",
+          "hero": "kunkka",
+          "team": 1,
+          "role": "mid",
+          "level": 27,
+          "lastHits": 225,
+          "laneLastHits": 198,
+          "denies": 30,
+          "kills": 9,
+          "deaths": 14,
+          "assists": 15,
+          "gold": 1342,
+          "netWorth": 18242,
+          "shopSpent": 22675,
+          "inventory": [
+            "phase_boots",
+            "blade_mail",
+            "black_king_bar",
+            "ultimate_scepter",
+            "blink",
+            "ring_of_tarrasque"
+          ]
+        },
+        {
+          "id": "hero-8",
+          "hero": "weaver",
+          "team": 1,
+          "role": "offlane",
+          "level": 26,
+          "lastHits": 153,
+          "laneLastHits": 139,
+          "denies": 34,
+          "kills": 4,
+          "deaths": 10,
+          "assists": 11,
+          "gold": 1665,
+          "netWorth": 12715,
+          "shopSpent": 16545,
+          "inventory": [
+            "power_treads",
+            "dragon_lance",
+            "maelstrom",
+            "black_king_bar",
+            "recipe_mjollnir"
+          ]
+        },
+        {
+          "id": "hero-9",
+          "hero": "chen",
+          "team": 1,
+          "role": "roamer",
+          "level": 27,
+          "lastHits": 147,
+          "laneLastHits": 144,
+          "denies": 18,
+          "kills": 3,
+          "deaths": 12,
+          "assists": 22,
+          "gold": 412,
+          "netWorth": 15337,
+          "shopSpent": 19435,
+          "inventory": [
+            "guardian_greaves",
+            "holy_locket",
+            "pipe",
+            "ultimate_scepter",
+            "fluffy_hat",
+            "ward_sentry"
+          ]
+        },
+        {
+          "id": "hero-10",
+          "hero": "ogre_magi",
+          "team": 1,
+          "role": "support",
+          "level": 30,
+          "lastHits": 133,
+          "laneLastHits": 122,
+          "denies": 25,
+          "kills": 15,
+          "deaths": 9,
+          "assists": 13,
+          "gold": 843,
+          "netWorth": 25843,
+          "shopSpent": 30475,
+          "inventory": [
+            "arcane_boots",
+            "heart",
+            "hand_of_midas",
+            "ultimate_scepter",
+            "black_king_bar"
+          ]
+        }
+      ]
+    },
+    "hell-seed42-swapped": {
+      "difficulty": "hell",
+      "seed": 42,
+      "swappedDraft": true,
+      "teamProfiles": {
+        "radiant": "normal",
+        "dire": "hell"
+      },
+      "requestedSeconds": 3600,
+      "seconds": 2667.15,
+      "completed": true,
+      "winner": 1,
+      "score": [
+        37,
+        46
+      ],
+      "checkpoints": {
+        "T0": {
+          "time": 0,
+          "score": [
+            0,
+            0
+          ],
+          "radiant": {
+            "lastHits": 0,
+            "laneLastHits": 0,
+            "denies": 0,
+            "kills": 0,
+            "deaths": 0,
+            "assists": 0,
+            "gold": 3000,
+            "netWorth": 3500,
+            "avgLevel": 1
+          },
+          "dire": {
+            "lastHits": 0,
+            "laneLastHits": 0,
+            "denies": 0,
+            "kills": 0,
+            "deaths": 0,
+            "assists": 0,
+            "gold": 3000,
+            "netWorth": 3500,
+            "avgLevel": 1
+          }
+        },
+        "T300": {
+          "time": 300,
+          "score": [
+            4,
+            4
+          ],
+          "radiant": {
+            "lastHits": 28,
+            "laneLastHits": 25,
+            "denies": 7,
+            "kills": 4,
+            "deaths": 5,
+            "assists": 6,
+            "gold": 253,
+            "netWorth": 6758,
+            "avgLevel": 3.4
+          },
+          "dire": {
+            "lastHits": 14,
+            "laneLastHits": 10,
+            "denies": 4,
+            "kills": 4,
+            "deaths": 4,
+            "assists": 11,
+            "gold": 944,
+            "netWorth": 6359,
+            "avgLevel": 3.2
+          }
+        },
+        "T600": {
+          "time": 600,
+          "score": [
+            9,
+            5
+          ],
+          "radiant": {
+            "lastHits": 84,
+            "laneLastHits": 74,
+            "denies": 20,
+            "kills": 9,
+            "deaths": 6,
+            "assists": 8,
+            "gold": 1038,
+            "netWorth": 11383,
+            "avgLevel": 5.4
+          },
+          "dire": {
+            "lastHits": 41,
+            "laneLastHits": 36,
+            "denies": 8,
+            "kills": 5,
+            "deaths": 9,
+            "assists": 12,
+            "gold": 950,
+            "netWorth": 7985,
+            "avgLevel": 5
+          }
+        },
+        "T900": {
+          "time": 900,
+          "score": [
+            11,
+            7
+          ],
+          "radiant": {
+            "lastHits": 152,
+            "laneLastHits": 123,
+            "denies": 37,
+            "kills": 11,
+            "deaths": 8,
+            "assists": 10,
+            "gold": 1646,
+            "netWorth": 15031,
+            "avgLevel": 7
+          },
+          "dire": {
+            "lastHits": 74,
+            "laneLastHits": 64,
+            "denies": 16,
+            "kills": 7,
+            "deaths": 12,
+            "assists": 15,
+            "gold": 635,
+            "netWorth": 10785,
+            "avgLevel": 6.4
+          }
+        },
+        "T1200": {
+          "time": 1200,
+          "score": [
+            19,
+            10
+          ],
+          "radiant": {
+            "lastHits": 215,
+            "laneLastHits": 179,
+            "denies": 58,
+            "kills": 19,
+            "deaths": 11,
+            "assists": 17,
+            "gold": 4331,
+            "netWorth": 19691,
+            "avgLevel": 9.2
+          },
+          "dire": {
+            "lastHits": 110,
+            "laneLastHits": 100,
+            "denies": 25,
+            "kills": 9,
+            "deaths": 20,
+            "assists": 18,
+            "gold": 2030,
+            "netWorth": 14855,
+            "avgLevel": 8.2
+          }
+        },
+        "T1500": {
+          "time": 1500,
+          "score": [
+            26,
+            15
+          ],
+          "radiant": {
+            "lastHits": 295,
+            "laneLastHits": 245,
+            "denies": 85,
+            "kills": 26,
+            "deaths": 16,
+            "assists": 28,
+            "gold": 1888,
+            "netWorth": 26063,
+            "avgLevel": 11.4
+          },
+          "dire": {
+            "lastHits": 142,
+            "laneLastHits": 128,
+            "denies": 32,
+            "kills": 14,
+            "deaths": 27,
+            "assists": 28,
+            "gold": 2490,
+            "netWorth": 20505,
+            "avgLevel": 10
+          }
+        },
+        "T1800": {
+          "time": 1800,
+          "score": [
+            30,
+            22
+          ],
+          "radiant": {
+            "lastHits": 357,
+            "laneLastHits": 302,
+            "denies": 104,
+            "kills": 29,
+            "deaths": 23,
+            "assists": 36,
+            "gold": 3739,
+            "netWorth": 30114,
+            "avgLevel": 13
+          },
+          "dire": {
+            "lastHits": 207,
+            "laneLastHits": 188,
+            "denies": 41,
+            "kills": 21,
+            "deaths": 31,
+            "assists": 44,
+            "gold": 2206,
+            "netWorth": 28496,
+            "avgLevel": 12.2
+          }
+        },
+        "T2100": {
+          "time": 2100,
+          "score": [
+            34,
+            31
+          ],
+          "radiant": {
+            "lastHits": 439,
+            "laneLastHits": 377,
+            "denies": 114,
+            "kills": 32,
+            "deaths": 32,
+            "assists": 39,
+            "gold": 3078,
+            "netWorth": 36733,
+            "avgLevel": 15
+          },
+          "dire": {
+            "lastHits": 292,
+            "laneLastHits": 258,
+            "denies": 44,
+            "kills": 30,
+            "deaths": 35,
+            "assists": 56,
+            "gold": 3270,
+            "netWorth": 38625,
+            "avgLevel": 16.2
+          }
+        },
+        "T2400": {
+          "time": 2400,
+          "score": [
+            37,
+            38
+          ],
+          "radiant": {
+            "lastHits": 498,
+            "laneLastHits": 425,
+            "denies": 121,
+            "kills": 35,
+            "deaths": 39,
+            "assists": 43,
+            "gold": 1264,
+            "netWorth": 39944,
+            "avgLevel": 16.8
+          },
+          "dire": {
+            "lastHits": 390,
+            "laneLastHits": 355,
+            "denies": 52,
+            "kills": 37,
+            "deaths": 38,
+            "assists": 68,
+            "gold": 3853,
+            "netWorth": 49268,
+            "avgLevel": 18.8
+          }
+        },
+        "T2667.15": {
+          "time": 2667.15,
+          "score": [
+            37,
+            46
+          ],
+          "radiant": {
+            "lastHits": 528,
+            "laneLastHits": 449,
+            "denies": 124,
+            "kills": 35,
+            "deaths": 47,
+            "assists": 43,
+            "gold": 2587,
+            "netWorth": 42347,
+            "avgLevel": 17.6
+          },
+          "dire": {
+            "lastHits": 474,
+            "laneLastHits": 436,
+            "denies": 68,
+            "kills": 45,
+            "deaths": 38,
+            "assists": 86,
+            "gold": 6403,
+            "netWorth": 63068,
+            "avgLevel": 21.8
+          }
+        }
+      },
+      "objectiveCount": 10,
+      "objectives": [
+        {
+          "time": 2108.5,
+          "type": "tower",
+          "objective": "tower-35",
+          "lane": 0,
+          "team": 0,
+          "killer": "hero-9",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        },
+        {
+          "time": 2293.15,
+          "type": "tower",
+          "objective": "tower-29",
+          "lane": 2,
+          "team": 0,
+          "killer": "hero-9",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        },
+        {
+          "time": 2343.5,
+          "type": "tower",
+          "objective": "tower-61",
+          "lane": 1,
+          "team": 0,
+          "killer": "hero-8",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 1,
+          "barracksType": null
+        },
+        {
+          "time": 2410.45,
+          "type": "tower",
+          "objective": "tower-31",
+          "lane": 1,
+          "team": 0,
+          "killer": "hero-9",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 2,
+          "barracksType": null
+        },
+        {
+          "time": 2566.65,
+          "type": "tower",
+          "objective": "tower-23",
+          "lane": 1,
+          "team": 0,
+          "killer": "hero-9",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 3,
+          "barracksType": null
+        },
+        {
+          "time": 2571.3,
+          "type": "barracks",
+          "objective": "barracks-65",
+          "lane": 1,
+          "team": 0,
+          "killer": "hero-9",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": null,
+          "barracksType": "melee"
+        },
+        {
+          "time": 2586.3,
+          "type": "barracks",
+          "objective": "barracks-67",
+          "lane": 1,
+          "team": 0,
+          "killer": "hero-9",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": null,
+          "barracksType": "ranged"
+        },
+        {
+          "time": 2628,
+          "type": "tower",
+          "objective": "tower-37",
+          "lane": null,
+          "team": 0,
+          "killer": "hero-9",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 4,
+          "barracksType": null
+        },
+        {
+          "time": 2638.75,
+          "type": "tower",
+          "objective": "tower-59",
+          "lane": null,
+          "team": 0,
+          "killer": "hero-9",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": 4,
+          "barracksType": null
+        },
+        {
+          "time": 2667.15,
+          "type": "ancient",
+          "objective": "ancient-91",
+          "lane": null,
+          "team": 0,
+          "killer": "hero-9",
+          "killerTeam": 1,
+          "denied": false,
+          "tier": null,
+          "barracksType": null
+        }
+      ],
+      "mapPickups": {
+        "powerRunes": 7,
+        "wisdoms": 3
+      },
+      "channels": {
+        "started": 317,
+        "ended": 317,
+        "endedEarly": 11,
+        "radiantStarted": 178,
+        "radiantEndedEarly": 8,
+        "direStarted": 139,
+        "direEndedEarly": 3
+      },
+      "goalTransitions": 15470,
+      "finalHeroes": [
+        {
+          "id": "hero-1",
+          "hero": "juggernaut",
+          "team": 0,
+          "role": "carry",
+          "level": 17,
+          "lastHits": 100,
+          "laneLastHits": 83,
+          "denies": 15,
+          "kills": 5,
+          "deaths": 12,
+          "assists": 7,
+          "gold": 400,
+          "netWorth": 7850,
+          "shopSpent": 11255,
+          "inventory": [
+            "phase_boots",
+            "bfury",
+            "yasha"
+          ]
+        },
+        {
+          "id": "hero-2",
+          "hero": "windranger",
+          "team": 0,
+          "role": "mid",
+          "level": 18,
+          "lastHits": 130,
+          "laneLastHits": 114,
+          "denies": 63,
+          "kills": 12,
+          "deaths": 7,
+          "assists": 7,
+          "gold": 480,
+          "netWorth": 9980,
+          "shopSpent": 14505,
+          "inventory": [
+            "power_treads",
+            "black_king_bar",
+            "arcane",
+            "maelstrom"
+          ]
+        },
+        {
+          "id": "hero-3",
+          "hero": "chaos_knight",
+          "team": 0,
+          "role": "offlane",
+          "level": 18,
+          "lastHits": 79,
+          "laneLastHits": 73,
+          "denies": 6,
+          "kills": 7,
+          "deaths": 17,
+          "assists": 10,
+          "gold": 99,
+          "netWorth": 8799,
+          "shopSpent": 11845,
+          "inventory": [
+            "power_treads",
+            "echo_sabre",
+            "armlet",
+            "yasha"
+          ]
+        },
+        {
+          "id": "hero-4",
+          "hero": "axe",
+          "team": 0,
+          "role": "roamer",
+          "level": 17,
+          "lastHits": 126,
+          "laneLastHits": 99,
+          "denies": 19,
+          "kills": 7,
+          "deaths": 6,
+          "assists": 6,
+          "gold": 624,
+          "netWorth": 9304,
+          "shopSpent": 12505,
+          "inventory": [
+            "phase_boots",
+            "recipe_black_king_bar",
+            "blade_mail",
+            "blink",
+            "ogreaxe",
+            "dust"
+          ]
+        },
+        {
+          "id": "hero-5",
+          "hero": "crystal_maiden",
+          "team": 0,
+          "role": "support",
+          "level": 18,
+          "lastHits": 93,
+          "laneLastHits": 80,
+          "denies": 21,
+          "kills": 4,
+          "deaths": 5,
+          "assists": 13,
+          "gold": 984,
+          "netWorth": 6414,
+          "shopSpent": 10735,
+          "inventory": [
+            "tranquil_boots",
+            "force_staff",
+            "glimmer_cape",
+            "dust"
+          ]
+        },
+        {
+          "id": "hero-6",
+          "hero": "drow_ranger",
+          "team": 1,
+          "role": "carry",
+          "level": 19,
+          "lastHits": 69,
+          "laneLastHits": 69,
+          "denies": 19,
+          "kills": 4,
+          "deaths": 5,
+          "assists": 15,
+          "gold": 716,
+          "netWorth": 9816,
+          "shopSpent": 11915,
+          "inventory": [
+            "power_treads",
+            "manta",
+            "ogreaxe",
+            "dragon_lance",
+            "ward_sentry"
+          ]
+        },
+        {
+          "id": "hero-7",
+          "hero": "kunkka",
+          "team": 1,
+          "role": "mid",
+          "level": 21,
+          "lastHits": 87,
+          "laneLastHits": 76,
+          "denies": 13,
+          "kills": 5,
+          "deaths": 5,
+          "assists": 22,
+          "gold": 452,
+          "netWorth": 10652,
+          "shopSpent": 13465,
+          "inventory": [
+            "phase_boots",
+            "black_king_bar",
+            "blade_mail",
+            "blink"
+          ]
+        },
+        {
+          "id": "hero-8",
+          "hero": "weaver",
+          "team": 1,
+          "role": "offlane",
+          "level": 23,
+          "lastHits": 114,
+          "laneLastHits": 99,
+          "denies": 20,
+          "kills": 13,
+          "deaths": 9,
+          "assists": 14,
+          "gold": 1395,
+          "netWorth": 12905,
+          "shopSpent": 15845,
+          "inventory": [
+            "power_treads",
+            "black_king_bar",
+            "maelstrom",
+            "dragon_lance",
+            "recipe_mjollnir",
+            "magic_wand"
+          ]
+        },
+        {
+          "id": "hero-9",
+          "hero": "chen",
+          "team": 1,
+          "role": "roamer",
+          "level": 24,
+          "lastHits": 117,
+          "laneLastHits": 116,
+          "denies": 4,
+          "kills": 18,
+          "deaths": 9,
+          "assists": 20,
+          "gold": 3715,
+          "netWorth": 18340,
+          "shopSpent": 18335,
+          "inventory": [
+            "guardian_greaves",
+            "holy_locket",
+            "pipe",
+            "pointbooster",
+            "arcane",
+            "ogreaxe"
+          ]
+        },
+        {
+          "id": "hero-10",
+          "hero": "ogre_magi",
+          "team": 1,
+          "role": "support",
+          "level": 22,
+          "lastHits": 87,
+          "laneLastHits": 76,
+          "denies": 12,
+          "kills": 5,
+          "deaths": 10,
+          "assists": 15,
+          "gold": 125,
+          "netWorth": 11355,
+          "shopSpent": 15745,
+          "inventory": [
+            "arcane_boots",
+            "force_staff",
+            "hand_of_midas",
+            "dust",
+            "glimmer_cape",
+            "ogreaxe"
+          ]
+        }
+      ]
+    }
+  }
+}
