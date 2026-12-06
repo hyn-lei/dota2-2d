@@ -105,3 +105,13 @@ test('two simultaneous shots retain their own proc decisions',()=>{
  const first=g.pendingSpells[0],second=g.pendingSpells[1];assert.notEqual(first.result,second.result);assert.equal(e.hp,4000);assert.equal(c.hp,4000);
  g.time+=.6;tickAttacks(g);assert.ok(e.hp<4000&&c.hp<4000);assert.equal(g.pendingSpells.length,0);
 });
+test('controlled Alpha Wolf critical strike settles without reading hero abilities',()=>{
+ const {g,p,e}=arena('chen',[0,0,0,0]);
+ const wolf=g._unit('summon',p.team,e.x-80,e.y,{ownerId:p.id,range:100,damage:40,attackCooldown:0,abilities:['alpha_wolf_critical_strike']});
+ g.entities.push(wolf);g._index();
+ g._random=()=>0;
+ const before=e.hp;
+ assert.equal(g._attack(wolf,e,{attackReleased:true}),true);
+ assert.ok(e.hp<before-40,'critical multiplier applies to the dealt damage');
+ assert.ok(g.effects.some(f=>f.critical),'critical damage text still renders');
+});

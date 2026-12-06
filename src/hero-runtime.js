@@ -599,7 +599,7 @@ export function afterAttack(g,h,target,result,dealt){
   spellEffect(g,h,'cleave',h.x,h.y,{tx:h.x+dir.x*reach,ty:h.y+dir.y*reach,radius:end,life:.45,color:'#b2e1dc'});
  }
  if(result.critical||result.itemCritical)g._effect('text',target.x,target.y-45,{text:`${Math.round(result.damage)}!`,life:.7,color:'#ff5951',critical:true});
- if(result.critical){const s=skillOf(h,2);h.hp=Math.min(h.maxHp,h.hp+dealt*(s.values.blade_dance_lifesteal||0)/100);}
+ if(result.critical&&h.heroId==='juggernaut'){const s=skillOf(h,2);h.hp=Math.min(h.maxHp,h.hp+dealt*(s.values.blade_dance_lifesteal||0)/100);}
  if(alive(target)&&target.heroId==='axe')countHelix(g,target);
  if(h.heroId==='axe'&&h.hasScepter&&fighter(target))countHelix(g,h);
  if(h.heroId==='windranger'&&h.hasScepter)grantTailwind(g,h);
